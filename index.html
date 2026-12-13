@@ -486,7 +486,8 @@ function updateProgress(){
   document.querySelectorAll('.spotbtn').forEach(b => {
     const d = done.has(b.dataset.id);
     b.classList.toggle('is-done', d);
-    b.querySelector('.check').textContent = d ? '✓ נלמד' : '';
+    const chk = b.querySelector('.check');
+    if (chk) chk.textContent = d ? '✓ נלמד' : '';
   });
 }
 
@@ -949,4 +950,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-    </html>
+      </html>
