@@ -359,6 +359,23 @@ button:not(.reset),input[type=search]{min-height:44px}
 .cl-item input[type="checkbox"]{width:44px;height:44px;padding:0;margin:0;flex:0 0 44px}
 .tour-shell .roomchips button:not([aria-pressed="true"]){border-color:#93a2a7}
 .tour-shell:not([data-night="true"]) .roomchips button:not([aria-pressed="true"]){border-color:#79654f}
+.tour-camera{display:flex;gap:6px;align-items:center;margin:7px 0 0;color:var(--tour-cloud);font-size:13px}
+.tour-camera[hidden],.tour-probe[hidden]{display:none}
+.tour-camera button,.tour-probe button{-webkit-tap-highlight-color:transparent;min-width:44px;min-height:44px;border:1px solid #93a2a7;border-radius:999px;font-weight:700;background:var(--tour-panel);color:inherit;padding:4px 9px}
+.tour-shell:not([data-night="true"]) :is(.tour-camera,.tour-probe) button{border-color:#79654f}
+.tour-camera button[aria-pressed="true"],.tour-probe button[aria-pressed="true"]{background:#d0e8d9;color:#19352e;border-color:#537563}
+.tour-camera-label{margin-inline-start:auto;color:var(--tour-cloud)}
+.tour-perspective[data-depth="true"][data-angle="left"] .tour-art{transform:rotateY(-17deg) rotateX(10deg) scale(.94)}
+.tour-perspective[data-depth="true"][data-angle="middle"] .tour-art{transform:rotateY(0) rotateX(10deg) scale(.965)}
+.tour-perspective[data-depth="true"][data-angle="right"] .tour-art{transform:rotateY(17deg) rotateX(10deg) scale(.94)}
+.tour-probe{padding:8px 10px;background:var(--tour-panel);border:1px dashed var(--tour-stroke);border-radius:12px;margin:0 0 10px}
+.tour-probe p{font-size:13px;line-height:1.45;margin:5px 0 0;color:var(--tour-cloud)}
+.bayit-fridge-opening{visibility:hidden}.bayit-fridge-door{transform-origin:135px 0}
+.tour-perspective[data-fridge="open"] .bayit-fridge-opening{visibility:visible}
+.tour-perspective[data-fridge="open"] .bayit-fridge-door{transform:scaleX(.38) skewY(-8deg)}
+.tour-perspective[data-depth="false"][data-fridge="open"] .bayit-fridge-door{transform:translate(-19px,0) scaleX(.34)}
+@media (prefers-reduced-motion:no-preference){.bayit-fridge-door{transition:transform .3s ease-in-out}}
+@media (max-width:440px){.tour-camera{gap:4px}.tour-camera button{padding-inline:5px;font-size:12px}.tour-camera-label{font-size:11px}}
 </style>
 </head>
 <body>
@@ -437,8 +454,18 @@ button:not(.reset),input[type=search]{min-height:44px}
       <path d="M22 105h109v8H22Z" fill="#947064"/><path d="M27 113h97v47H27Z" fill="#8FA38C"/>
       <path d="M52 114h56v37H52Z" fill="#5A5951"/><path d="M60 121h40v21H60Z" fill="#ACA399"/>
       <path d="M54 101h16m11 0h16m8 0h12" stroke-width="3.3"/>
-      <path d="M135 59q0-6 6-6h45q6 0 6 6v100h-57Z" fill="#D4DCD3"/>
-      <path d="M136 85h55m-47-10v6m0 12v13"/><rect x="173" y="96" width="9" height="10" rx="1" fill="#EEBF80" stroke-width=".8"/>
+      <path d="M135 59q0-6 6-6h45q6 0 6 6v100h-57Z" fill="#9ab4b8"/>
+      <g class="bayit-fridge-opening" aria-hidden="true">
+        <rect x="141" y="58" width="45" height="96" rx="4" fill="#eaf7f4"/>
+        <path d="M168 60v92m-24-66h40m-40 28h40m-40 24h40" stroke="#708c84" stroke-width="1.3"/>
+        <path d="M174 75h6v10h-6Z" fill="#e0ab68"/><path d="M171 99h10v14h-10Z" fill="#9cbeaa"/>
+        <circle cx="177" cy="131" r="5" fill="#dd9a75"/><circle cx="172" cy="131" r="4" fill="#dba886"/>
+        <path d="M171 64h10" stroke="#fffdd7" stroke-width="3"/>
+      </g>
+      <g class="bayit-fridge-door">
+        <path d="M135 59q0-6 6-6h45q6 0 6 6v100h-57Z" fill="#D4DCD3"/>
+        <path d="M136 85h55m-47-10v6m0 12v13"/><rect x="173" y="96" width="9" height="10" rx="1" fill="#EEBF80" stroke-width=".8"/>
+      </g>
       </g><g transform="translate(258 58)">
         <rect width="204" height="167" fill="#E7DFE9"/>
         <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
@@ -648,12 +675,22 @@ button:not(.reset),input[type=search]{min-height:44px}
   </svg>
             </div>
           </div>
+          <div class="tour-camera" id="tourCamera" role="group" aria-label="זווית המבט">
+            <button type="button" data-angle="right" aria-label="זווית מצד ימין" aria-pressed="false">ימין</button>
+            <button type="button" data-angle="middle" aria-label="זווית חזיתית" aria-pressed="true">חזית</button>
+            <button type="button" data-angle="left" aria-label="זווית מצד שמאל" aria-pressed="false">שמאל</button>
+            <span class="tour-camera-label" aria-hidden="true">זווית המבט</span>
+          </div>
         </div>
         <div class="tour-preview" id="tourPreview">
           <p class="tour-room" id="tourRoom">כל הבית</p>
           <h3 id="tourPreviewTitle" tabindex="-1">מה נבדוק קודם?</h3>
           <p class="tour-clue" id="tourClue">בחרו נקודה באיור או חפץ מהרשימה.</p>
           <p class="tour-fact" id="tourFact" hidden></p>
+          <div class="tour-probe" id="tourProbe" hidden>
+            <button id="tourFridge" type="button" aria-pressed="false" aria-controls="tourProbeNote">פותחים את המקרר באיור</button>
+            <p id="tourProbeNote" role="status">אפשר לפתוח את הדלת באיור ולראות את פנים המקרר.</p>
+          </div>
           <button class="tour-open" id="tourOpen" type="button" hidden>פותחים את ההסבר ←</button>
           <p class="tour-objects-label">חפצים בחלל הזה</p>
           <div class="tour-objects" id="tourObjects" role="group" aria-label="חפצים לבחירה"></div>
@@ -749,6 +786,7 @@ function updateProgress(){
 
 let tourCrop = 'all';
 let tourSpot = null;
+let fridgeOpen = false;
 const tourPins = [...svg.querySelectorAll('.bayit-hotspot')];
 const tourTitle = document.getElementById('tourPreviewTitle');
 const tourOpen = document.getElementById('tourOpen');
@@ -777,6 +815,7 @@ const TOUR_FACTS = {
 const tourMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 function setView(cropKey){
   if (cropKey === 'all') tourSpot = null;
+  if (cropKey !== 'kitchen') fridgeOpen = false;
   tourCrop = cropKey;
   mapScroll.dataset.overview = String(cropKey === 'all');
   svg.querySelectorAll('.bayit-room-hit').forEach(hit => {
@@ -791,6 +830,11 @@ function setView(cropKey){
 }
 function updateTour(){
   const l = byId[tourSpot];
+  const showProbe = l?.id === 'fridge';
+  if (!showProbe) fridgeOpen = false;
+  document.getElementById('tourProbe').hidden = !showProbe;
+  mapScroll.dataset.fridge = fridgeOpen ? 'open' : 'closed';
+  updateFridge();
   resizeTourTargets();
   const inView = x => tourCrop === 'all' || ROOM_TO_CROP[x.room] === tourCrop;
   const room = Object.keys(ROOM_TO_CROP).find(key => ROOM_TO_CROP[key] === tourCrop);
@@ -829,6 +873,7 @@ function updateTour(){
 }
 function previewSpot(id){
   if (tourCrop === 'all') setView(ROOM_TO_CROP[byId[id].room]);
+  if (tourSpot !== id) { fridgeOpen = false; updateFridge(); }
   tourSpot = id;
   const first = !tourVisited.has(id);
   tourVisited.add(id);
@@ -851,7 +896,20 @@ function resizeTourTargets(){
   if (!factor) return;
   for (const pin of tourPins) pin.querySelector('.bayit-pin-hit').setAttribute('r', Math.max(29, 24 / factor));
 }
+function updateFridge(){
+  const button = document.getElementById('tourFridge');
+  mapScroll.dataset.fridge = fridgeOpen ? 'open' : 'closed';
+  button.setAttribute('aria-pressed', String(fridgeOpen));
+  button.textContent = fridgeOpen ? 'סוגרים את המקרר באיור' : 'פותחים את המקרר באיור';
+  document.getElementById('tourProbeNote').textContent = fridgeOpen ? 'האור נדלק, ורואים את התא. כשהדלת פתוחה, אוויר חם מהמטבח נכנס פנימה.' : 'אפשר לפתוח את הדלת באיור ולראות את פנים המקרר.';
+}
 function buildTour(){
+  mapScroll.dataset.angle = 'middle';
+  document.getElementById('tourCamera').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    mapScroll.dataset.angle = b.dataset.angle;
+    document.getElementById('tourCamera').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.getElementById('tourFridge').addEventListener('click', () => { fridgeOpen = !fridgeOpen; updateFridge(); });
   const shell = document.querySelector('.tour-shell');
   document.getElementById('fastEntry').addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -897,6 +955,7 @@ function buildTour(){
     const depth = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', String(depth));
     mapScroll.dataset.depth = String(depth);
+    document.getElementById('tourCamera').hidden = !depth;
   });
   document.getElementById('tourShuffle').addEventListener('click', () => {
     let choices = LESSONS.filter(x => !tourVisited.has(x.id));
