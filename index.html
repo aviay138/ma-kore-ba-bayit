@@ -154,7 +154,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
   box-shadow:3px 3px 0 rgba(37,31,33,.9)}
 .lesson-nav button.primary{background:var(--sun)}
 
-.casecard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.casecard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;scroll-margin-top:80px}
 .casecard h4{font-family:var(--display);font-size:19px;margin:0 0 6px}
 .symptoms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .symptoms span{border:1.5px solid var(--muted);border-radius:99px;padding:2px 12px;font-size:13px;color:var(--muted)}
@@ -677,8 +677,12 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
         selectLesson(b.dataset.id, true);
         setTimeout(() => {
           const card = document.querySelector('.casecard[data-case="' + b.dataset.case + '"]');
-          if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
-        }, 450);
+          if (card) {
+            card.scrollIntoView({behavior:'smooth', block:'start'});
+            card.setAttribute('tabindex', '-1');
+            card.focus({preventScroll: true});
+          }
+        }, 700);
       }
     }));
   }, 200);
@@ -950,4 +954,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-      </html>
+          </html>
