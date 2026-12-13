@@ -57,7 +57,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
   padding:8px 20px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9);color:var(--ink);text-decoration:none}
 .hint:hover{transform:translate(-1px,-1px)}
 
-.map-section{margin-top:26px}
+.map-section{margin-top:44px}
+.map-title{font-size:26px;text-align:center}
+.find-section{scroll-margin-top:76px}
+.quick-label{margin:14px 0 0;text-align:center;font-weight:700;font-size:15px}
 .map-scroll{border:2px solid var(--line);border-radius:20px;background:var(--card);
   box-shadow:var(--shadow);scroll-margin-top:76px}
 .map-scroll svg{display:block;width:100%;height:auto}
@@ -90,6 +93,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
 .lesson-zone{margin-top:40px}
 .lesson-empty{border:2px dashed var(--muted);border-radius:18px;padding:30px;text-align:center;color:var(--muted)}
 #lessonMount{scroll-margin-top:80px}
+#house{scroll-margin-top:76px}
+.answer-first{display:block;margin-top:14px;background:var(--sun);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:500;font-size:16px;line-height:1.6;box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+.answer-first b{font-weight:700}
 .lesson{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px}
 @media (min-width:700px){.lesson{padding:30px 34px}}
 .lesson .crumb{font-size:13.5px;font-weight:700;color:var(--teal-dark);letter-spacing:.02em}
@@ -207,15 +213,33 @@ footer .safety{color:var(--ink);font-weight:500}
 <main class="wrap">
   <section class="hero">
     <h1>מה קורה <span class="q">בבית?</span></h1>
-    <p>בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם, ובודקים את עצמכם בשאלה אחת.</p>
-    <a class="hint" href="#house">לוחצים על הנקודות השחורות בבית ↓</a>
+    <p>בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. כותבים או בוחרים את הבעיה, ומקבלים תשובה ברורה.</p>
+    <a class="hint" href="#find">כותבים או בוחרים את הבעיה ↓</a>
+  </section>
+
+  <section class="find-section" id="find" aria-label="מצאו את הבעיה">
+    <div class="searchbox">
+      <input id="searchInput" type="search" placeholder="כותבים מה קורה אצלכם, למשל: ריח מהכיור" aria-label="חיפוש לפי תסמין">
+    </div>
+    <p class="quick-label">או לוחצים על הבעיה:</p>
+    <div class="roomchips" id="quickChips" role="group" aria-label="בעיות נפוצות"></div>
+    <div class="search-results" id="searchResults" hidden></div>
+  </section>
+
+  <section class="rooms" aria-label="כל הנושאים">
+    <h2>כל הנושאים, לפי חדרים</h2>
+    <p class="sub">בוחרים את החפץ או הבעיה. מסומן ✓ אחרי שעניתם נכון על השאלה.</p>
+    <div class="roomgrid" id="roomGrid"></div>
+  </section>
+
+  <section class="lesson-zone" aria-live="polite">
+    <div id="lessonMount">
+      <div class="lesson-empty">עוד לא נבחר נושא. לוחצים על בעיה למעלה, והתשובה נפתחת כאן.</div>
+    </div>
   </section>
 
   <section class="map-section" aria-label="מפת הבית" id="house">
-    <div class="searchbox">
-      <input id="searchInput" type="search" placeholder="מה קורה אצלכם? למשל: ריח, זרם חלש, מים עולים" aria-label="חיפוש לפי תסמין">
-    </div>
-    <div class="search-results" id="searchResults" hidden></div>
+    <h2 class="map-title">מעדיפים לטייל בבית?</h2>
     <p class="map-label">בוחרים חדר להתקרב אליו, או לוחצים על נקודה בבית:</p>
     <div class="roomchips" id="roomChips" role="group" aria-label="מבט על חדר"></div>
     <div class="map-scroll" id="mapScroll">
@@ -423,25 +447,13 @@ footer .safety{color:var(--ink);font-weight:500}
     </g>
   </svg>
     </div>
-    <p class="map-hint">כל נקודה בבית מופיעה גם ככפתור ברשימת הפינות שמתחת.</p>
-  </section>
-
-  <section class="rooms" aria-label="כל הפינות">
-    <h2>כל הפינות בבית</h2>
-    <p class="sub">אותן הנקודות, גם כרשימה. מסומן ✓ אחרי שעניתם נכון על השאלה.</p>
-    <div class="roomgrid" id="roomGrid"></div>
+    <p class="map-hint">כל נקודה בבית מופיעה גם ככפתור ברשימת הנושאים שמעל.</p>
   </section>
 
   <section class="rooms" id="systemsSection" aria-label="מערכות הבית" style="display:none">
     <h2>מערכות הבית</h2>
     <p class="sub">איך דברים מתחברים מאחורי הקירות.</p>
     <div class="roomgrid" id="systemGrid"></div>
-  </section>
-
-  <section class="lesson-zone" aria-live="polite">
-    <div id="lessonMount">
-      <div class="lesson-empty">עוד לא נבחרה פינה. לוחצים על נקודה בבית או על חפץ מהרשימה, וההסבר נפתח כאן.</div>
-    </div>
   </section>
 </main>
 
@@ -494,6 +506,33 @@ function updateProgress(){
 function setView(cropKey){
   svg.setAttribute('viewBox', CROPS[cropKey] || CROPS.all);
   roomChips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.crop === cropKey)));
+}
+
+/* quick problem chips: no typing, straight to the answer */
+const QUICK = [
+  {label: 'נמלים במטבח', kind: 'system', id: 'sys-indoor-insects', caseId: 'case-ants-trail'},
+  {label: 'ריח מהכיור', kind: 'lesson', id: 'sink'},
+  {label: 'החשמל נפל', kind: 'lesson', id: 'fridge'},
+  {label: 'הפח מסריח', kind: 'system', id: 'sys-trash-bin', caseId: 'case-bin-smell'},
+  {label: 'זרם חלש בברז', kind: 'lesson', id: 'sink', caseId: 'weak-flow'},
+  {label: 'עלים מצהיבים', kind: 'system', id: 'sys-houseplants', caseId: 'case-yellow-leaves'},
+];
+function buildQuick(){
+  const box = document.getElementById('quickChips');
+  for (const q of QUICK) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = q.label;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      if (q.kind === 'lesson') selectLesson(q.id, true);
+      else selectSystem(q.id, true);
+      if (q.caseId) setTimeout(() => {
+        const card = document.querySelector('.casecard[data-case="' + q.caseId + '"]');
+        if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
+      }, 750);
+    });
+    box.appendChild(b);
+  }
 }
 
 function buildChips(){
@@ -644,20 +683,58 @@ function wireCases(root){
 
 /* --- symptom search: find a problem without knowing the room or its name --- */
 function norm(s){ return s.replace(/["'\u05F3\u05F4.,!?؟:;()\[\]]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function normWord(w){
+  if (w.length > 3 && /^[הבלמשוכ]/.test(w)) return w.slice(1);
+  return w;
+}
+/* everyday words people type, expanded to the terms the content uses */
+const QUERY_EXPANSIONS = {
+  'ריח': ['ריח','מסריח','ביוב','עולה'],
+  'חשמל': ['חשמל','הפסקת','נפל'],
+  'אינטרנט': ['אינטרנט','wifi','wi-fi','רשת','נתב','איטי'],
+  'זבובים': ['זבוב','זבובים','זבובי','זבובונים','פירות'],
+  'גוקים': ['ג\'וקים','גוקים','מקק'],
+  'מים': ['מים','ברז','ניקוז','זרם'],
+};
+const LESSON_KEYWORDS = {
+  'fridge': 'הפסקת חשמל חשמל נפל אין חשמל אוכל מתקלקל',
+  'sink': 'ריח מסריח ביוב עולה ניקוז סתום',
+  'toilet': 'מים זורמים נזילה חשבון מים',
+  'window-mold': 'עובש אדים לחות כתם רטוב',
+  'ac': 'חם לא מקרר מטפטף',
+  'gas-stove': 'גז ריח גז בלון',
+  'washing-machine': 'כביסה מסריחת ריח בגדים',
+  'wifi': 'אינטרנט איטי רשת מתנתק',
+  'light': 'נורה נשרפת מהבהב להחליף',
+  'water-heater': 'מים חמים אין מים חמים מקלחת קרה',
+  'sofa-outlet': 'שקע חם שרוף ניצוץ',
+  'bed': 'שינה לא ישן מסכים',
+};
+function hayMatch(hay, w){
+  const variants = QUERY_EXPANSIONS[w] || [w];
+  return variants.some(v => hay.includes(v)) || (normWord(w) !== w && hay.includes(normWord(w)));
+}
 function searchSymptoms(q){
   q = norm(q);
   if (q.length < 2) return [];
-  const words = q.split(' ');
-  const out = [];
+  const words = q.split(' ').filter(w => w.length > 1);
+  if (!words.length) return [];
+  const scored = [];
+  const consider = (kind, id, caseId, label, sub, room, hay) => {
+    const score = words.filter(w => hayMatch(hay, w)).length;
+    const need = words.length <= 2 ? words.length : Math.ceil(words.length / 2);
+    if (score >= need) scored.push({kind, id, caseId, label, sub, room, score});
+  };
   for (const l of LESSONS) {
-    const hay = norm([l.name, l.title, l.intro, l.question, ...l.steps, ...l.options].join(' '));
-    if (words.every(w => hay.includes(w))) out.push({kind: 'lesson', id: l.id, label: l.name, sub: l.title, room: DATA.rooms[l.room].name});
+    const hay = norm([l.name, l.title, l.intro, l.question, LESSON_KEYWORDS[l.id] || '', ...l.steps, ...l.options].join(' '));
+    consider('lesson', l.id, null, l.name, l.title, DATA.rooms[l.room].name, hay);
   }
   for (const s of SYSTEMS) for (const c of s.cases) {
-    const hay = norm([c.title, c.question, ...c.symptoms, ...c.options.map(o => o.text)].join(' '));
-    if (words.every(w => hay.includes(w))) out.push({kind: 'case', id: c.hotspot, caseId: c.id, label: c.title, sub: 'תרחיש: ' + c.symptoms.join(' · '), room: s.title});
+    const hay = norm([c.title, s.title, c.question, ...c.symptoms, ...c.options.map(o => o.text)].join(' '));
+    consider('case', c.hotspot, c.id, c.title, 'תרחיש: ' + c.symptoms.join(' · '), s.title, hay);
   }
-  return out.slice(0, 8);
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 8);
 }
 let searchTimer = null;
 document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -682,7 +759,7 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
             card.setAttribute('tabindex', '-1');
             card.focus({preventScroll: true});
           }
-        }, 700);
+        }, 750);
       }
     }));
   }, 200);
@@ -721,12 +798,14 @@ function backToHouse(scroll){
     try { history.pushState(null, '', '#/'); }
     catch (e) { suppressHash = true; location.hash = ''; }
   }
-  if (scroll) {
-    mapScroll.scrollIntoView({behavior:'smooth', block:'start'});
-    if (fromId) {
-      const origin = document.querySelector('.spotbtn[data-id="' + fromId + '"]');
-      if (origin) setTimeout(() => origin.focus({preventScroll: true}), 350);
+  if (scroll && fromId) {
+    const origin = document.querySelector('.spotbtn[data-id="' + fromId + '"]');
+    if (origin) {
+      origin.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(() => origin.focus({preventScroll: true}), 350);
     }
+  } else if (scroll) {
+    mapScroll.scrollIntoView({behavior:'smooth', block:'start'});
   }
 }
 window.addEventListener('hashchange', () => {
@@ -749,6 +828,7 @@ function renderLesson(){
       '<div class="crumb">' + esc(room.name) + ' · פינה ' + (idx + 1) + ' מתוך ' + LESSONS.length + '</div>' +
       '<h2 tabindex="-1" id="lessonHeading">' + esc(l.title) + '</h2>' +
       '<p class="objname">החפץ: ' + esc(l.name) + '</p>' +
+      (ANSWERS[l.id] ? '<div class="answer-first"><b>בקצרה: </b>' + esc(ANSWERS[l.id]) + '</div>' : '') +
       (SAFETY[l.id] ? '<div class="safety-banner ' + SAFETY[l.id].tone + '">' + esc(SAFETY[l.id].text) + '</div>' : '') +
       '<p class="intro">' + esc(l.intro) + '</p>' +
       '<h3>מה קורה שם?</h3>' +
@@ -777,6 +857,22 @@ function renderLesson(){
   document.getElementById('nextBtn').addEventListener('click', () => selectLesson(next.id, true));
   document.getElementById('backBtn').addEventListener('click', () => backToHouse(true));
 }
+
+/* --- answer first: the immediate verified action, before explanation/model/quiz --- */
+const ANSWERS = {
+  'fridge': 'בהפסקת חשמל: הדלת נשארת סגורה ורושמים מתי החשמל נפל. דלת סגורה קונה שעות של קור.',
+  'sink': 'כיור שלא היה בשימוש ומסריח: מזרימים מים לתוך הניקוז ובודקים אם הריח נחלש.',
+  'toilet': 'טיפות צבע מאכל במיכל, בלי הדחה: אם הצבע הגיע לקערה, יש נזילה פנימית שכדאי לטפל בה.',
+  'window-mold': 'טיפות על הזכוכית אחרי מקלחת: מאווררים במהלך המקלחת ואחריה.',
+  'ac': 'המספר בשלט הוא יעד, לא מהירות. מכווננים לטמפרטורה רגילה ונותנים לחדר זמן.',
+  'gas-stove': 'ריח גז: לא נוגעים במתג או מכשיר, מתרחקים ומתקשרים ל-102 ממקום בטוח.',
+  'washing-machine': 'אחרי כביסה משאירים את הדלת פתוחה, ומנקים את הגומיה מדי פעם.',
+  'wifi': 'מכבים את הנתב לחצי דקה ומדליקים. אם זה חוזר: מעלים ומרכזים אותו בבית.',
+  'light': 'לפני החלפת נורה: מכבים במתג ומחכים שהנורה תתקרר.',
+  'water-heater': 'אין מים חמים? בודקים שהמתג של הדוד דלוק ושהמאמת בלוח החשמל לא ירד.',
+  'sofa-outlet': 'שקע חם, שרוף או מפצפץ: מפסיקים להשתמש בו וקוראים לחשמלאי מורשה.',
+  'bed': 'מסכים כבויים לפחות חצי שעה לפני השינה, חדר קריר ושעות קבועות.',
+};
 
 /* --- safety banners: verified safe first actions, before everything else --- */
 const SAFETY = {
@@ -935,15 +1031,21 @@ document.getElementById('brandHome').addEventListener('click', (e) => {
 });
 
 buildChips();
+buildQuick();
 buildRooms();
 buildSystems();
 updateProgress();
 
+let bootLanded = false;
 function bootRoute(){
   const m = location.hash.match(/^#\/lesson\/([\w-]+)$/);
   const ms = location.hash.match(/^#\/system\/([\w-]+)$/);
   if (m && byId[m[1]] && current !== m[1]) selectLesson(m[1], false);
   else if (ms && SYSTEMS_BY_ID[ms[1]] && !document.getElementById('lessonHeading')) selectSystem(ms[1], false);
+  if (!bootLanded && document.getElementById('lessonHeading')) {
+    bootLanded = true;
+    lessonMount.scrollIntoView({behavior:'auto', block:'start'});
+  }
 }
 bootRoute();
 window.addEventListener('load', bootRoute);
@@ -954,4 +1056,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-          </html>
+             </html>
