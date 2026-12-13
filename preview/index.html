@@ -1,0 +1,2063 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה קורה בבית?</title>
+<meta name="description" content="בית אחד, ובכל פינה משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מה קורה בבית?">
+<meta property="og:description" content="בית אחד, ובכל פינה משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
+<meta name="theme-color" content="#f4efec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efec; --card:#fdfbf7; --ink:#251f21; --muted:#6b6259;
+  --teal:#73a89a; --teal-dark:#38685a; --sun:#ffc62b; --red:#c94f4f; --green:#5b8f6f;
+  --line:#251f21; --shadow:5px 5px 0 rgba(37,31,33,.9);
+  --display:'Secular One', 'Rubik', sans-serif; --text:'Rubik', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--teal-dark)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 18px;background:var(--paper);border-bottom:2px solid var(--line)}
+@media (max-width:430px){
+  .top{padding:8px 10px;gap:4px}
+  .brand{font-size:17px}
+  .progress-pill{padding:4px 10px;font-size:13px}
+  .progress-pill .bar{display:none}
+  .reset{font-size:12px;padding:4px}
+  .hero h1{font-size:clamp(44px,13.5vw,96px)}
+}
+.brand{font-family:var(--display);font-size:clamp(19px,4.6vw,26px);text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand b{color:var(--teal-dark);font-weight:400}
+.progress-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);
+  border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.progress-pill .bar{width:64px;height:8px;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.progress-pill .bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.reset{background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:6px}
+
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+
+.hero{text-align:center;padding:34px 0 8px}
+.hero h1{font-size:clamp(52px,13vw,96px);line-height:.95;letter-spacing:-.01em}
+.hero h1 .q{color:var(--teal-dark)}
+.hero p{margin:14px auto 0;max-width:34ch;color:var(--muted);font-size:18px}
+.hero .hint{display:inline-block;margin-top:16px;background:var(--sun);border:2px solid var(--line);border-radius:99px;
+  padding:8px 20px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9);color:var(--ink);text-decoration:none}
+.hint:hover{transform:translate(-1px,-1px)}
+
+.map-section{margin-top:44px}
+.map-title{font-size:26px;text-align:center}
+.find-section{scroll-margin-top:76px}
+.quick-label{margin:14px 0 0;text-align:center;font-weight:700;font-size:15px}
+.map-scroll{border:2px solid var(--line);border-radius:20px;background:var(--card);
+  box-shadow:var(--shadow);scroll-margin-top:76px}
+.map-scroll svg{display:block;width:100%;height:auto}
+.map-hint{text-align:center;color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.map-label{font-weight:700;font-size:15px;margin:0 0 8px;text-align:center;color:var(--ink)}
+
+.roomchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 14px;scroll-margin-top:76px}
+.roomchips button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;
+  font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9);transition:transform .12s}
+.roomchips button:hover{transform:translate(-1px,-1px)}
+.roomchips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.rooms{margin-top:34px;scroll-margin-top:76px}
+.rooms h2, .lesson-zone h2{font-size:30px;margin-bottom:4px}
+.rooms .sub{color:var(--muted);margin:0 0 16px}
+.roomgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.roomcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.roomcard h3{font-size:21px;display:flex;justify-content:space-between;align-items:baseline}
+.roomcard h3 .count{font-family:var(--text);font-size:12.5px;color:var(--muted);font-weight:500}
+.spotbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:11px 14px;margin-top:9px;font-size:15.5px;line-height:1.35;transition:transform .12s}
+.spotbtn:hover{transform:translate(-1px,-1px);background:#fffef9}
+.spotbtn .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ink);border:1.5px solid var(--line)}
+.spotbtn[aria-current="true"]{background:var(--sun)}
+.spotbtn[aria-current="true"] .what,.spotbtn[aria-current="true"] .check{color:#322923}
+.spotbtn.is-done .dot{background:var(--teal)}
+.spotbtn .name{font-weight:700}
+.spotbtn .what{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.spotbtn .check{margin-inline-start:auto;flex:none;font-weight:700;color:var(--teal-dark);font-size:13px}
+
+.lesson-zone{margin-top:40px}
+.lesson-empty{border:2px dashed var(--muted);border-radius:18px;padding:30px;text-align:center;color:var(--muted)}
+#lessonMount{scroll-margin-top:80px}
+#house{scroll-margin-top:76px}
+.answer-first{display:block;margin-top:14px;background:var(--sun);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:500;font-size:16px;line-height:1.6;box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+.answer-first b{font-weight:700}
+.lesson{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px}
+@media (min-width:700px){.lesson{padding:30px 34px}}
+.lesson .crumb{font-size:13.5px;font-weight:700;color:var(--teal-dark);letter-spacing:.02em}
+.lesson h2{font-size:clamp(27px,6.5vw,38px);margin-top:4px}
+.lesson .objname{color:var(--muted);font-size:15px;margin:2px 0 0}
+.lesson .intro{font-size:18px;margin:16px 0 0}
+.sim-box{border:2px solid var(--line);border-radius:16px;background:#fff;padding:16px;margin-top:14px}
+.sim-title{font-weight:700;font-size:15px;color:var(--teal-dark)}
+.sim-stage{display:flex;align-items:center;gap:18px;margin-top:10px}
+.sim-fridge{position:relative;width:92px;height:132px;border:2.5px solid var(--line);border-radius:10px;transition:background .6s;background:#dcebf5}
+.sim-fridge .sim-door{position:absolute;inset:6px;border:2px solid var(--line);border-radius:6px;background:rgba(255,255,255,.55);transform-origin:right center;transition:transform .45s}
+.sim-fridge.open .sim-door{transform:rotateY(65deg)}
+.sim-temp{position:absolute;bottom:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;border-radius:8px;padding:2px 10px;direction:ltr}
+.sim-status{font-size:15.5px;font-weight:500;max-width:26ch}
+.sim-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sim-controls button{border:2px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:700;font-size:14.5px;background:var(--card)}
+.sim-controls button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.sim-fridge,.sim-fridge .sim-door{transition:none}}
+.lesson h3{font-size:22px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.lesson h3::before{content:"";width:14px;height:14px;background:var(--sun);border:2px solid var(--line);border-radius:4px;flex:none}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;padding:10px 52px 10px 14px;background:#fff;border:2px solid var(--line);border-radius:14px;margin-top:9px}
+.steps li{animation:bayit-step .45s ease both}
+.steps li:nth-child(2){animation-delay:.18s}
+.steps li:nth-child(3){animation-delay:.36s}
+.steps li:nth-child(4){animation-delay:.54s}
+@keyframes bayit-step{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.steps li{animation:none}}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;top:50%;inset-inline-start:13px;transform:translateY(-50%);
+  width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--paper);border-radius:50%;
+  font-weight:700;font-size:14px;font-family:var(--text)}
+
+.quiz .q{font-weight:700;font-size:18px;margin:0 0 12px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.4;transition:transform .12s}
+.opt:not(:disabled):hover{transform:translate(-1px,-1px);background:#fffef9}
+.opt .letter{flex:none;width:28px;height:28px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;
+  font-weight:700;font-size:14px;background:var(--card)}
+.opt:disabled{cursor:default}
+.opt.is-correct{background:#e4f0e9;border-color:var(--green)}
+.opt.is-correct .letter{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.is-wrong{background:#f7e6e4;border-color:var(--red)}
+.opt.is-wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.is-dim{opacity:.55}
+.feedback{display:none;margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
+.safety-banner{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:16px;font-weight:500;font-size:15.5px;line-height:1.6}
+.safety-banner.danger{background:#f7e0de;border-color:#8f3232}
+.safety-banner.warn{background:#fdf3dc}
+.feedback.show{display:block}
+.feedback.good{background:#e4f0e9}
+.feedback.bad{background:#f9ece2}
+.feedback .verdict{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.feedback p{margin:6px 0 0}
+.retry{margin-top:12px;background:var(--ink);color:var(--paper);border:2px solid var(--line);border-radius:99px;
+  padding:8px 22px;font-weight:700}
+
+.lesson-src{margin-top:22px;border-top:1.5px solid #d8d2c9;padding-top:12px;font-size:13.5px;color:var(--muted)}
+.lesson-src a{color:var(--teal-dark)}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.lesson-nav button{border:2px solid var(--line);border-radius:99px;padding:9px 20px;font-weight:700;background:var(--card);
+  box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+.lesson-nav button.primary{background:var(--sun)}
+
+.casecard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;scroll-margin-top:80px}
+.casecard h4{font-family:var(--display);font-size:19px;margin:0 0 6px}
+.symptoms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.symptoms span{border:1.5px solid var(--muted);border-radius:99px;padding:2px 12px;font-size:13px;color:var(--muted)}
+.casecard .q{font-weight:700;font-size:16.5px;margin:0 0 10px}
+.casecard .feedback{margin-top:10px}
+.contrast{margin-top:10px;background:#eef3f1;border:2px solid var(--teal);border-radius:14px;padding:12px 16px;font-size:15px}
+.contrast b{color:var(--teal-dark)}
+.sys-stages{display:grid;gap:8px;counter-reset:stage}
+.sys-stage{position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 52px 12px 14px}
+.sys-stage::before{counter-increment:stage;content:counter(stage);position:absolute;top:50%;inset-inline-start:13px;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;background:var(--teal);color:#fff;border-radius:50%;font-weight:700;font-size:14px}
+.sysflow{display:block;width:100%;max-width:640px;height:auto;margin:0 auto 6px}
+.sysflow-pipe{stroke:#251F21;stroke-width:10;stroke-linecap:round;opacity:.9}
+.sysflow-dash{stroke:#FFF9EE;stroke-width:3;stroke-dasharray:5 11;animation:sysflowmove 1.3s linear infinite}
+@keyframes sysflowmove{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.sysflow-dash{animation:none}}
+.sysflow-num{font:700 17px Rubik,system-ui,sans-serif;fill:#fff}
+.sys-stage b{display:block}
+.sys-stage span{color:var(--muted);font-size:14.5px}
+.searchbox{display:flex;gap:8px;margin:22px 0 0}
+.searchbox input{flex:1;border:2px solid var(--line);border-radius:99px;padding:11px 20px;font:inherit;background:var(--card)}
+.search-results{margin-top:10px}
+.search-results .spotbtn{background:#fff}
+.search-empty{color:var(--muted);margin:10px 4px}
+
+footer{margin:56px 0 0;border-top:2px solid var(--line);padding:22px 18px 40px;font-size:14px;color:var(--muted)}
+footer .wrap{padding:0}
+footer p{margin:6px 0;max-width:70ch}
+footer .safety{color:var(--ink);font-weight:500}
+
+@media (hover:hover){
+  .bayit-apartment .bayit-hotspot:hover .bayit-pin-disc{fill:var(--teal)}
+  .bayit-apartment .bayit-hotspot:hover .bayit-pin-cross{stroke:var(--ink)}
+}
+.bayit-apartment .bayit-hotspot{cursor:pointer}
+.bayit-apartment .bayit-pin-ring,.bayit-apartment .bayit-pin-disc,.bayit-apartment .bayit-pin-cross{pointer-events:none;transition:fill .14s,stroke .14s}
+.bayit-apartment .bayit-hotspot[data-selected="true"] .bayit-pin-ring{fill:var(--sun);stroke-width:2.5}
+.bayit-apartment .bayit-hotspot[data-selected="true"] .bayit-pin-disc{fill:var(--teal)}
+.bayit-apartment .bayit-hotspot.is-done .bayit-pin-cross{display:none}
+.bayit-apartment .bayit-hotspot.is-done .bayit-pin-check{display:inline!important}
+.bayit-apartment .bayit-hotspot.is-done .bayit-pin-disc{fill:var(--teal)}
+.bayit-apartment .bayit-room-label{font-family:var(--text);font-size:12px;font-weight:700;direction:rtl;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){
+  .bayit-apartment .bayit-pin-ring,.bayit-apartment .bayit-pin-disc,.bayit-apartment .bayit-pin-cross{transition:none}
+}
+/* The optional house tour: a field guide that lives alongside the map. */
+.tour-entry{display:flex;justify-content:center;margin:12px 0 0}
+.tour-entry a{font-weight:700;font-size:15px;color:var(--ink);text-underline-offset:4px;padding:9px 12px}
+.tour-shell{background:#f7eddd;border:2px solid var(--line);border-radius:24px;padding:clamp(12px,3.1vw,27px);box-shadow:var(--shadow)}
+.tour-kicker{display:inline-flex;gap:8px;align-items:center;margin:0 0 9px;font-size:13px;font-weight:700;color:#365c50}
+.tour-kicker::before{content:"";height:9px;width:9px;border:1.5px solid var(--line);border-radius:50%;background:var(--sun)}
+.tour-shell .map-title{text-align:start;font-size:clamp(29px,6vw,43px)}
+.tour-shell .map-label{text-align:start;color:var(--muted);margin:5px 0 0;font-weight:400;line-height:1.55}
+.tour-controls{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:14px 0 13px}
+.tour-controls .roomchips{margin:0;gap:6px;justify-content:flex-start;flex:1 1 430px}
+.tour-controls .roomchips button{padding:5px 11px;min-height:44px;font-size:14px;box-shadow:none}
+.tour-shuffle,.tour-open{background:var(--sun);border:2px solid var(--line);border-radius:12px;padding:8px 13px;min-height:44px;font-weight:700;font-size:14px;box-shadow:2px 2px 0 var(--line)}
+.tour-shuffle:hover,.tour-open:hover{background:#ffda60}
+.tour-stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(225px,1fr);align-items:start;gap:14px}
+.tour-stage .map-scroll{box-shadow:none;overflow:hidden;background:#f4efec}
+.tour-stage .map-scroll svg{aspect-ratio:720/460;height:auto}.tour-stage .map-scroll[data-overview="true"] svg{aspect-ratio:886/460}
+.tour-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tour-tools button{font-size:12px;padding-inline:8px}
+.tour-angle{background:var(--card);border:1.5px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;min-height:44px;padding:5px 10px}
+.tour-angle[aria-pressed="true"]{background:#e3f0e9;color:#284a3e}
+.tour-perspective{perspective:920px;perspective-origin:50% 45%;background:radial-gradient(ellipse at 50% 72%,#eddfcb,#f6ede8 73%)}
+.tour-art{transform-origin:50% 49%}
+.tour-perspective[data-depth="true"] .tour-art{transform:rotateY(-12deg) rotateX(7deg) scale(.965)}
+@media(pointer:coarse){.tour-art{transition:none!important}}
+.tour-perspective[data-depth="false"] .bayit-depth{display:none}
+@media (prefers-reduced-motion:no-preference){.tour-art{transition:transform .22s ease-out}}
+@media (max-width:360px){.tour-controls .roomchips button{padding-inline:8px;font-size:13px}.tour-tools{gap:5px}.tour-shuffle{padding-inline:10px}}
+
+.tour-preview{border:2px solid var(--line);border-radius:18px;background:var(--card);padding:14px;min-width:0;scroll-margin-top:76px}
+.tour-preview .tour-room{margin:0 0 5px;font-size:13px;font-weight:700;color:#365c50;line-height:1.5}
+.tour-preview h3{font-size:clamp(22px,4.9vw,27px);scroll-margin-top:76px}
+.tour-preview .tour-clue{font-size:15px;color:var(--muted);line-height:1.55;margin:7px 0 11px}
+.tour-open{margin-bottom:10px}
+.tour-open[hidden]{display:none}
+.tour-objects{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tour-objects button{background:#fff;border:1.5px solid var(--line);border-radius:99px;font-size:13px;font-weight:500;padding:5px 9px;min-height:42px;text-align:start;line-height:1.3}
+.tour-objects button[aria-pressed="true"]{background:#e3f0e9;border-color:#365c50;font-weight:700}
+.tour-objects button:hover{border-color:#365c50;background:#e3f0e9}
+.tour-preview .tour-objects-label{font-size:13px;font-weight:700;border-top:1px solid #decdc0;margin:9px 0 6px;padding-top:8px}
+.bayit-apartment .bayit-hotspot[data-tour-selected="true"] .bayit-pin-ring,.bayit-apartment .bayit-hotspot:focus-visible .bayit-pin-ring{fill:var(--sun);stroke-width:3}
+.bayit-apartment .bayit-hotspot[data-tour-selected="true"] .bayit-pin-disc{fill:#365c50}
+.bayit-apartment .bayit-hotspot[aria-hidden="true"]{visibility:hidden}.map-scroll[data-overview="true"] .bayit-hotspot{visibility:visible;pointer-events:none}
+@media (max-width:690px){.tour-stage{grid-template-columns:1fr;gap:11px}.tour-controls{gap:8px}.tour-controls .roomchips{flex-basis:100%}}
+
+/* Field-guide skin, scoped to the voluntary tour. */
+.tour-shell{--tour-night:#151f27;--tour-panel:#202e38;--tour-stroke:#53636b;--tour-mint:#b9e4cd;--tour-cloud:#d1d8d9;--tour-amber:#ffd168;background:radial-gradient(ellipse at 100% 0%,#2b3b40,transparent 58%),var(--tour-night);color:#fff4df;border-color:#14202a;box-shadow:5px 5px 0 #34534e;padding:clamp(12px,3.1vw,26px)}
+.tour-kicker{color:var(--tour-mint);margin-bottom:5px;letter-spacing:.035em}
+.tour-shell .map-label{color:var(--tour-cloud);max-width:54ch}
+.tour-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.48fr);align-items:end;gap:12px 24px;margin-bottom:11px}
+.tour-meter{align-self:end;color:var(--tour-cloud);font-size:13px;font-weight:500;line-height:1.4;display:grid;gap:6px;max-width:236px;width:100%}
+.tour-meter b{color:#fff4df;font-size:15px;font-weight:700}
+.tour-segments{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;direction:rtl}
+.tour-segments span{height:6px;border-radius:6px;background:#56656a}
+.tour-segments .lit{background:var(--tour-amber)}
+.tour-controls{border-top:1px solid var(--tour-stroke);padding-top:10px;margin:0 0 10px}
+.tour-controls .roomchips button{background:var(--tour-panel);color:#fff4df;border:1px solid var(--tour-stroke)}
+.tour-controls .roomchips button[aria-pressed="true"]{background:var(--tour-mint);color:#182d2a;border-color:var(--tour-mint)}
+.tour-controls .roomchips button[aria-pressed="true"]::before{content:"●";font-size:8px;margin-inline-end:5px;vertical-align:2px}
+.tour-shell :focus-visible{outline-color:#fff4df;outline-offset:3px}
+.tour-shell .tour-angle{background:var(--tour-panel);color:#fff4df;border-color:var(--tour-stroke)}
+.tour-shell .tour-angle[aria-pressed="true"]{background:#2a4241;color:var(--tour-mint);border-color:#74988d}
+.tour-shell .tour-shuffle,.tour-shell .tour-open{background:var(--tour-amber);color:#24211e;box-shadow:none;border:1px solid #151f27}
+.tour-shell .tour-shuffle:hover,.tour-shell .tour-open:hover{background:#ffe2a0}
+.tour-map-panel{min-width:0}
+.tour-map-meta{font-size:12px;color:var(--tour-cloud);display:flex;flex-wrap:wrap;gap:3px 13px;align-items:center;margin:0 0 7px}
+.tour-map-meta b{color:#fff4df;margin-inline-end:auto;font-size:14px}
+.tour-map-meta i{font-style:normal;color:var(--tour-amber);font-weight:700}
+.tour-stage .map-scroll{border:1px solid #6c7e7e;background:radial-gradient(ellipse at 52% 65%,#e8caa9,#ad9684 98%)}
+.tour-stage .map-scroll svg{filter:drop-shadow(1px 4px 4px #3f342852)}
+.tour-preview{border:1px solid var(--tour-stroke);background:var(--tour-panel);padding:13px;color:#fff4df}
+.tour-preview[data-discovery="true"]{border-color:#a88b55}
+.tour-preview .tour-room{color:var(--tour-mint)}
+.tour-preview .tour-clue{color:var(--tour-cloud);margin:5px 0 10px}
+.tour-fact{font-size:15px;line-height:1.48;color:#fff4df;margin:0 0 10px;padding:8px 10px;border-inline-start:3px solid var(--tour-amber);border-radius:6px;background:#14202a}
+.tour-preview .tour-objects-label{color:var(--tour-cloud);border-top-color:var(--tour-stroke);margin-top:5px}
+.tour-objects button{background:#18262f;color:#fff4df;border-color:#66777d;min-height:44px}
+.tour-objects button:hover{background:#2a4744;border-color:#aed4bf}
+.tour-objects button[aria-pressed="true"]{background:var(--tour-mint);color:#182d2a;border-color:var(--tour-mint)}
+.tour-objects button[data-found="true"]::before{content:"◇";font-weight:700;margin-inline-end:5px}
+.tour-objects button[data-learned="true"]::before{content:"✓";font-weight:700;margin-inline-end:5px}
+.bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-cross{display:none}
+.bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-check{display:inline!important;pointer-events:none}.bayit-apartment .bayit-hotspot[data-found="true"]:not([data-learned="true"]) .bayit-pin-check{d:path("M0 -6l6 6-6 6-6-6Z");opacity:.98}
+.bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-disc{fill:#325b4d}
+.bayit-apartment .bayit-hotspot.is-done:not([data-found="true"]) .bayit-pin-cross{display:inline}
+.bayit-apartment .bayit-hotspot.is-done:not([data-found="true"]) .bayit-pin-check{display:none!important}
+.bayit-apartment .bayit-hotspot.is-done:not([data-found="true"]) .bayit-pin-disc{fill:#251f21}
+.bayit-apartment .bayit-hotspot[data-tour-selected="true"] .bayit-pin-ring{fill:#ffd168;stroke-width:4}
+@media(prefers-reduced-motion:no-preference){.tour-fact.reveal{animation:tour-reveal .32s ease-out both}@keyframes tour-reveal{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media(max-width:690px){.tour-hud{grid-template-columns:1fr;gap:8px}.tour-meter{max-width:unset;grid-template-columns:auto minmax(45px,1fr);align-items:center}.tour-controls .roomchips button{padding-inline:8px}.tour-map-meta{gap:3px 8px}.tour-stage{gap:8px}}
+
+/* Warm daylight by default. Dark field-guide styling is an optional view. */
+.tour-shell:not([data-night="true"]){--tour-panel:#fffaf2;--tour-stroke:#b5a188;--tour-mint:#356052;--tour-cloud:#4e473f;--tour-amber:#925920;background:radial-gradient(ellipse at 100% 0%,#fae6c9,transparent 60%),#f8eee1;color:#282421;border-color:#745d49;box-shadow:5px 5px 0 #a1b7a5}
+.tour-shell:not([data-night="true"]) .tour-meter b,.tour-shell:not([data-night="true"]) .tour-map-meta b,.tour-shell:not([data-night="true"]) .tour-controls .roomchips button,.tour-shell:not([data-night="true"]) .tour-angle,.tour-shell:not([data-night="true"]) .tour-preview,.tour-shell:not([data-night="true"]) .tour-objects button{color:#282421}
+.tour-shell:not([data-night="true"]) .tour-controls .roomchips button[aria-pressed="true"],.tour-shell:not([data-night="true"]) .tour-objects button[aria-pressed="true"]{background:#d0e8d9;border-color:#537563;color:#19352e}
+.tour-shell:not([data-night="true"]) .tour-angle[aria-pressed="true"]{background:#e6efe5;border-color:#718777;color:#19352e}
+.tour-shell:not([data-night="true"]) :focus-visible{outline-color:#231911}
+.tour-shell:not([data-night="true"]) .tour-shuffle,.tour-shell:not([data-night="true"]) .tour-open{background:#f5bf64}
+.tour-shell:not([data-night="true"]) .tour-fact{background:#fff0d2;color:#282421}
+.tour-shell:not([data-night="true"]) .tour-objects button{background:#fffcf5;border-color:#998577}
+.tour-shell:not([data-night="true"]) .tour-segments span:not(.lit){background:#cdb79b}
+.tour-mode{margin-inline-start:auto;display:flex;align-items:center;gap:7px}
+.tour-mode button{background:var(--tour-panel);color:inherit;border:1px solid var(--tour-stroke);border-radius:999px;font-size:13px;font-weight:700;min-height:44px;padding:5px 10px}
+.tour-mode button[aria-pressed="true"]{color:var(--tour-mint)}
+.tour-shell .map-label{margin-top:2px}
+.bayit-room-hit{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:3}
+.bayit-room-hit:focus-visible{fill:#ffce6533;stroke:#282421;outline:none}
+@media(hover:hover){.bayit-room-hit:hover{fill:#ffce6533;stroke:#282421}}
+.bayit-apartment .bayit-hotspot[data-learned="true"] .bayit-pin-check{display:inline!important}
+.bayit-apartment .bayit-hotspot[data-learned="true"] .bayit-pin-cross{display:none!important}
+.bayit-apartment .bayit-hotspot[data-learned="true"] .bayit-pin-disc{fill:#34546a!important}
+.tour-objects [data-learned="true"]::after{content:' · נלמד';font-weight:700}
+.tour-shell .tour-tools{width:100%}
+@media(min-width:691px){.tour-shell .tour-tools{width:auto}}
+@media(max-width:690px){.tour-controls .roomchips{gap:4px}.tour-controls .roomchips button{font-size:12px;padding-inline:6px}.tour-hud{gap:5px}}
+.map-section{margin-top:14px}
+.tour-subtitle{font-size:17px;font-weight:700;margin:1px 0 0}
+.tour-hud-actions{display:grid;gap:7px;align-items:center}
+.tour-fast{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:44px;text-decoration:none;font-weight:700;font-size:14px;padding-inline:11px;background:var(--tour-panel);border:1.5px solid var(--tour-stroke);border-radius:99px;color:inherit;white-space:nowrap}
+.tour-fast:hover{text-decoration:underline;text-underline-offset:3px}
+.find-section{margin-top:36px}.find-section h2{font-size:29px}.find-section .searchbox{margin-top:9px}
+@media(max-width:690px){.tour-hud-actions{grid-template-columns:auto minmax(0,1fr);gap:7px}.tour-hud-actions .tour-meter{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:center}.tour-hud-actions .tour-meter span{white-space:nowrap}.tour-fast{padding-inline:7px;font-size:13px}}
+
+.lesson-flow{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;margin:0 0 14px}
+.lesson-flow li{display:flex;align-items:center;justify-content:center;text-align:center;position:relative;min-height:64px;padding:9px;border:1.5px solid var(--line);border-radius:12px;background:#e6efe5;font-weight:700;font-size:14px;line-height:1.45}
+.lesson-flow li:not(:last-child)::after{content:'←';position:absolute;inset-inline-end:-9px;top:calc(50% - 12px);width:17px;color:#fff;background:#335e53;border-radius:99px;z-index:1}
+@media(max-width:480px){.lesson-flow{grid-template-columns:1fr;gap:13px}.lesson-flow li{min-height:42px}.lesson-flow li:not(:last-child)::after{content:'↓';inset-inline-end:auto;left:calc(50% - 8.5px);top:auto;bottom:-16px;line-height:17px}}
+.lesson-details{display:grid;gap:9px;margin:18px 0 0}
+.lesson-details section{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
+.lesson-details section:last-child{border-color:#9a674b;background:#fff2e3}
+.lesson-details h3{font-size:19px;margin:0 0 3px}.lesson-details h3::before{display:none}
+.lesson-details ul{margin:0;padding-inline-start:20px}.lesson-details li{padding-block:2px}
+.lesson .quiz-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lesson .quiz-actions button,.lesson #startQuiz{margin:0}
+.lesson .quiz,.lesson #startQuiz{scroll-margin-top:84px}
+button:not(.reset),input[type=search]{min-height:44px}
+.reset,.brand{min-height:44px;min-width:44px;align-content:center}.reset{white-space:nowrap}
+.cl-item label{min-height:44px;align-content:center}.cl-item input{width:44px;height:44px;padding:0;margin:0}.tour-controls .roomchips button{min-width:44px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+
+.cl-teaser-sub{margin:4px 0 10px;color:var(--muted);font-size:14.5px}
+.cl-open .dot{border-radius:4px}
+.checklist .cl-progress{font-weight:700;font-size:15px;color:var(--teal-dark);margin:12px 0 2px}
+.cl-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+.cl-item input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--teal-dark);cursor:pointer}
+.cl-item.is-checked .cl-what{opacity:.55;text-decoration:line-through}
+.cl-item .cl-what{cursor:pointer;display:block;font-weight:700;font-size:16px;line-height:1.5}
+.cl-item .cl-why{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;line-height:1.6;cursor:text}
+.cl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cl-tag{font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;background:#fdf3dc}
+.cl-tag.pro{background:#f7e0de}
+.cl-link{display:inline-block;margin-top:8px;font-weight:700;font-size:14.5px}
+.lesson-src a,.cl-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:2px 4px;vertical-align:middle;overflow-wrap:anywhere}
+.cl-item input[type="checkbox"]{width:44px;height:44px;padding:0;margin:0;flex:0 0 44px}
+.tour-shell .roomchips button:not([aria-pressed="true"]){border-color:#93a2a7}
+.tour-shell:not([data-night="true"]) .roomchips button:not([aria-pressed="true"]){border-color:#79654f}
+.tour-camera{display:flex;gap:6px;align-items:center;margin:7px 0 0;color:var(--tour-cloud);font-size:13px}
+.tour-camera[hidden],.tour-probe[hidden]{display:none}
+.tour-camera button,.tour-probe button{-webkit-tap-highlight-color:transparent;min-width:44px;min-height:44px;border:1px solid #93a2a7;border-radius:999px;font-weight:700;background:var(--tour-panel);color:inherit;padding:4px 9px}
+.tour-shell:not([data-night="true"]) :is(.tour-camera,.tour-probe) button{border-color:#79654f}
+.tour-camera button[aria-pressed="true"],.tour-probe button[aria-pressed="true"]{background:#d0e8d9;color:#19352e;border-color:#537563}
+.tour-camera-label{margin-inline-start:auto;color:var(--tour-cloud)}
+.tour-perspective[data-depth="true"][data-angle="left"] .tour-art{transform:rotateY(-17deg) rotateX(10deg) scale(.94)}
+.tour-perspective[data-depth="true"][data-angle="middle"] .tour-art{transform:rotateY(0) rotateX(10deg) scale(.965)}
+.tour-perspective[data-depth="true"][data-angle="right"] .tour-art{transform:rotateY(17deg) rotateX(10deg) scale(.94)}
+.tour-probe{padding:8px 10px;background:var(--tour-panel);border:1px dashed var(--tour-stroke);border-radius:12px;margin:0 0 10px}
+.tour-probe p{font-size:13px;line-height:1.45;margin:5px 0 0;color:var(--tour-cloud)}
+.bayit-fridge-opening{visibility:hidden}.bayit-fridge-door{transform-origin:135px 0}
+.tour-perspective[data-fridge="open"] .bayit-fridge-opening{visibility:visible}
+.tour-perspective[data-fridge="open"] .bayit-fridge-door{transform:scaleX(.38) skewY(-8deg)}
+.tour-perspective[data-depth="false"][data-fridge="open"] .bayit-fridge-door{transform:translate(-19px,0) scaleX(.34)}
+@media (prefers-reduced-motion:no-preference){.bayit-fridge-door{transition:transform .3s ease-in-out}}
+@media (max-width:440px){.tour-camera{gap:4px}.tour-camera button{padding-inline:5px;font-size:12px}.tour-camera-label{font-size:11px}}
+.tour-space-toggle{min-height:44px;min-width:44px;border:1.5px solid #93a2a7;color:inherit;background:var(--tour-panel);border-radius:999px;padding:4px 10px;font-weight:700}
+.tour-shell:not([data-night="true"]) .tour-space-toggle{border-color:#79654f}
+.tour-space-toggle[aria-pressed="true"]{background:#d0e8d9;color:#19352e;border-color:#537563}
+.tour-spatial[hidden]{display:none}
+.tour-spatial{margin:0;border-radius:16px;overflow:hidden;background:#a58e77;border:1px solid #795c4c}
+.tour-spatial canvas{display:block;aspect-ratio:1.42;width:100%;touch-action:pan-y;cursor:grab;outline-offset:-5px}
+.tour-spatial canvas:active{cursor:grabbing}
+.tour-spatial-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;background:var(--tour-panel)}
+.tour-spatial-tools button{min-width:44px;min-height:44px;padding:2px 8px;border:1px solid #8a7868;border-radius:9px;background:var(--tour-panel);color:inherit;font-size:13px;font-weight:700}
+.tour-spatial-note{font-size:12px;color:var(--tour-cloud);margin:0 0 0 4px}
+.tour-spatial-note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:440px){.tour-spatial-tools button{font-size:12px}.tour-spatial canvas{aspect-ratio:1.28}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="brandHome">מה קורה <b>בבית?</b></a>
+  <div style="display:flex;align-items:center;gap:4px">
+    <div class="progress-pill" role="status"><span id="progressText">0/18 פינות</span><span class="bar"><i id="progressBar"></i></span></div>
+    <button class="reset" id="resetBtn" type="button">איפוס</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="map-section" aria-label="מפת הבית" id="house">
+    <div class="tour-shell">
+      <div class="tour-hud">
+        <div>
+          <p class="tour-kicker">חדר חקירה · 7 חללים</p>
+          <h1 class="map-title" id="tourHeading" tabindex="-1">מה קורה בבית?</h1>
+          <p class="tour-subtitle">סיבוב בדירה</p>
+          <p class="map-label">בכל חפץ מסתתר גילוי קטן על הבית.</p>
+        </div>
+        <div class="tour-hud-actions">
+          <a class="tour-fast" href="#find" id="fastEntry"><span aria-hidden="true">⌕&nbsp;</span> מחפשים תשובה?</a>
+          <div class="tour-meter" id="tourMeter">
+          <span id="tourCount"><b>0 מתוך 18</b> גילויים</span>
+            <div class="tour-segments" id="tourSegments" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tour-controls">
+        <div class="roomchips" id="roomChips" role="group" aria-label="מבט על חדר"></div>
+        <div class="tour-tools">
+          <button class="tour-shuffle" id="tourShuffle" type="button"><span aria-hidden="true">✦</span> תפתיעו אותי</button>
+          <button class="tour-angle" id="tourAngle" type="button" aria-pressed="true">מבט עם עומק</button>
+          <button id="tourSpatialToggle" class="tour-space-toggle" type="button" aria-pressed="false" aria-controls="tourSpatial">◈ דגם תלת־ממדי</button>
+          <span class="tour-mode"><button id="tourNight" type="button" aria-pressed="false">☾ מצב לילה</button></span>
+        </div>
+      </div>
+      <div class="tour-stage">
+        <div class="tour-map-panel">
+          <p class="tour-map-meta"><b id="tourMapLabel">כל הבית</b><span><i>＋</i> חפץ חדש</span><span><i>◇</i> התגלה</span><span><i>✓</i> נלמד</span></p>
+          <div class="map-scroll tour-perspective" id="mapScroll" data-depth="true">
+          <div class="tour-art">
+<svg xmlns="http://www.w3.org/2000/svg" class="bayit-apartment" id="apartmentSvg"
+    viewBox="-166 0 886 460" role="group" aria-label="איור הדירה">
+    <style>.bayit-room-hit{pointer-events:all}</style>
+    <defs><pattern id="bayit-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9D807A" opacity=".3"/></pattern></defs>
+    <rect x="-166" width="886" height="460" rx="17" fill="#F4EFEC" fill-opacity=".46"/>
+    <rect x="-166" width="886" height="460" rx="17" fill="url(#bayit-dots)"/>
+    <g class="bayit-depth" aria-hidden="true" stroke="#40362F" stroke-width="2" stroke-linejoin="round">
+      <path d="M54 420h637l23 7-24 15H61l-23-8Z" fill="#775744" opacity=".15" stroke="none"/>
+      <path d="M39 32 61 15h626l17 16-24 12H35Z" fill="#EDD2AC"/>
+      <path d="m52 30 14-10h612l10 10Z" fill="#F7E1BF" stroke="none"/>
+      <path d="m680 42 24-11-1 370-19 14 1-357Z" fill="#795C52"/>
+      <path d="m684 214 19-11m-19 214 19-15m-19-178 19-12" stroke="#BE9A82" stroke-width="1.4"/>
+      <path d="m685 415 18-14-3 19-19 15H50l-15-8h646Z" fill="#70554D"/>
+    </g>
+    <g class="bayit-illustration" stroke="#40362F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 42 39 32h641l13 10-10 8H37Z" fill="#D4BAA9"/>
+      <path d="M35 43h648v15H35Z" fill="#A17C71"/>
+      <path d="M33 58h652v357H33Z" fill="#876B60"/>
+      <path d="M23 415h674l-12 12H35Z" fill="#BA9A87"/>
+      <path d="M67 439h135m327 0h125" stroke="#987F78" stroke-width="1.2" stroke-dasharray="2 6"/>
+      <g transform="translate(481 58)">
+        <rect width="204" height="167" fill="#F1DDC4"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#C8A47F"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">מטבח</text>
+        <g transform="translate(31 48)">
+    <rect width="61" height="51" rx="2" fill="#BBD5D0"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <path d="M22 105h109v8H22Z" fill="#947064"/><path d="M27 113h97v47H27Z" fill="#8FA38C"/>
+      <path d="M52 114h56v37H52Z" fill="#5A5951"/><path d="M60 121h40v21H60Z" fill="#ACA399"/>
+      <path d="M54 101h16m11 0h16m8 0h12" stroke-width="3.3"/>
+      <path d="M135 59q0-6 6-6h45q6 0 6 6v100h-57Z" fill="#9ab4b8"/>
+      <g class="bayit-fridge-opening" aria-hidden="true">
+        <rect x="141" y="58" width="45" height="96" rx="4" fill="#eaf7f4"/>
+        <path d="M168 60v92m-24-66h40m-40 28h40m-40 24h40" stroke="#708c84" stroke-width="1.3"/>
+        <path d="M174 75h6v10h-6Z" fill="#e0ab68"/><path d="M171 99h10v14h-10Z" fill="#9cbeaa"/>
+        <circle cx="177" cy="131" r="5" fill="#dd9a75"/><circle cx="172" cy="131" r="4" fill="#dba886"/>
+        <path d="M171 64h10" stroke="#fffdd7" stroke-width="3"/>
+      </g>
+      <g class="bayit-fridge-door">
+        <path d="M135 59q0-6 6-6h45q6 0 6 6v100h-57Z" fill="#D4DCD3"/>
+        <path d="M136 85h55m-47-10v6m0 12v13"/><rect x="173" y="96" width="9" height="10" rx="1" fill="#EEBF80" stroke-width=".8"/>
+      </g>
+      </g><g transform="translate(258 58)">
+        <rect width="204" height="167" fill="#E7DFE9"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#B9A4B4"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">חדר שינה</text>
+        <g transform="translate(28 45)">
+    <rect width="61" height="51" rx="2" fill="#C8D7E3"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <rect x="136" y="43" width="59" height="22" rx="5" fill="#FFF9EB"/><path d="M143 59h43m-9-10h9"/>
+      <path d="M27 101q0-5 5-5h17q5 0 5 5v56H27Z" fill="#9E7F6B"/>
+      <rect x="42" y="107" width="89" height="44" rx="7" fill="#F8E9DE"/><path d="M83 109h44q7 0 7 7v36H78v-39q0-4 5-4Z" fill="#A18AA9"/>
+      <path d="M47 118q0-4 4-4h17q5 0 5 5v13q0 4-4 4H51q-4 0-4-4Z" fill="#FFFAEB"/>
+      <path d="M44 151h90v8H44Z" fill="#9E7F6B"/><path d="M45 160v5m85-5v5"/>
+      <path d="M146 132h42v28h-42Z" fill="#BBA08B"/><path d="M145 132h44m-34 12h20"/><g transform="translate(159 95)">
+    <path d="M13 22c-3-14-12-19-12-19S1 18 13 22c1-14 8-20 12-21 2 10-3 16-11 22" fill="#8CA17F"/>
+    <path d="M2 22h23l-3 15H5Z" fill="#C7886D"/>
+  </g>
+      <path d="M110 96v52m-12 0h24" stroke-width="2.5"/><path d="M97 76h26l7 20H90Z" fill="#F2C383"/>
+      </g><g transform="translate(35 58)">
+        <rect width="204" height="167" fill="#EAD6C9"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#C8A390"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">סלון</text>
+        
+      <path d="M38 46h43v36H38Z" fill="#C79A7D"/><path d="M42 50h35v28H42Z" fill="#FAE8CF"/><path d="m44 75 12-12 7 7 7-9 4 14" fill="#9CA98E" stroke="none"/>
+      <rect x="96" y="40" width="58" height="20" rx="4" fill="#F4F1E4"/><path d="M100 55h50m-50-8h50" stroke-width="1.2"/>
+      <ellipse cx="90" cy="160" rx="65" ry="10" fill="#DDD4B5" stroke="none"/>
+      <rect x="22" y="132" width="21" height="15" rx="3" fill="#F6EBDC"/><path d="M28 138v4m7-4v4"/>
+      <rect x="53" y="104" width="85" height="45" rx="11" fill="#A7AA87"/>
+      <path d="M48 123q-5-9 2-13 7-4 12 4l5 11h59l6-11q4-7 10-4 7 3 3 12l-4 23q-1 6-6 6H57q-6 0-7-6Z" fill="#B7B58D"/>
+      <path d="M58 151v6m77-6v6m-41-32v13"/>
+      <path d="M152 108h50v5h-50Zm4 5v42m42-42v42m-42-12h42" fill="#BA8B69"/>
+      <rect x="161" y="95" width="32" height="10" rx="3" fill="#66645D"/><path d="M166 95V79m22 16V79"/><circle cx="178" cy="100" r="1.8" fill="#D5DBA3" stroke="none"/>
+      </g><g transform="translate(481 245)">
+        <rect width="204" height="167" fill="#D7E8E5"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#A2BCC0"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">חדר רחצה</text>
+        <g transform="translate(26 34)">
+    <rect width="61" height="51" rx="2" fill="#C8D7E3"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <path d="M96 63h53m-53 15h53m-53 15h53m-53 15h53m-37-45v61m18-61v61" stroke="#ABC9C6" stroke-width="1"/>
+      <rect x="141" y="47" width="43" height="48" rx="16" fill="#C6DBE1"/><path d="m147 70 19-16m-17 24 17-15" stroke="#EEFAFA"/>
+      <path d="M140 111h44l-7 13h-30Zm14 13h15v36h-15Z" fill="#FBF9ED"/><path d="M161 110v-10q0-6 7-6h2v4" stroke-width="3"/>
+      <path d="M33 100h26v32H33Z" fill="#F8F3E6"/><path d="M57 121h42l-4 13q-4 11-18 11h-7l-4 14H53l2-17q-7-4-10-13l-2-6Z" fill="#F8F3E6"/>
+      <path d="M51 123h47m-58-18h8"/><path d="M118 66h19v38h-19Z" fill="#9FB9B3"/>
+      </g><g transform="translate(258 245)">
+        <rect width="204" height="167" fill="#E6E8D5"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#AAB397"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">חדר כביסה</text>
+        
+      <path d="M29 59h62m-58-11v86m53-86v86" stroke="#AEB69D" stroke-width="1"/>
+      <rect x="40" y="46" width="42" height="55" rx="11" fill="#F7F2E1"/><path d="M50 100v16h54m-32-16v9h19" fill="none" stroke="#A47B60"/>
+      <path d="M36 135h58l-5 22H41Z" fill="#C2A982"/><path d="M44 140h41m-39 6h36m-32 5h29" stroke-width="1"/>
+      <rect x="124" y="90" width="62" height="69" rx="4" fill="#F4EDDF"/><path d="M125 103h60m-53-7h14m24 0h6"/>
+      <circle cx="155" cy="130" r="19" fill="#B9CBC9"/><circle cx="155" cy="130" r="13" fill="#7D9A9D"/><path d="M143 131q13-10 24 2" stroke="#DBE6DE" stroke-width="1.3"/>
+      <path d="M123 83h65v7h-65Z" fill="#AF9B75"/><path d="M133 70h12l3 13h-18Z" fill="#BE8F7C"/>
+      </g><g transform="translate(35 245)">
+        <rect width="204" height="167" fill="#EEDFC4"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#C3AE8C"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">מרפסת</text>
+        <g transform="translate(30 51)">
+    <rect width="61" height="51" rx="2" fill="#BBD5D0"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <path d="M34 96q8-6 13-1 3-5 11 1 6-4 13 3H34Z" fill="#7D8B74" stroke="none"/>
+      <rect x="98" y="26" width="24" height="58" rx="11" fill="#DCE4DF"/><path d="M110 84v14m0-72v-8" stroke-width="2.5"/>
+      <path d="M163 22v29m-10 0h20l11 19h-42Z" fill="#D3A067"/>
+      <path d="M147 70h32l15 49h-62Z" fill="#F6D690" opacity=".35" stroke="none"/><g transform="translate(115 112)">
+    <path d="M13 22c-3-14-12-19-12-19S1 18 13 22c1-14 8-20 12-21 2 10-3 16-11 22" fill="#8CA17F"/>
+    <path d="M2 22h23l-3 15H5Z" fill="#C7886D"/>
+  </g><g transform="translate(151 122)">
+    <path d="M13 22c-3-14-12-19-12-19S1 18 13 22c1-14 8-20 12-21 2 10-3 16-11 22" fill="#8CA17F"/>
+    <path d="M2 22h23l-3 15H5Z" fill="#C7886D"/>
+  </g>
+      <path d="M21 134h174m-170 17h166m-157-16v27m29-27v27m29-27v27m29-27v27m29-27v27m29-27v27" stroke="#795F51" stroke-width="1.8"/>
+      </g>
+    </g>
+    <g transform="translate(-155 125)" stroke="#40362F" stroke-width="2" stroke-linejoin="round" role="presentation" aria-hidden="true">
+      <path d="M0 0h190v222H0Z" fill="#a28472"/><path d="M8 9h177v190H8Z" fill="#E8D3C0"/><path d="M8 175h177v27H8Z" fill="#CBAA8A"/>
+      <path d="M9 198h177l-12 16H2Z" fill="#745e52"/><path d="M5 3 17-8h171l-8 12Z" fill="#f2d4ae"/>
+      <rect x="30" y="18" width="124" height="23" rx="11" fill="#fff9ee" stroke-width="1"/>
+      <text x="92" y="34" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">כניסה ומסדרון</text>
+      <path d="M71 58h43v122H71Z" fill="#866e62"/><path d="M76 65h33v115H76Z" fill="#c2a388"/><circle cx="103" cy="126" r="2.5" fill="#faf1db"/>
+      <rect x="17" y="54" width="41" height="30" rx="4" fill="#cfdfdc"/><path d="M21 73h33" opacity=".65"/>
+      <rect x="127" y="58" width="43" height="34" rx="4" fill="#f1e8d8"/><rect x="135" y="64" width="24" height="8" rx="1.5" fill="#648382" stroke="none"/>
+      <rect x="20" y="132" width="32" height="34" rx="4" fill="#cfad79"/><path d="M28 142h17m-15 7h13" fill="none" opacity=".8"/>
+      <rect x="135" y="128" width="20" height="37" rx="3" fill="#d7e1da"/><path d="M139 136h12m-12 4h12m-12 4h12" stroke-width=".9"/><circle cx="145" cy="156" r="2.5" fill="#747e70"/>
+    </g>
+    <g data-hotspot="electrical-panel" class="bayit-hotspot" transform="translate(-117 194)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g data-hotspot="electric-meter" class="bayit-hotspot" transform="translate(-9 201)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g data-hotspot="gas-entry" class="bayit-hotspot" transform="translate(-119 275)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g data-hotspot="intercom" class="bayit-hotspot" transform="translate(-9 274)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g aria-hidden="true" stroke="#40362F" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M572 122h27l-4 7h-20Z" fill="#b5c9c0"/><path d="M585 122v-10q0-5 5-5h5v4" fill="none" stroke-width="2"/>
+      <rect x="293" y="327" width="43" height="52" rx="5" fill="#e6dcc7"/><circle cx="315" cy="355" r="13" fill="#82a7a1"/><path d="M302 334h15m-11 20q10-6 18 0" fill="none"/>
+    </g>
+    <g data-hotspot="kitchen-tap" class="bayit-hotspot" transform="translate(594 111)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g>
+    <g data-hotspot="clothes-dryer" class="bayit-hotspot" transform="translate(314 348)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g>
+    <g data-hotspot="fridge" class="bayit-hotspot" transform="translate(645 136)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="gas-stove" class="bayit-hotspot" transform="translate(546 160)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="ac" class="bayit-hotspot" transform="translate(160 108)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="wifi" class="bayit-hotspot" transform="translate(211 145)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="sofa-outlet" class="bayit-hotspot" transform="translate(70 191)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="bed" class="bayit-hotspot" transform="translate(324 174)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="light" class="bayit-hotspot" transform="translate(368 138)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="toilet" class="bayit-hotspot" transform="translate(543 355)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="sink" class="bayit-hotspot" transform="translate(644 341)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="window-mold" class="bayit-hotspot" transform="translate(537 307)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="washing-machine" class="bayit-hotspot" transform="translate(419 359)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g><g data-hotspot="water-heater" class="bayit-hotspot" transform="translate(145 300)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g>
+  </svg>
+            </div>
+          </div>
+          <figure class="tour-spatial" id="tourSpatial" hidden>
+            <canvas id="tourSpatialCanvas" tabindex="0" aria-label="הדגם התלת־ממדי של הדירה. מקשי החצים משנים זווית; החדרים והחפצים זמינים גם בכפתורים."></canvas>
+            <div class="tour-spatial-tools" role="group" aria-label="שליטה במצלמת הדגם">
+              <button type="button" data-spatial-move="right" aria-label="סיבוב ימינה">ימינה</button>
+              <button type="button" data-spatial-move="left" aria-label="סיבוב שמאלה">שמאלה</button>
+              <button type="button" data-spatial-move="up" aria-label="הגבהת זווית המבט">גבוה</button>
+              <button type="button" data-spatial-move="down" aria-label="הנמכת זווית המבט">נמוך</button>
+              <button type="button" data-spatial-move="reset">מרכז</button>
+              <p class="tour-spatial-note">גוררים כדי לסובב<span id="tourSpatialStatus" role="status"></span></p>
+            </div>
+          </figure>
+          <p class="tour-spatial-alert" id="tourSpatialAlert" role="status" hidden></p>
+          <div class="tour-camera" id="tourCamera" role="group" aria-label="זווית המבט">
+            <button type="button" data-angle="right" aria-label="זווית מצד ימין" aria-pressed="false">ימין</button>
+            <button type="button" data-angle="middle" aria-label="זווית חזיתית" aria-pressed="true">חזית</button>
+            <button type="button" data-angle="left" aria-label="זווית מצד שמאל" aria-pressed="false">שמאל</button>
+            <span class="tour-camera-label" aria-hidden="true">זווית המבט</span>
+          </div>
+        </div>
+        <div class="tour-preview" id="tourPreview">
+          <p class="tour-room" id="tourRoom">כל הבית</p>
+          <h3 id="tourPreviewTitle" tabindex="-1">מה נבדוק קודם?</h3>
+          <p class="tour-clue" id="tourClue">בחרו נקודה באיור או חפץ מהרשימה.</p>
+          <p class="tour-fact" id="tourFact" hidden></p>
+          <div class="tour-probe" id="tourProbe" hidden>
+            <button id="tourFridge" type="button" aria-pressed="false" aria-controls="tourProbeNote">פותחים את המקרר באיור</button>
+            <p id="tourProbeNote" role="status">אפשר לפתוח את הדלת באיור ולראות את פנים המקרר.</p>
+          </div>
+          <div class="tour-probe" id="tourSpatialExhibit" hidden>
+            <button type="button" id="tourExhibitBtn" aria-pressed="false" aria-controls="tourExhibitNote"></button>
+            <p id="tourExhibitNote" role="status"></p>
+          </div>
+          <button class="tour-open" id="tourOpen" type="button" hidden>פותחים את ההסבר ←</button>
+          <p class="tour-objects-label">חפצים בחלל הזה</p>
+          <div class="tour-objects" id="tourObjects" role="group" aria-label="חפצים לבחירה"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="find-section" id="find" aria-label="מצאו את הבעיה">
+    <h2>תשובות מהירות</h2>
+    <div class="searchbox">
+      <input id="searchInput" type="search" placeholder="כותבים מה קורה אצלכם, למשל: ריח מהכיור" aria-label="חיפוש לפי תסמין">
+    </div>
+    <div class="search-results" id="searchResults" hidden></div>
+    <p class="quick-label">או לוחצים על הבעיה:</p>
+    <div class="roomchips" id="quickChips" role="group" aria-label="בעיות נפוצות"></div>
+    <p class="tour-entry"><a id="tourEntry" href="#house">רק באתם להסתקרן? סיבוב בדירה ↓</a></p>
+  </section>
+
+  <section class="rooms" id="checklistTeaser" aria-label="צ'ק-ליסט לחורף">
+    <div class="roomcard">
+      <h3>מוכנים לחורף?<span class="count">צ'ק-ליסט עונתי חדש</span></h3>
+      <p class="cl-teaser-sub">עשר בדיקות פשוטות לדירה לפני הגשם ואחריו.</p>
+      <button type="button" class="spotbtn cl-open" id="checklistBtn"><span class="dot" style="background:var(--sun)"></span><span><span class="name">פותחים את הצ'ק-ליסט</span><span class="what">10 בדיקות · הסימונים נשמרים אצלכם במכשיר</span></span><span class="check"></span></button>
+    </div>
+  </section>
+
+  <section class="rooms" aria-label="כל הנושאים">
+    <h2>כל הנושאים, לפי חדרים</h2>
+    <p class="sub">בוחרים את החפץ או הבעיה. מסומן ✓ אחרי שעניתם נכון על השאלה.</p>
+    <div class="roomgrid" id="roomGrid"></div>
+  </section>
+
+  <section class="lesson-zone" aria-live="polite">
+    <div id="lessonMount">
+      <div class="lesson-empty">עוד לא נבחר נושא. לוחצים על בעיה למעלה, והתשובה נפתחת כאן.</div>
+    </div>
+  </section>
+
+  <section class="rooms" id="systemsSection" aria-label="מערכות הבית" style="display:none">
+    <h2>מערכות הבית</h2>
+    <p class="sub">איך דברים מתחברים מאחורי הקירות.</p>
+    <div class="roomgrid" id="systemGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="safety">תרגילי הגז והחשמל מלמדים זיהוי בלבד. בחשד לדליפת גז, בעשן, באש או בסכנה מיידית, מתרחקים ומתקשרים ממקום בטוח לכבאות והצלה (102); בחשד לגז פונים גם למוקד החירום של ספק הגז. בתקלה רגילה פונים לאיש מקצוע מתאים.</p>
+    <p>ההסברים נכתבו במקור ומבוססים על מקורות פתוחים; קישור למקור מופיע בתחתית כל שיעור. נבנה בדצמבר 2026.</p>
+  </div>
+</footer>
+
+<script src="./lessons-data.js"></script>
+<script>
+/* חלל תלת־ממדי מקורי: גאומטריה, מצלמה והקרנת פרצופים, ללא מנוע חיצוני. */
+function createSpatialTour({canvas, status, onRoom, onObject, onProbe, onFailure, buttons}) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const rooms = {
+    kitchen:{label:'מטבח',x:4.4,y:3.05,z:0,wall:'#ffe2b8',floor:'#cfaf83'},
+    bedroom:{label:'חדר שינה',x:0,y:3.05,z:0,wall:'#ebdbeb',floor:'#baa6bd'},
+    living:{label:'סלון',x:-4.4,y:3.05,z:0,wall:'#eed6c9',floor:'#c99f87'},
+    bath:{label:'חדר רחצה',x:4.4,y:0,z:0,wall:'#d5eee8',floor:'#9abdb6'},
+    laundry:{label:'חדר כביסה',x:0,y:0,z:0,wall:'#e7ebd3',floor:'#bfcaac'},
+    balcony:{label:'מרפסת',x:-4.4,y:0,z:0,wall:'#f3e4cb',floor:'#c5b99e'},
+    entry:{label:'כניסה ומסדרון',x:-8.55,y:1.40,z:0,wall:'#efdbc6',floor:'#bba389'},
+  };
+  const spots = {}; let shape = [];
+  let yaw = -.42, pitch = .26, room = 'all', object = '', fridge = false, exhibit = '', active = false;
+  let failure=false, found=new Set(), learned=new Set();
+  let frame=0, targetHits=[], pointer=null, suppressPick=false, width=0, height=0, scale=1;
+  const palette = new Map();
+  const shade=(h,k)=>{
+    const label=h+':'+k;if(palette.has(label))return palette.get(label);
+    const a=h.slice(1).match(/../g).map(x=>Math.min(255,Math.round(parseInt(x,16)*k)));
+    const color='#'+a.map(q=>q.toString(16).padStart(2,'0')).join('');palette.set(label,color);return color;
+  };
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const box=(x,y,z,w,h,d,color,axis)=>{
+    const p=[[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z],[x,y,z+d],[x+w,y,z+d],[x+w,y+h,z+d],[x,y+h,z+d]];
+    if(axis)for(const t of p){const dx=t[0]-axis.x,dz=t[2]-axis.z; t[0]=axis.x+dx*Math.cos(axis.a)-dz*Math.sin(axis.a);t[2]=axis.z+dx*Math.sin(axis.a)+dz*Math.cos(axis.a);}
+    shape.push({p,color});
+  };
+  const paintRoom=(key)=>{
+    const R=rooms[key];const b=(x,y,z,w,h,d,c,a)=>box(R.x+x,R.y+y,R.z+z,w,h,d,c,a&&{...a,x:a.x+R.x,z:a.z+R.z});
+    const pin=(id,label,x,y,z)=>{spots[id]={label,key,p:[R.x+x,R.y+y,R.z+z]};};
+    b(-2.12,-.15,-1.30,4.24,.16,2.58,R.floor);
+    b(-2.12,0,-1.31,4.24,2.55,.13,R.wall);
+    b(-2.12,0,-1.17,.13,2.55,2.42,shade(R.wall,.88));
+    b(1.99,0,-1.17,.13,2.55,2.42,shade(R.wall,.83));
+    // Pen lines and a warmer front edge mark the floor without any flat textures.
+    b(-2.12,-.095,1.10,4.24,.1,.13,shade(R.floor,.77));
+    for(let z=-.92;z<1.02;z+=.34)b(-1.98,.015,z,3.98,.010,.016,shade(R.floor,.87));
+    const win=(x,y,w=.96,h=.69)=>{
+      b(x,y,-1.16,w,h,.04,'#fcf5e7'); b(x+.07,y+.06,-1.10,w-.14,h-.12,.018,'#93c4c4');
+      b(x+w/2-.025,y+.05,-1.07,.05,h-.10,.023,'#eee6d7'); b(x+.05,y+h/2,-1.07,w-.10,.05,.02,'#eee6d7');
+      b(x-.05,y-.04,-1.14,w+.10,.05,.17,'#f8e9d5');
+    };
+    const plant=(x,y,z)=>{
+      b(x,y,z,.30,.28,.28,'#cf866e');b(x+.09,y+.26,z+.11,.09,.43,.08,'#7d9e75');
+      b(x-.04,y+.48,z+.05,.21,.12,.17,'#88aa7d');b(x+.18,y+.58,z+.1,.19,.11,.17,'#73946a');
+    };
+    const appliance=(x,z,body,door)=>{
+      b(x,0,z,.82,.90,.77,body); b(x+.16,.19,z+.77,.50,.46,.029,door);b(x+.13,.76,z+.78,.55,.047,.025,'#5b716f');
+    };
+    if(key==='kitchen'){
+      win(-1.50,1.35,1.13,.77);
+      b(-1.68,0,-.45,2.37,.73,.75,'#88a38b');b(-1.76,.73,-.48,2.52,.12,.85,'#9d7867');
+      b(-1.59,.12,.32,.95,.60,.027,'#5e6d63');b(-1.46,.23,.35,.69,.36,.028,'#738480');
+      for(let i=0;i<3;i++)b(-1.5+i*.22,.86,-.18,.16,.027,.17,'#56605c');
+      b(-.08,.85,-.24,.52,.025,.45,'#a8c6c8');b(.10,.87,-.26,.07,.24,.07,'#6b9293');b(.15,1.04,-.14,.18,.06,.07,'#6b9293');
+      b(.88,0,-.58,1.0,1.84,.88,'#b9d6d4');
+      if(fridge){
+        b(.97,.12,.31,.82,1.58,.10,'#e3f4f2');
+        for(let y=.41;y<1.55;y+=.35)b(.98,y,.42,.74,.038,.25,'#77a8a7');
+        b(1.23,.48,.55,.18,.14,.13,'#f4b883');b(1.45,.84,.56,.15,.23,.13,'#96a77e');b(1.11,1.17,.56,.15,.20,.13,'#e3ab7b');
+        b(.86,.02,.43,.99,1.78,.095,'#d5dfd0',{x:.88,z:.43,a:2.30});
+        b(.95,1.62,.44,.73,.04,.02,'#fff1ba');
+      }else{
+        b(.88,.02,.31,1,1.78,.10,'#d5dfd0');b(.92,1.18,.42,.90,.042,.015,'#8ba5a0');b(1.60,.77,.43,.08,.29,.055,'#718981');
+      }
+      pin('fridge','מקרר',1.71,fridge?2.00:1.48,fridge?.61:1.00);pin('gas-stove','כיריים',-1.25,1.02,.55);pin('kitchen-tap','ברז מטבח',.12,1.17,.55);
+    }
+    if(key==='bedroom'){
+      win(-1.50,1.36);b(-1.40,0,-.34,1.75,.24,1.25,'#997365');b(-1.43,.13,-.44,1.84,.74,.18,'#a98879');
+      b(-1.36,.24,-.30,1.67,.27,1.14,'#fff2e3');b(-1.37,.51,.31,1.66,.052,.55,'#b49ac0');b(-1.26,.51,-.21,.58,.16,.25,'#fbf5e9');
+      b(.86,0,-.42,.69,.62,.70,'#a9896e');b(1.14,.63,-.18,.08,.37,.08,'#99846d');b(1.02,1.00,-.29,.33,.27,.33,exhibit==='light'?'#fff0b6':'#f2bb76');
+      if(exhibit==='light'){
+        b(.28,.54,.03,.70,.025,.38,'#ffe3a1');b(.39,.57,.10,.48,.026,.27,'#fff3c4');
+        b(.50,.60,.17,.20,.02,.13,'#ffe9ad');b(1.09,.94,-.31,.21,.044,.37,'#fff1af');
+      }
+      pin('bed','מזרן ומיטה',-.82,.77,.91);pin('light','מנורת קריאה',1.18,1.38,.37);
+    }
+    if(key==='living'){
+      win(-1.55,1.46);b(-1.60,0,-.38,2.13,.37,1.0,'#93a988');b(-1.56,.37,-.40,2.07,.60,.26,'#b2be9f');
+      b(-1.59,.37,-.11,1.98,.17,.63,'#a8b495');b(-1.59,.39,-.23,.27,.30,.75,'#9dac8c');b(.27,.39,-.23,.27,.30,.75,'#9dac8c');
+      b(.9,0,-.25,.65,.61,.70,'#ad8b77');b(.99,.63,-.10,.43,.13,.25,'#647b77');
+      b(.60,1.64,-1.15,1.25,.33,.26,'#e4eee8');b(.68,1.68,-.89,1.04,.05,.02,'#8ba5a3');
+      b(-1.79,.15,.44,.16,.15,.03,'#ebd9bb');pin('ac','מזגן',1.25,1.94,-.48);pin('wifi','נתב Wi-Fi',1.19,.91,.55);pin('sofa-outlet','שקע ליד הספה',-1.70,.38,.86);
+    }
+    if(key==='bath'){
+      win(-1.51,1.50,1.08,.66);b(-1.40,0,-.21,.66,.55,.71,'#f1f5ef');b(-1.50,.48,.14,.84,.16,.72,'#eef0e5');
+      b(-1.28,.64,.26,.47,.022,.42,'#a5c7bf');b(-1.43,0,-.51,.71,.74,.26,'#f8f4ed');
+      b(.68,0,-.40,.92,.69,.80,'#8aa5a1');b(.57,.69,-.50,1.14,.13,.94,'#ecf0e7');b(.87,.82,-.24,.48,.018,.36,'#b3ceca');
+      b(.66,1.09,-1.14,.92,.73,.04,'#6d9698');b(.76,1.16,-1.08,.70,.58,.02,'#c6e8e7');
+      pin('toilet','ניאגרה',-.98,.97,.67);pin('sink','כיור',1.17,1.01,.64);pin('window-mold','חלון עם אדים',-.98,1.79,-.62);
+    }
+    if(key==='laundry'){
+      win(-1.46,1.42); appliance(-1.16,-.32,'#e8eee2',exhibit==='washing-machine'?'#528883':'#7eaaa9');
+      if(exhibit==='washing-machine')for(let i=0;i<8;i++){const t=i*Math.PI/4;b(-.75+Math.cos(t)*.19,.44+Math.sin(t)*.175,.488,.045,.053,.021,i%2?'#d8eee0':'#ffd78b');}
+      appliance(.22,-.30,'#e7dac6','#91b9b2');
+      b(-.46,.0,.69,.65,.32,.39,'#bc9277');b(-.41,.27,.68,.55,.05,.35,'#d0ad88');
+      pin('washing-machine','מכונת כביסה',-.78,.97,.60);pin('clothes-dryer','מייבש כביסה',.62,.97,.61);
+    }
+    if(key==='balcony'){
+      win(-1.48,1.40,1.16,.75);plant(.97,0,.13);plant(1.38,0,.48);plant(-.40,0,.64);
+      b(-1.44,.97,-1.04,1.02,.40,.42,'#dde6df');b(-1.52,0,-.98,.091,.95,.07,'#a1a595');b(-.49,.04,-.98,.07,.94,.07,'#a1a595');
+      b(-1.96,.36,.98,3.91,.06,.10,'#b28a77');for(let x=-1.88;x<2;x+=.45)b(x,0,1.01,.05,.38,.06,'#ae8b78');
+      pin('water-heater','דוד שמש',-.90,1.22,-.29);
+    }
+    if(key==='entry'){
+      b(-.56,0,-1.10,1.14,2.08,.15,'#b99378');b(-.52,.05,-.94,1.06,1.98,.07,'#c6a88f');b(.32,.85,-.85,.12,.07,.10,'#efcc9a');
+      b(-1.66,1.39,-1.12,.68,.44,.16,'#adc2bd');b(1.04,1.41,-1.12,.66,.46,.17,'#e1e6d9');b(1.18,1.63,-.94,.37,.10,.026,'#668c89');
+      b(-1.50,.29,-1.12,.59,.46,.19,'#c6a978');b(1.18,.48,-1.12,.42,.43,.16,'#acc1b8');
+      pin('electrical-panel','לוח חשמל',-1.33,1.67,-.64);pin('electric-meter','מונה חשמל',1.38,1.70,-.64);pin('gas-entry','מבואת גז',-1.21,.56,-.61);pin('intercom','אינטרקום',1.40,.72,-.61);
+    }
+  };
+  function fail(){
+    if(failure) return;
+    failure=true;active=false;pointer=null;targetHits=[];
+    if(frame)cancelAnimationFrame(frame);frame=0;
+    onFailure();
+  }
+  canvas.addEventListener('contextlost',e=>{e.preventDefault();fail();});
+  function draw(){
+    frame=0;if(!active||!width||!height)return;
+    shape=[];const world=room==='all';const visible=world?Object.keys(rooms):[room];for(const r of visible)paintRoom(r);
+    const focus=world?{x:-1.85,y:2.70,z:-.05}:{x:rooms[room].x,y:rooms[room].y+1.16,z:0};
+    const distance=world?20.1:8.0;const f=world?Math.min(width*1.00,height*1.98):Math.min(width*1.17,height*1.70);
+    const ca=Math.cos(yaw), sa=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+    const project=([x,y,z])=>{x-=focus.x;y-=focus.y;z-=focus.z;const u=ca*x-sa*z,w=sa*x+ca*z;const v=cp*y-sp*w,dep=sp*y+cp*w;const k=f/(distance-dep);return [width/2+u*k,height/2-v*k,dep];};
+    ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,width,height);
+    const g=ctx.createLinearGradient(0,0,0,height);g.addColorStop(0,'#e6d5be');g.addColorStop(1,'#b5a091');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+    const shadow=ctx.createRadialGradient(width*.49,height*.71,1,width*.49,height*.71,width*.41);shadow.addColorStop(0,'#59443b55');shadow.addColorStop(1,'#59443b00');ctx.fillStyle=shadow;ctx.fillRect(0,0,width,height);
+    const indices=[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
+    const light=[.77,1.00,.91,.80,1.06,.70];const faces=[];
+    for(const o of shape){const pv=o.p.map(project);for(let i=0;i<6;i++){let v=indices[i].map(j=>pv[j]);const [x,y]=v[0],[u,w]=v[1],[j,k]=v[2];if((u-x)*(k-y)-(w-y)*(j-x)<=0)continue;faces.push({v,dep:v.reduce((a,q)=>a+q[2],0)/4,color:shade(o.color,light[i])});}}
+    faces.sort((a,b)=>a.dep-b.dep);ctx.lineJoin='round';ctx.strokeStyle='#4b3a325b';ctx.lineWidth=world?.55:.75;
+    for(const {v,color} of faces){ctx.beginPath();ctx.moveTo(v[0][0],v[0][1]);for(let i=1;i<4;i++)ctx.lineTo(v[i][0],v[i][1]);ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.stroke();}
+    targetHits=[];
+    const marker=(anchorX,anchorY,label,id,isRoom,dep)=>{
+      const chosen=object===id, complete=learned.has(id), seen=found.has(id);
+      const r=chosen?14:12;
+      ctx.font='700 10px Rubik, system-ui';
+      const w=isRoom?Math.max(44,ctx.measureText(label).width+14):44, h=44;
+      const legal=(x,y)=>x>=w/2+3&&x<=width-w/2-3&&y>=h/2+3&&y<=height-h/2-3&&targetHits.every(q=>Math.abs(q.x-x)>=(q.w+w)/2+3||Math.abs(q.y-y)>=(q.h+h)/2+3);
+      let x=clamp(anchorX,w/2+3,width-w/2-3),y=clamp(anchorY,h/2+3,height-h/2-3);
+      if(!legal(x,y)){
+        let best=null;
+        for(let yy=h/2+3;yy<height-h/2-2;yy+=5)for(let xx=w/2+3;xx<width-w/2-2;xx+=5){
+          const d=(xx-anchorX)**2+(yy-anchorY)**2;
+          if(legal(xx,yy)&&(!best||d<best.d))best={x:xx,y:yy,d};
+        }
+        if(best){x=best.x;y=best.y;}else return;
+      }
+      if(Math.hypot(x-anchorX,y-anchorY)>7){ctx.strokeStyle='#55473b'; ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(anchorX,anchorY);ctx.lineTo(x,y);ctx.stroke();}
+      if(isRoom){
+        ctx.fillStyle='#fff8e9';ctx.strokeStyle='#806a54';ctx.lineWidth=1;
+        ctx.beginPath();if(typeof ctx.roundRect==='function')ctx.roundRect(x-w/2,y-12,w,24,7);else ctx.rect(x-w/2,y-12,w,24);
+        ctx.fill();ctx.stroke();ctx.fillStyle='#2c271e';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,y);
+      } else {
+        ctx.fillStyle=complete?'#34546a':seen?'#285e4f':'#262626';ctx.strokeStyle=chosen?'#ffd16a':'#fdf5e4';ctx.lineWidth=chosen?3:2;
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#fffaef';ctx.font='700 16px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(complete?'✓':seen?'◇':'+',x,y+.2);
+      }
+      targetHits.push({id,isRoom,x,y,w,h,dep});
+    };
+    const markers=world?visible.map(k=>{const r=rooms[k];return {id:k,p:[r.x,r.y+2.33,1.14],label:k==='entry'?'כניסה':k==='bath'?'רחצה':r.label};}):Object.entries(spots).filter(([,P])=>P.key===room).map(([id,P])=>({id,p:P.p,label:P.label}));
+    markers.map(m=>({...m,screen:project(m.p)})).sort((a,b)=>b.screen[2]-a.screen[2]).forEach(m=>marker(m.screen[0],m.screen[1],m.label,m.id,world,m.screen[2]));
+  }
+  function queue(){if(active&&!failure&&!frame)frame=requestAnimationFrame(()=>{try{draw();}catch(e){fail();}});}
+  function resize(){const bounds=canvas.getBoundingClientRect();width=bounds.width;height=bounds.height;if(!width||!height)return;scale=Math.min(devicePixelRatio||1,2);const w=Math.round(width*scale),h=Math.round(height*scale);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;queue();}
+  function aim(dx=0,dy=0,reset=false){
+    const wasYaw=yaw,wasPitch=pitch;
+    if(reset){yaw=-.42;pitch=.26;}else{yaw=clamp(yaw+dx,-.69,.69);pitch=clamp(pitch+dy,.08,.65);}
+    if(wasYaw===yaw&&wasPitch===pitch){
+      const limit='הגעתם לקצה הטווח של המצלמה.';if(status.textContent!==limit)status.textContent=limit;return;
+    }
+    const direction=yaw<-.10?'משמאל':yaw>.10?'מימין':'מהחזית';
+    status.textContent=reset?'המבט חזר לנקודת ההתחלה.':`מבט ${direction}, גובה ${Math.round(pitch*180/Math.PI)} מעלות.`;queue();
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.spatialMove;if(d==='left')aim(-.19);if(d==='right')aim(.19);if(d==='up')aim(0,.14);if(d==='down')aim(0,-.14);if(d==='reset')aim(0,0,true);}));
+  canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,.11],ArrowDown:[0,-.11],Home:[0,0,true]}[e.key];if(d){e.preventDefault();aim(...d);}});
+  canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;suppressPick=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};});
+  canvas.addEventListener('pointermove',e=>{
+    if(!pointer||e.pointerId!==pointer.id)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+    if(!pointer.moved&&Math.abs(dx)<7&&Math.abs(dy)<7)return;
+    if(!pointer.moved&&e.pointerType==='touch'&&Math.abs(dx)<Math.abs(dy)){pointer.vertical=true;return;}
+    if(pointer.vertical)return;
+    if(!pointer.moved){pointer.moved=true;try{canvas.setPointerCapture(e.pointerId);}catch{}}
+    yaw=clamp(pointer.yaw+dx/220,-.69,.69);if(e.pointerType==='mouse')pitch=clamp(pointer.pitch+dy/230,.08,.65);queue();
+  });
+  canvas.addEventListener('pointercancel',()=>{pointer=null;suppressPick=true;});
+  canvas.addEventListener('pointerleave',()=>{if(pointer&&!pointer.moved)pointer=null});
+  canvas.addEventListener('pointerup',e=>{
+    if(!pointer||e.pointerId!==pointer.id)return;suppressPick=pointer.moved||pointer.vertical||Math.abs(e.clientX-pointer.x)>8||Math.abs(e.clientY-pointer.y)>8;pointer=null;
+  });
+  canvas.addEventListener('click',e=>{
+    if(suppressPick || !active)return;
+    const b=canvas.getBoundingClientRect(); const x=e.clientX-b.left,y=e.clientY-b.top;
+    const hits=targetHits.filter(h=>Math.abs(x-h.x)<=h.w/2&&Math.abs(y-h.y)<=Math.max(22,h.h/2));
+    hits.sort((i,j)=>{const a=Math.hypot(x-i.x,y-i.y),b=Math.hypot(x-j.x,y-j.y);return Math.abs(a-b)<4?j.dep-i.dep:a-b;});
+    const nearest=hits[0];if(nearest?.isRoom)onRoom(nearest.id);else if(nearest)onObject(nearest.id);
+  });
+  const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;if(ro)ro.observe(canvas);else window.addEventListener('resize',resize);
+  return { setActive(v){active=v;if(v)resize();else if(frame){cancelAnimationFrame(frame);frame=0;}}, update(crop,id,door,detail,seen,finished){room=crop;object=id;fridge=door;exhibit=detail;found=seen;learned=finished;queue();}, snapshot(){return {yaw,pitch,room,object,fridge,active,faces:shape.length,markers:targetHits.map(({id,x,y,w,h})=>({id,x,y,w,h}))};} };
+}
+
+
+const CROPS = {"kitchen": "478 53 224 180", "bedroom": "255 53 224 180", "living": "32 53 224 180", "bath": "478 240 224 180", "laundry": "255 240 224 180", "balcony": "32 240 224 180", "entry": "-174 106 212 240", "all": "-166 0 886 460"};
+const ROOM_TO_CROP = {"kitchen": "kitchen", "living": "living", "bedroom": "bedroom", "bathroom": "bath", "laundry": "laundry", "balcony": "balcony", "entry": "entry"};
+
+const LESSONS = DATA.lessons;
+const byId = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+const LETTERS = ['א','ב','ג','ד'];
+const STORE_KEY = 'bayit-progress-v1';
+
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]')); } catch (e) {}
+let current = null;
+let answered = false;
+
+const svg = document.getElementById('apartmentSvg');
+const mapScroll = document.getElementById('mapScroll');
+const roomGrid = document.getElementById('roomGrid');
+const roomChips = document.getElementById('roomChips');
+const lessonMount = document.getElementById('lessonMount');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+function saveDone(){ try { localStorage.setItem(STORE_KEY, JSON.stringify([...done])); } catch (e) {} }
+
+function updateProgress(){
+  document.getElementById('progressText').textContent = done.size + '/' + LESSONS.length + ' פינות';
+  document.getElementById('progressBar').style.width = (done.size / LESSONS.length * 100) + '%';
+  document.querySelectorAll('.bayit-hotspot').forEach(g => {
+    g.classList.toggle('is-done', done.has(g.dataset.hotspot));
+  });
+  document.querySelectorAll('.spotbtn').forEach(b => {
+    const d = done.has(b.dataset.id);
+    b.classList.toggle('is-done', d);
+    const chk = b.querySelector('.check');
+    if (chk) chk.textContent = d ? '✓ נלמד' : '';
+  });
+  updateTour();
+}
+
+let tourCrop = 'all';
+let tourSpot = null;
+let fridgeOpen = false;
+let spatialTour = null;
+let spatialActive = false;
+let spatialExhibit = ''; 
+const tourPins = [...svg.querySelectorAll('.bayit-hotspot')];
+const tourTitle = document.getElementById('tourPreviewTitle');
+const tourOpen = document.getElementById('tourOpen');
+const tourObjects = document.getElementById('tourObjects');
+const TOUR_KEY = 'bayit-tour-v1';
+const tourVisited = new Set();
+const tourRound = new Set();
+try {
+  const stored = JSON.parse(localStorage.getItem(TOUR_KEY) || '[]');
+  if (Array.isArray(stored)) for (const id of stored) if (LESSONS.some(x => x.id === id)) tourVisited.add(id);
+} catch (e) {}
+const TOUR_FACTS = {
+  fridge: 'המקרר לא מייצר קור: הוא מעביר חום מתוכו אל המטבח.',
+  sink: 'העיקול שומר מעט מים, והמים חוסמים את ריח הביוב.',
+  toilet: 'מים יכולים לדלוף מהניאגרה ישר לתוך האסלה, בלי להרטיב את הרצפה.',
+  'window-mold': 'אחרי מקלחת, אדי מים מהחדר יכולים להפוך לטיפות על זכוכית קרה.',
+  ac: 'המספר בשלט הוא היעד לחדר, לא הטמפרטורה של האוויר שיוצא מהמזגן.',
+  'gas-stove': 'ריח גז הוא סימן אזהרה גם כשהכיריים כבויות. מתרחקים ומזעיקים עזרה ממקום בטוח.',
+  'washing-machine': 'קפלי הגומי סביב הדלת יכולים להישאר לחים גם כשהסחיטה כבר נגמרה.',
+  wifi: 'קירות יכולים להחליש את האות האלחוטי גם כשקו האינטרנט תקין.',
+  light: 'ואט מודד הספק. לומן מתאר כמה אור הנורה מפיקה.',
+  'water-heater': 'הקולט מחמם את המים, והמיכל המבודד שומר עליהם לשימוש מאוחר יותר.',
+  'sofa-outlet': 'מפצל מוסיף מקומות לחיבור, לא עוד יכולת נשיאה לשקע.',
+  bed: 'שינוי של הרגל אחד בכל פעם עוזר לגלות מה באמת משפיע על ההירדמות.'
+};
+const tourMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+function setView(cropKey){
+  if (cropKey === 'all') tourSpot = null;
+  if (cropKey !== 'kitchen') fridgeOpen = false;
+  tourCrop = cropKey;
+  mapScroll.dataset.overview = String(cropKey === 'all');
+  svg.querySelectorAll('.bayit-room-hit').forEach(hit => {
+    hit.setAttribute('aria-hidden', String(cropKey !== 'all'));
+    hit.setAttribute('tabindex', cropKey === 'all' ? '0' : '-1');
+    hit.style.display = cropKey === 'all' ? '' : 'none';
+  });
+  svg.setAttribute('viewBox', CROPS[cropKey] || CROPS.all);
+  roomChips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.crop === cropKey)));
+  if (tourSpot && cropKey !== 'all' && ROOM_TO_CROP[byId[tourSpot].room] !== cropKey) tourSpot = null;
+  updateTour();
+}
+function updateTour(){
+  const l = byId[tourSpot];
+  const showProbe = l?.id === 'fridge';
+  if (!showProbe) fridgeOpen = false;
+  document.getElementById('tourProbe').hidden = !showProbe;
+  mapScroll.dataset.fridge = fridgeOpen ? 'open' : 'closed';
+  updateFridge();
+  resizeTourTargets();
+  const inView = x => tourCrop === 'all' || ROOM_TO_CROP[x.room] === tourCrop;
+  const room = Object.keys(ROOM_TO_CROP).find(key => ROOM_TO_CROP[key] === tourCrop);
+  document.getElementById('tourRoom').textContent = l ? DATA.rooms[l.room].name : (room ? DATA.rooms[room].name : 'כל הבית');
+  document.getElementById('tourMapLabel').textContent = room ? DATA.rooms[room].name : 'כל הבית';
+  document.getElementById('tourCount').replaceChildren(Object.assign(document.createElement('b'), {textContent: `${tourVisited.size} מתוך ${LESSONS.length}`}), ' גילויים');
+  document.querySelectorAll('#tourSegments span').forEach((seg, i) => seg.classList.toggle('lit', i < tourVisited.size));
+  tourTitle.textContent = l ? l.name : 'מה נבדוק קודם?';
+  document.getElementById('tourClue').textContent = l ? l.title : 'בחרו נקודה באיור או חפץ מהרשימה.';
+  const fact = document.getElementById('tourFact');
+  fact.hidden = !l;
+  fact.textContent = l ? (l.fact || TOUR_FACTS[l.id] || l.steps[0]) : '';
+  document.getElementById('tourPreview').dataset.discovery = String(!!l);
+  tourOpen.hidden = !l;
+  if (l) tourOpen.setAttribute('aria-label', 'פותחים את ההסבר על ' + l.name);
+  for (const pin of tourPins) {
+    const x = byId[pin.dataset.hotspot];
+    const visible = inView(x) && tourCrop !== 'all';
+    pin.setAttribute('aria-hidden', String(!visible));
+    pin.setAttribute('tabindex', visible ? '0' : '-1');
+    pin.setAttribute('aria-pressed', String(x.id === tourSpot));
+    pin.setAttribute('data-tour-selected', String(x.id === tourSpot));
+    const found = tourVisited.has(x.id);
+    pin.dataset.found = String(found);
+    pin.dataset.learned = String(done.has(x.id));
+    pin.setAttribute('aria-label', x.name + ', ' + DATA.rooms[x.room].name + (done.has(x.id) ? ', נלמד' : found ? ', התגלה' : ''));
+  }
+  for (const b of tourObjects.children) {
+    const x = byId[b.dataset.tourSpot];
+    b.hidden = !inView(x);
+    b.dataset.found = String(tourVisited.has(x.id));
+    b.dataset.learned = String(done.has(x.id));
+    b.setAttribute('aria-label', x.name + (done.has(x.id) ? ', נלמד' : tourVisited.has(x.id) ? ', התגלה' : ''));
+    b.setAttribute('aria-pressed', String(x.id === tourSpot));
+  }
+}
+function previewSpot(id){
+  if (tourCrop === 'all') setView(ROOM_TO_CROP[byId[id].room]);
+  if (tourSpot !== id) { fridgeOpen = false; updateFridge(); }
+  tourSpot = id;
+  const first = !tourVisited.has(id);
+  tourVisited.add(id);
+  tourRound.add(id);
+  if (first) try { localStorage.setItem(TOUR_KEY, JSON.stringify([...tourVisited])); } catch (e) {}
+  updateTour();
+  const fact = document.getElementById('tourFact');
+  fact.classList.remove('reveal');
+  if (first) { void fact.offsetWidth; fact.classList.add('reveal'); }
+  tourTitle.focus({preventScroll:true});
+  const top = document.querySelector('.top').getBoundingClientRect().bottom;
+  const rect = document.getElementById('tourPreview').getBoundingClientRect();
+  if (rect.top < top || tourOpen.getBoundingClientRect().bottom > innerHeight - 8) {
+    document.getElementById('tourPreview').scrollIntoView({behavior:tourMotion(), block:'start'});
+  }
+}
+function resizeTourTargets(){
+  const vb = svg.viewBox.baseVal;
+  const factor = Math.min(svg.clientWidth / vb.width, svg.clientHeight / vb.height);
+  if (!factor) return;
+  for (const pin of tourPins) pin.querySelector('.bayit-pin-hit').setAttribute('r', Math.max(29, 24 / factor));
+}
+const SPATIAL_EXHIBITS = {
+  light:{label:'מאירים את אזור הקריאה בדגם',note:'האהיל מכוון את האור לאזור קטן. הלומן מתאר את כמות האור, לא את הכיוון שלו.'},
+  'washing-machine':{label:'מגלים את התוף בדגם',note:'רואים את החורים שבתוף. בזמן הסחיטה, מים עוברים דרכם אל מחוץ לתוף הפנימי.'}
+};
+function updateSpatialExhibit(){
+  const detail = spatialActive && SPATIAL_EXHIBITS[tourSpot];
+  const panel = document.getElementById('tourSpatialExhibit');
+  panel.hidden = !detail;
+  if (!detail || spatialExhibit !== tourSpot) spatialExhibit = '';
+  if (!detail) return;
+  const open = spatialExhibit === tourSpot;
+  const btn = document.getElementById('tourExhibitBtn');
+  btn.setAttribute('aria-pressed', String(open));
+  btn.textContent = open ? 'סוגרים את ההמחשה' : detail.label;
+  document.getElementById('tourExhibitNote').textContent = open ? detail.note : '';
+}
+function updateFridge(){
+  const button = document.getElementById('tourFridge');
+  mapScroll.dataset.fridge = fridgeOpen ? 'open' : 'closed';
+  button.setAttribute('aria-pressed', String(fridgeOpen));
+  button.textContent = fridgeOpen ? 'סוגרים את המקרר באיור' : 'פותחים את המקרר באיור';
+  updateSpatialExhibit();
+  spatialTour?.update(tourCrop, tourSpot, fridgeOpen, spatialExhibit, tourVisited, done);
+  document.getElementById('tourProbeNote').textContent = fridgeOpen ? 'האור נדלק, ורואים את התא. כשהדלת פתוחה, אוויר חם מהמטבח נכנס פנימה.' : 'אפשר לפתוח את הדלת באיור ולראות את פנים המקרר.';
+}
+function buildTour(){
+  const spatialToggle = document.getElementById('tourSpatialToggle');
+  document.getElementById('tourExhibitBtn').addEventListener('click', () => {
+    spatialExhibit = spatialExhibit ? '' : tourSpot;
+    updateSpatialExhibit();
+    spatialTour?.update(tourCrop, tourSpot, fridgeOpen, spatialExhibit, tourVisited, done);
+  });
+  function spatialFailure(){
+    const restoreFocus = document.getElementById('tourSpatial').contains(document.activeElement);
+    spatialActive = false;
+    spatialToggle.setAttribute('aria-pressed','false');
+    mapScroll.hidden = false;
+    document.getElementById('tourSpatial').hidden = true;
+    document.getElementById('tourAngle').hidden = false;
+    document.getElementById('tourCamera').hidden = mapScroll.dataset.depth !== 'true';
+    document.getElementById('tourSpatialAlert').hidden = false;
+    document.getElementById('tourSpatialAlert').textContent = 'לא הצלחנו להציג את הדגם. האיור הרגיל עדיין זמין.';
+    spatialToggle.hidden = true;
+    updateSpatialExhibit();
+    if (restoreFocus) roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  }
+  let spatialLoading = false;
+  const spatialArgs = () => ({canvas:document.getElementById('tourSpatialCanvas'),status:document.getElementById('tourSpatialStatus'),buttons:document.querySelectorAll('[data-spatial-move]'),onRoom: key => { setView(key); },onObject:id => { if (byId[id]) previewSpot(id); },onProbe: () => { fridgeOpen = !fridgeOpen; updateFridge(); }, onFailure:spatialFailure});
+  spatialToggle.addEventListener('click', async () => {
+    if (spatialLoading) return;
+    if (!spatialTour) {
+      spatialLoading = true;
+      const spatialStatus = document.getElementById('tourSpatialStatus');
+      spatialStatus.textContent = 'טוענים את הדגם…';
+      try {
+        const [THREE, spatial3d] = await Promise.all([import('./three.module.min.js'), import('./spatial3d.js')]);
+        spatialTour = spatial3d.createSpatial3DTour({THREE, shell:document.querySelector('.tour-shell'), ...spatialArgs()});
+      } catch (e) { spatialTour = null; }
+      if (!spatialTour) {
+        try {
+          spatialTour = createSpatialTour(spatialArgs());
+        } catch (e) {}
+      }
+      spatialLoading = false;
+      spatialStatus.textContent = '';
+      if (!spatialTour) { spatialFailure(); roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true}); return; }
+    }
+    spatialActive = !spatialActive;
+    spatialToggle.setAttribute('aria-pressed', String(spatialActive));
+    spatialToggle.textContent = spatialActive ? '◈ חזרה לאיור' : '◈ דגם תלת־ממדי';
+    document.getElementById('tourSpatial').hidden = !spatialActive;
+    document.getElementById('tourAngle').hidden = spatialActive;
+    document.getElementById('tourCamera').hidden = spatialActive || mapScroll.dataset.depth !== 'true';
+    mapScroll.hidden = spatialActive;
+    spatialTour.setActive(spatialActive);
+    updateSpatialExhibit();
+    spatialTour.update(tourCrop, tourSpot, fridgeOpen, spatialExhibit, tourVisited, done);
+  });
+  mapScroll.dataset.angle = 'middle';
+  document.getElementById('tourCamera').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    mapScroll.dataset.angle = b.dataset.angle;
+    document.getElementById('tourCamera').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.getElementById('tourFridge').addEventListener('click', () => { fridgeOpen = !fridgeOpen; updateFridge(); });
+  const shell = document.querySelector('.tour-shell');
+  document.getElementById('fastEntry').addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.getElementById('searchInput').focus({preventScroll:true});
+    document.getElementById('find').scrollIntoView({behavior:tourMotion(),block:'start'});
+  });
+  document.getElementById('tourNight').addEventListener('click', e => {
+    const night = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(night));
+    shell.dataset.night = String(night);
+  });
+  const NS = 'http://www.w3.org/2000/svg';
+  for (const [room, cropKey] of Object.entries(ROOM_TO_CROP)) {
+    const [x,y,w,h] = CROPS[cropKey].split(' ').map(Number);
+    const rect = document.createElementNS(NS, 'rect');
+    for (const [name,value] of Object.entries({x:x+4,y:y+4,width:w-8,height:h-8,rx:5,class:'bayit-room-hit',role:'button','aria-label':'כניסה ל'+DATA.rooms[room].name})) rect.setAttribute(name, value);
+    const enter = () => {
+      setView(cropKey);
+      roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    };
+    rect.addEventListener('click', enter);
+    rect.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
+    svg.append(rect);
+  }
+  document.getElementById('tourSegments').append(...LESSONS.map(() => document.createElement('span')));
+  for (const pin of tourPins) {
+    const l = byId[pin.dataset.hotspot];
+    pin.setAttribute('role', 'button');
+    pin.setAttribute('aria-label', l.name + ', ' + DATA.rooms[l.room].name);
+    pin.addEventListener('click', () => previewSpot(l.id));
+    pin.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); previewSpot(l.id); }
+    });
+  }
+  for (const l of LESSONS) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.tourSpot = l.id; b.textContent = l.name;
+    b.addEventListener('click', () => previewSpot(l.id));
+    tourObjects.appendChild(b);
+  }
+  document.getElementById('tourAngle').addEventListener('click', e => {
+    const depth = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(depth));
+    mapScroll.dataset.depth = String(depth);
+    document.getElementById('tourCamera').hidden = !depth;
+  });
+  document.getElementById('tourShuffle').addEventListener('click', () => {
+    let choices = LESSONS.filter(x => !tourVisited.has(x.id));
+    if (!choices.length) choices = LESSONS.filter(x => !tourRound.has(x.id) && x.id !== tourSpot);
+    if (!choices.length) {
+      tourRound.clear();
+      if (tourSpot) tourRound.add(tourSpot);
+      choices = LESSONS.filter(x => x.id !== tourSpot);
+    }
+    const next = choices[Math.floor(Math.random() * choices.length)];
+    setView(ROOM_TO_CROP[next.room]);
+    previewSpot(next.id);
+  });
+  tourOpen.addEventListener('click', () => {
+    if (!tourSpot) return;
+    lastOriginEl = tourOpen;
+    selectLesson(tourSpot, true);
+  });
+  document.getElementById('tourEntry').addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.getElementById('tourHeading').focus({preventScroll:true});
+    document.getElementById('house').scrollIntoView({behavior:tourMotion(), block:'start'});
+  });
+  setView('all');
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeTourTargets).observe(svg);
+  else window.addEventListener('resize', resizeTourTargets);
+}
+
+/* quick problem chips: no typing, straight to the answer */
+const QUICK = [
+  {label: 'נמלים במטבח', kind: 'system', id: 'sys-indoor-insects', caseId: 'case-ants-trail'},
+  {label: 'ריח מהכיור', kind: 'lesson', id: 'sink'},
+  {label: 'החשמל נפל', kind: 'lesson', id: 'fridge'},
+  {label: 'הפח מסריח', kind: 'system', id: 'sys-trash-bin', caseId: 'case-bin-smell'},
+  {label: 'זרם חלש בברז', kind: 'lesson', id: 'sink', caseId: 'weak-flow'},
+  {label: 'עלים מצהיבים', kind: 'system', id: 'sys-houseplants', caseId: 'case-yellow-leaves'},
+];
+function buildQuick(){
+  const box = document.getElementById('quickChips');
+  for (const q of QUICK) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = q.label;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      lastOriginEl = b;
+      if (q.kind === 'lesson') selectLesson(q.id, true);
+      else selectSystem(q.id, true);
+      if (q.caseId) {
+        const gen = navGen;
+        setTimeout(() => {
+          if (gen !== navGen) return;
+          const card = document.querySelector('.casecard[data-case="' + q.caseId + '"]');
+          if (card) {
+            card.scrollIntoView({behavior:tourMotion(), block:'start'});
+            const h = card.querySelector('h4');
+            if (h) setTimeout(() => { if (gen === navGen) h.focus({preventScroll: true}); }, 400);
+          }
+        }, 750);
+      }
+    });
+    box.appendChild(b);
+  }
+}
+
+function buildChips(){
+  const mk = (key, label) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.dataset.crop = key;
+    b.setAttribute('aria-pressed', String(key === 'all'));
+    b.addEventListener('click', () => { setView(key); });
+    return b;
+  };
+  roomChips.appendChild(mk('all', 'כל הבית'));
+  for (const [key, room] of Object.entries(DATA.rooms)) roomChips.appendChild(mk(ROOM_TO_CROP[key], room.name));
+}
+
+function buildRooms(){
+  for (const [key, room] of Object.entries(DATA.rooms)) {
+    const items = LESSONS.filter(l => l.room === key);
+    if (!items.length) continue;
+    const card = document.createElement('div');
+    card.className = 'roomcard';
+    const countText = items.length === 1 ? 'פינה אחת' : items.length === 2 ? 'שתי פינות' : items.length + ' פינות';
+    card.innerHTML = '<h3>' + esc(room.name) + '<span class="count">' + countText + '</span></h3>';
+    for (const l of items) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'spotbtn'; b.dataset.id = l.id;
+      b.setAttribute('aria-current', 'false');
+      b.innerHTML = '<span class="dot"></span><span><span class="name">' + esc(l.name) + '</span>' +
+        '<span class="what">' + esc(l.title) + '</span></span><span class="check"></span>';
+      b.addEventListener('click', () => selectLesson(l.id, true));
+      card.appendChild(b);
+    }
+    roomGrid.appendChild(card);
+  }
+}
+
+/* --- systems: cross-room mechanisms with real-life cases --- */
+const SYSTEMS = DATA.systems || [];
+const SYSTEMS_BY_ID = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
+const CASES_BY_HOTSPOT = {};
+SYSTEMS.forEach(s => s.cases.forEach(c => {
+  if (!c.hotspot) return;
+  (CASES_BY_HOTSPOT[c.hotspot] = CASES_BY_HOTSPOT[c.hotspot] || []).push({...c, system: s.id});
+}));
+
+function buildSystems(){
+  if (!SYSTEMS.length) return;
+  document.getElementById('systemsSection').style.display = '';
+  const grid = document.getElementById('systemGrid');
+  for (const s of SYSTEMS) {
+    const card = document.createElement('div');
+    card.className = 'roomcard';
+    card.innerHTML = '<h3>' + esc(s.title) + '</h3><p style="margin:4px 0 0;color:var(--muted);font-size:14.5px">' + esc(s.teaser) + '</p>';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'spotbtn'; b.dataset.sys = s.id;
+    b.innerHTML = '<span class="dot" style="background:var(--teal)"></span><span><span class="name">צופים במערכת</span><span class="what">' + s.cases.length + ' תרחישים מהחיים</span></span>';
+    b.addEventListener('click', () => selectSystem(s.id, true));
+    card.appendChild(b);
+    grid.appendChild(card);
+  }
+}
+
+let navGen = 0;
+let lastRoute = null;
+let lastOriginEl = null;
+function selectSystem(id, scroll){
+  stopSim();
+  navGen++;
+  lastRoute = {type: 'system', id};
+  current = null;
+  const s = SYSTEMS_BY_ID[id];
+  document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
+  document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', 'false'));
+  const links = s.hotspots.filter(h => byId[h]).map(h =>
+    '<button type="button" class="spotbtn sysjump" data-id="' + h + '"><span class="dot"></span><span><span class="name">' + esc(byId[h].name) + '</span><span class="what">' + esc(byId[h].title) + '</span></span></button>').join('');
+  lessonMount.innerHTML =
+    '<article class="lesson" id="lessonCard">' +
+      '<div class="crumb">מערכות הבית</div>' +
+      '<h2 tabindex="-1" id="lessonHeading">' + esc(s.title) + '</h2>' +
+      '<p class="intro">' + esc(s.teaser) + '</p>' +
+      '<h3>המסלול בבית</h3>' +
+      sysFlowSvg(s) +
+      '<div class="sys-stages">' + s.diagram.map(d => '<div class="sys-stage"><b>' + esc(d.label) + '</b><span>' + esc(d.detail) + '</span></div>').join('') + '</div>' +
+      (s.experiment ? '<h3>' + esc(s.experiment.title) + '</h3><p style="margin:0">' + esc(s.experiment.prompt) + '</p>' +
+        '<div class="sim-controls" style="margin:10px 0 0">' + s.experiment.controls.map((c, i) => '<button type="button" class="expbtn" data-sys="' + s.id + '" data-i="' + i + '">' + esc(c.label) + '</button>').join('') + '</div>' +
+        '<div class="feedback" role="status" aria-live="polite" data-exp="' + s.id + '"></div>' +
+        '<p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)">' + esc(s.experiment.alt) + '</p>' : '') +
+      (links ? '<h3>הפינות במערכת</h3><div>' + links + '</div>' : (s.room_names && s.room_names.length ? '<p class="intro" style="font-size:15px;color:var(--muted)">איפה בבית: ' + esc(s.room_names.join(', ')) + '</p>' : '')) +
+      '<h3>תרחישים מהחיים</h3>' +
+      s.cases.map(c => caseHtml(c)).join('') +
+      (s.sources ? '<p class="lesson-src">מקורות להעמקה: ' + s.sources.map(x => '<a href="' + x.url + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>').join(' · ') + '</p>' : '') +
+      '<div class="lesson-nav"><button type="button" id="backBtn">חזרה לבית</button></div>' +
+    '</article>';
+  lessonMount.querySelectorAll('.sysjump').forEach(b => b.addEventListener('click', () => selectLesson(b.dataset.id, true)));
+  lessonMount.querySelectorAll('.expbtn').forEach(b => b.addEventListener('click', () => {
+    const sys = SYSTEMS_BY_ID[b.dataset.sys];
+    const ctrl = sys.experiment.controls[parseInt(b.dataset.i, 10)];
+    const fb = lessonMount.querySelector('[data-exp="' + b.dataset.sys + '"]');
+    fb.className = 'feedback show good';
+    fb.innerHTML = '<div class="verdict">' + esc(ctrl.label) + '</div><p>' + esc(ctrl.reveal) + '</p>';
+    lessonMount.querySelectorAll('.expbtn[data-sys="' + b.dataset.sys + '"]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  wireCases(lessonMount);
+  document.getElementById('backBtn').addEventListener('click', () => backToHouse(true));
+  if (scroll) {
+    document.getElementById('lessonMount').scrollIntoView({behavior:tourMotion(), block:'start'});
+    const h = document.getElementById('lessonHeading');
+    if (h) { const gen = navGen; setTimeout(() => { if (navGen === gen && h.isConnected) h.focus({preventScroll:true}); }, tourMotion() === 'instant' ? 0 : 350); }
+  }
+  const targetHash = '#/system/' + id;
+  if (location.hash !== targetHash) {
+    try { history.pushState(null, '', targetHash); }
+    catch (e) { suppressHash = true; location.hash = targetHash; }
+  }
+}
+
+function caseHtml(c){
+  return '<div class="casecard" data-case="' + c.id + '" data-correct="' + c.correct + '">' +
+    '<h4 tabindex="-1">' + esc(c.title) + '</h4>' +
+    (c.firstStep ? '<div class="answer-first"><b>בקצרה: </b>' + esc(c.firstStep) + '</div>' : '') +
+    '<div class="symptoms">' + c.symptoms.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' +
+    '<p class="q">' + esc(c.question) + '</p>' +
+    '<div class="opts">' +
+      c.options.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + esc(o.text) + '</span></button>').join('') +
+    '</div>' +
+    '<div class="feedback" role="status" aria-live="polite"></div>' +
+    '<div class="contrast" hidden><b>מתי זה משהו אחר?</b> ' + esc(c.contrast) + '<br><b>הצעד הבטוח הבא:</b> ' + esc(c.safeNext) + '</div>' +
+  '</div>';
+}
+
+function wireCases(root){
+  root.querySelectorAll('.casecard').forEach(card => {
+    const correct = parseInt(card.dataset.correct, 10);
+    const fb = card.querySelector('.feedback');
+    const contrast = card.querySelector('.contrast');
+    card.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const i = parseInt(btn.dataset.i, 10);
+      const c = [...SYSTEMS.flatMap(s => s.cases)].find(x => x.id === card.dataset.case);
+      const opt = c.options[i];
+      fb.className = 'feedback show ' + (i === correct ? 'good' : 'bad');
+      fb.innerHTML = '<div class="verdict">' + (i === correct ? '✓ נכון!' : '✗ לא הפעם') + '</div><p>' + esc(opt.feedback) + '</p>';
+      fb.scrollIntoView({behavior:tourMotion(), block:'nearest'});
+      if (i === correct) {
+        card.querySelectorAll('.opt').forEach(b => {
+          b.disabled = true;
+          if (parseInt(b.dataset.i, 10) === correct) b.classList.add('is-correct'); else b.classList.add('is-dim');
+        });
+        contrast.hidden = false;
+      } else {
+        btn.classList.add('is-wrong'); btn.disabled = true;
+        const retry = document.createElement('button');
+        retry.type = 'button'; retry.className = 'retry'; retry.textContent = 'עוד ניסיון';
+        retry.addEventListener('click', () => {
+          card.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('is-wrong'); });
+          fb.innerHTML = ''; fb.className = 'feedback';
+          card.querySelector('.opt')?.focus();
+        });
+        fb.append(retry);
+      }
+    }));
+  });
+}
+
+/* --- reusable system flow diagram (text stages remain the accessible equivalent) --- */
+function sysFlowSvg(s){
+  if (!s.diagram || s.diagram.length < 2) return '';
+  // pipe motif only where the content is actually plumbing; elsewhere a neutral dotted connector
+  const PIPE_SYSTEMS = ['water-loop', 'clog-prevention', 'moisture-path'];
+  const isPipe = PIPE_SYSTEMS.includes(s.id);
+  const n = s.diagram.length;
+  const W = 720, pad = 70, y = 52;
+  const gap = (W - pad * 2) / (n - 1);
+  const xs = s.diagram.map((_, i) => W - pad - gap * i); // RTL: first stage on the right
+  let pipes = '';
+  for (let i = 0; i < n - 1; i++) {
+    pipes += (isPipe ? '<line x1="' + (xs[i] - 30) + '" y1="' + y + '" x2="' + (xs[i + 1] + 30) + '" y2="' + y + '" class="sysflow-pipe"/>' : '') +
+             '<line x1="' + (xs[i] - 30) + '" y1="' + y + '" x2="' + (xs[i + 1] + 30) + '" y2="' + y + '" class="sysflow-dash"/>';
+  }
+  const nodes = s.diagram.map((d, i) =>
+    '<g transform="translate(' + xs[i] + ' ' + y + ')">' +
+      '<circle r="24" fill="#FFF9EE" stroke="#251F21" stroke-width="2.5"/>' +
+      '<circle r="17" fill="#73a89a"/>' +
+      '<text y="6" text-anchor="middle" class="sysflow-num">' + (i + 1) + '</text>' +
+    '</g>').join('');
+  return '<svg class="sysflow" viewBox="0 0 720 104" aria-hidden="true" focusable="false">' + pipes + nodes + '</svg>';
+}
+
+/* --- symptom search: find a problem without knowing the room or its name --- */
+function norm(s){ return s.replace(/["'\u05F3\u05F4.,!?؟:;()\[\]]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function normWord(w){
+  if (w.length > 3 && /^[הבלמשוכ]/.test(w)) return w.slice(1);
+  return w;
+}
+/* everyday words people type, expanded to the terms the content uses */
+const QUERY_EXPANSIONS = {
+  'ריח': ['ריח','מסריח','ביוב','עולה'],
+  'חשמל': ['חשמל','הפסקת','נפל'],
+  'אינטרנט': ['אינטרנט','wifi','wi-fi','רשת','נתב','איטי'],
+  'זבובים': ['זבוב','זבובים','זבובי','זבובונים','פירות'],
+  'גוקים': ['ג\'וקים','גוקים','מקק'],
+  'מים': ['מים','ברז','ניקוז','זרם'],
+};
+const LESSON_KEYWORDS = {
+  'fridge': 'הפסקת חשמל חשמל נפל אין חשמל אוכל מתקלקל',
+  'sink': 'ריח מסריח ביוב עולה ניקוז סתום',
+  'toilet': 'מים זורמים נזילה חשבון מים',
+  'window-mold': 'עובש אדים לחות כתם רטוב',
+  'ac': 'חם לא מקרר מטפטף',
+  'gas-stove': 'גז ריח גז בלון',
+  'washing-machine': 'כביסה מסריחת ריח בגדים',
+  'wifi': 'אינטרנט איטי רשת מתנתק',
+  'light': 'נורה נשרפת מהבהב להחליף',
+  'water-heater': 'מים חמים אין מים חמים מקלחת קרה',
+  'sofa-outlet': 'שקע חם שרוף ניצוץ',
+  'bed': 'מזרון רטיבות שקע במזרן להפוך סיבוב ראש רגליים',
+  'electrical-panel': 'לוח חשמל ממסר פחת פקק מאזת מאמ״ת מפסק קופץ',
+  'electric-meter': 'מונה חשמל קוטש קריאת צריכת חשמל חשבון',
+  'gas-entry': 'ריח גז מבואת גז ארון גז',
+  'intercom': 'אינטרקום דלת כניסה שומעים זמזם',
+  'kitchen-tap': 'ברז מטפטף נזילה פיית ברז מטבח',
+  'clothes-dryer': 'מייבש לא מייבש מסנן מוך כביסה לחה',
+};
+function hayMatch(hay, w){
+  const variants = QUERY_EXPANSIONS[w] || [w];
+  return variants.some(v => hay.includes(v)) || (normWord(w) !== w && hay.includes(normWord(w)));
+}
+function searchSymptoms(q){
+  q = norm(q);
+  if (q.length < 2) return [];
+  const words = q.split(' ').filter(w => w.length > 1);
+  if (!words.length) return [];
+  const scored = [];
+  const consider = (kind, id, caseId, label, sub, room, hay, systemId) => {
+    const score = words.filter(w => hayMatch(hay, w)).length;
+    const need = words.length <= 2 ? words.length : Math.ceil(words.length / 2);
+    if (score >= need) scored.push({kind, id, caseId, label, sub, room, score, systemId});
+  };
+  for (const l of LESSONS) {
+    const hay = norm([l.name, l.title, l.intro, l.question, LESSON_KEYWORDS[l.id] || '', ...l.steps, ...l.options].join(' '));
+    consider('lesson', l.id, null, l.name, l.title, DATA.rooms[l.room].name, hay);
+  }
+  for (const s of SYSTEMS) for (const c of s.cases) {
+    const hay = norm([c.title, s.title, c.question, ...c.symptoms, ...c.options.map(o => o.text)].join(' '));
+    consider('case', c.hotspot, c.id, c.title, 'תרחיש: ' + c.symptoms.join(' · '), s.title, hay, s.id);
+  }
+  const noSpin = /(?:כביס|מכונה)/.test(q) && /(?:סוחט|סחט|סחיט|ספוג|רטוב)/.test(q);
+  const noHot = /מים חמים|מקלחת קרה/.test(q) && /אין|נגמר|קרה|לא מחמם|דוד/.test(q);
+  const promoted = noSpin ? {kind:'case',id:'washing-machine',caseId:'wet-laundry-after-spin',systemId:'laundry-cycle'} : noHot ? {kind:'lesson',id:'water-heater'} : null;
+  if (promoted) {
+    const i = scored.findIndex(r => promoted.caseId ? r.caseId === promoted.caseId : r.kind === 'lesson' && r.id === promoted.id);
+    if (i >= 0) scored[i].score = words.length + 1;
+    else if (promoted.caseId) {
+      const sys = SYSTEMS_BY_ID[promoted.systemId];
+      const c = sys.cases.find(x => x.id === promoted.caseId);
+      scored.push({...promoted, label:c.title, sub:'תרחיש: ' + c.symptoms.join(' · '), room:sys.title, score:words.length + 1});
+    } else {
+      const l = byId[promoted.id];
+      scored.push({...promoted, label:l.name, sub:l.title, room:DATA.rooms[l.room].name, score:words.length + 1});
+    }
+  }
+  scored.sort((a, b) => b.score - a.score);
+  const best = scored.length ? scored[0].score : 0;
+  const filtered = best >= words.length ? scored.filter(r => r.score >= best) : scored;
+  return filtered.slice(0, 8);
+}
+let searchTimer = null;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const box = document.getElementById('searchResults');
+    const q = e.target.value;
+    const results = searchSymptoms(q);
+    if (norm(q).length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = results.length
+      ? results.map(r => '<button type="button" class="spotbtn" data-kind="' + r.kind + '" data-id="' + (r.id || '') + '" data-sys="' + (r.systemId || '') + '" data-case="' + (r.caseId || '') + '"><span class="dot"></span><span><span class="name">' + esc(r.label) + '</span><span class="what">' + esc(r.room) + ' · ' + esc(r.sub) + '</span></span></button>').join('')
+      : '<p class="search-empty">לא מצאנו משהו שמתאים. נסו מילה אחרת, למשל: ריח, נזילה, חשמל.</p>';
+    box.querySelectorAll('.spotbtn').forEach(b => b.addEventListener('click', () => {
+      const jumpToCase = () => {
+        if (!b.dataset.case) return;
+        const gen = navGen;
+        setTimeout(() => {
+          if (gen !== navGen) return;
+          const card = document.querySelector('.casecard[data-case="' + b.dataset.case + '"]');
+          if (card) {
+            card.scrollIntoView({behavior:tourMotion(), block:'start'});
+            const h = card.querySelector('h4');
+            if (h) setTimeout(() => { if (gen === navGen) h.focus({preventScroll: true}); }, 400);
+          }
+        }, 750);
+      };
+      lastOriginEl = b;
+      if (b.dataset.kind === 'lesson') selectLesson(b.dataset.id, true);
+      else if (b.dataset.id) { selectLesson(b.dataset.id, true); jumpToCase(); }
+      else if (b.dataset.sys) { selectSystem(b.dataset.sys, true); jumpToCase(); }
+    }));
+  }, 200);
+});
+
+function selectLesson(id, scroll){
+  stopSim();
+  navGen++;
+  lastRoute = {type: 'lesson', id};
+  current = id; answered = false;
+  document.querySelectorAll('.bayit-hotspot').forEach(g => {
+    if (g.dataset.hotspot === id) g.setAttribute('data-selected', 'true');
+    else g.removeAttribute('data-selected');
+  });
+  document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id)));
+  renderLesson();
+  if (scroll) {
+    document.getElementById('lessonMount').scrollIntoView({behavior:tourMotion(), block:'start'});
+    const h = document.getElementById('lessonHeading');
+    if (h) { const gen = navGen; setTimeout(() => { if (navGen === gen && h.isConnected) h.focus({preventScroll:true}); }, tourMotion() === 'instant' ? 0 : 350); }
+  }
+  const targetHash = '#/lesson/' + id;
+  if (location.hash !== targetHash) {
+    try { history.pushState(null, '', targetHash); }
+    catch (e) { suppressHash = true; location.hash = targetHash; }
+  }
+}
+
+
+/* --- seasonal winter checklist: preventive readiness (pattern: This Old House seasonal checklist, Family Handyman renter winterization) --- */
+const WINTER = [
+  {id:'seal', what:'חלונות אטומים לפני הגשם', why:'בודקים מבפנים אם מרגישים רוח ליד חלון סגור. אם יש רווח או סימני חדירת מים, מתעדים ובדירה שכורה מעדכנים את בעל הדירה.', tags:['לבעל הדירה'], link:{type:'system', id:'moisture-path', label:'כתם רטוב: מה מקור המים?'}},
+  {id:'drain', what:'ניקוז המרפסת פנוי', why:'אם הפתח נגיש מרצפת המרפסת, בודקים שאין עליו עלים או לכלוך. אם מים עומדים או שהפתח לא נגיש, פונים לבעל הדירה או לוועד לפי העניין.', tags:[], link:{type:'system', id:'water-loop', label:'מים בבית: מהמד עד לניקוז'}},
+  {id:'damp', what:'סיבוב רטיבות אחרי הגשם הראשון', why:'מסתכלים בתקרה, בפינות ומסביב לחלונות. כתם חדש? מצלמים, רושמים תאריך ומעדכנים את בעל הדירה מיד.', tags:['לבעל הדירה'], link:{type:'system', id:'moisture-path', label:'כתם רטוב: מה מקור המים?'}},
+  {id:'heater', what:'הדוד מוכן לעבודה', why:'שמים לב בשימוש רגיל אם יש מים חמים כצפוי. אם לא, מתעדים מתי זה קורה ופונים לבעל הדירה או לאיש מקצוע. לא פותחים את הדוד ולא עולים לגג.', tags:[], link:{type:'lesson', id:'water-heater', label:'השמש מחממת, הדוד שומר'}},
+  {id:'ac-heat', what:'המזגן עובר לחימום', why:'אם המזגן מיועד גם לחימום, מעבירים למצב חום לפי הוראות היצרן ובודקים אם יוצא אוויר חם. אם לא, לא פותחים את היחידה כדי לחפש תקלה.', tags:[], link:{type:'lesson', id:'ac', label:'המספר בשלט הוא יעד, לא מהירות'}},
+  {id:'air', what:'מאווררים אחרי המקלחת', why:'מאווררים במהלך המקלחת ואחריה. אם כתמי רטיבות נשארים או חוזרים, מתעדים ובודקים מה מקור הלחות.', tags:[], link:{type:'lesson', id:'window-mold', label:'הטיפות על החלון לא באו מבחוץ'}},
+  {id:'outlet', what:'שמים לב לסימני אזהרה ליד השקע', why:'אם הבחנתם בחריכה, ריח שרוף, פצפוץ או חום מורגש, לא מתקרבים או נוגעים ולא מנתקים. כשיש עשן, אש או סכנה מיידית, מתרחקים ומתקשרים ל-102 ממקום בטוח. אחרת לא משתמשים בשקע ופונים לחשמלאי מורשה.', tags:['איש מקצוע'], link:{type:'lesson', id:'sofa-outlet', label:'ריח שרוף או סימן חריכה ליד שקע'}},
+  {id:'gas', what:'זוכרים מה עושים אם יש ריח גז', why:'אם יש חשד לריח גז, לא נוגעים במתגים או במכשירים ולא מחפשים את המקור. מתרחקים, וממקום בטוח מתקשרים ל-102 ולמוקד החירום של ספק הגז.', tags:['חירום: 102'], link:{type:'lesson', id:'gas-stove', label:'ריח גז? לא מחפשים את התקלה'}},
+  {id:'mainvalve', what:'יודעים איפה סוגרים מים', why:'מבררים איפה ברז המים הראשי של הדירה. אם לא יודעים איזה ברז שייך לדירה, שואלים את בעל הדירה או את ועד הבית.', tags:[], link:{type:'system', id:'first-apartment', label:'יום קבלת המפתח: ארבע בדיקות'}},
+  {id:'fridge', what:'המקרר מוכן להפסקת חשמל', why:'כשהחשמל נופל, משאירים את דלת המקרר סגורה ורושמים מתי התחילה ההפסקה.', tags:[], link:{type:'lesson', id:'fridge', label:'לאן נעלם החום מהמקרר?'}},
+];
+const WINTER_KEY = 'bayit-winter-v1';
+let winterDone = new Set();
+try { winterDone = new Set(JSON.parse(localStorage.getItem(WINTER_KEY) || '[]')); } catch (e) {}
+function saveWinter(){ try { localStorage.setItem(WINTER_KEY, JSON.stringify([...winterDone])); } catch (e) {} }
+
+let checklistReturnItem = null;
+function selectChecklist(scroll){
+  stopSim();
+  const gen = ++navGen;
+  lastRoute = {type: 'checklist', id: 'winter'};
+  current = null;
+  document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
+  document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', 'false'));
+  renderChecklist();
+  if (scroll) {
+    const returned = checklistReturnItem && lessonMount.querySelector('[data-item="' + checklistReturnItem + '"] .cl-link');
+    const heading = document.getElementById('lessonHeading');
+    (returned || lessonMount).scrollIntoView({behavior:'instant', block:returned ? 'center' : 'start'});
+    if (gen === navGen) (returned || heading).focus({preventScroll:true});
+  }
+  checklistReturnItem = null;
+  const targetHash = '#/checklist';
+  if (location.hash !== targetHash) {
+    try { history.pushState(null, '', targetHash); }
+    catch (e) { suppressHash = true; location.hash = targetHash; }
+  }
+}
+
+function renderChecklist(){
+  lessonMount.innerHTML =
+    '<article class="lesson checklist" id="lessonCard">' +
+      '<div class="crumb">צ\u05F3ק-ליסט עונתי</div>' +
+      '<h2 tabindex="-1" id="lessonHeading">מוכנים לחורף?</h2>' +
+      '<div class="answer-first"><b>בקצרה: </b>עשר בדיקות פשוטות לדירה לפני הגשם ואחריו. מסמנים מה שעשיתם, והסימון נשמר אצלכם במכשיר.</div>' +
+      '<p class="cl-progress" role="status" id="clProgress"></p>' +
+      WINTER.map(it =>
+        '<div class="cl-item' + (winterDone.has(it.id) ? ' is-checked' : '') + '" data-item="' + it.id + '">' +
+          '<input type="checkbox" id="cl-' + it.id + '"' + (winterDone.has(it.id) ? ' checked' : '') + '>' +
+          '<span><label class="cl-what" for="cl-' + it.id + '">' + esc(it.what) + '</label>' +
+          '<span class="cl-why">' + esc(it.why) + '</span>' +
+          (it.tags.length ? '<span class="cl-tags">' + it.tags.map(t => '<span class="cl-tag' + (t === 'איש מקצוע' ? ' pro' : '') + '">' + esc(t) + '</span>').join('') + '</span>' : '') +
+          '<a class="cl-link" href="#/' + it.link.type + '/' + it.link.id + '">להסבר: ' + esc(it.link.label) + '</a></span>' +
+        '</div>').join('') +
+      '<p class="lesson-src">בהשראת רשימות התחזוקה העונתיות של <a href="https://www.thisoldhouse.com/yards/fall-home-maintenance-checklist" target="_blank" rel="noopener">This Old House</a> ושל <a href="https://www.familyhandyman.com/article/how-to-winterize-apartment/" target="_blank" rel="noopener">Family Handyman</a> (באנגלית), מותאם לדירה בישראל.</p>' +
+      '<div class="lesson-nav"><button type="button" id="backBtn">חזרה לבית</button></div>' +
+    '</article>';
+  updateClProgress();
+  lessonMount.querySelectorAll('.cl-item').forEach(item => {
+    item.querySelector('.cl-link').addEventListener('click', () => { checklistReturnItem = item.dataset.item; });
+    const box = item.querySelector('input');
+    box.addEventListener('change', () => {
+      if (box.checked) winterDone.add(item.dataset.item); else winterDone.delete(item.dataset.item);
+      saveWinter();
+      item.classList.toggle('is-checked', box.checked);
+      updateClProgress();
+    });
+  });
+  document.getElementById('backBtn').addEventListener('click', () => backToHouse(true));
+}
+function updateClProgress(){
+  const el = document.getElementById('clProgress');
+  if (el) el.textContent = 'סימנתם ' + winterDone.size + ' מתוך ' + WINTER.length + (winterDone.size === WINTER.length ? '. סיימתם את הרשימה ✔' : '');
+}
+
+let suppressHash = false;
+function backToHouse(scroll){
+  stopSim();
+  navGen++;
+  const fromId = current;
+  const fromRoute = lastRoute;
+  const originEl = lastOriginEl;
+  lastRoute = null;
+  lastOriginEl = null;
+  current = null;
+  lessonMount.innerHTML = '<div class="lesson-empty">עוד לא נבחרה פינה. לוחצים על נקודה בבית או על חפץ מהרשימה, וההסבר נפתח כאן.</div>';
+  document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
+  document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', 'false'));
+  if (location.hash !== '' && location.hash !== '#/') {
+    try { history.pushState(null, '', '#/'); }
+    catch (e) { suppressHash = true; location.hash = ''; }
+  }
+  let origin = null;
+  if (originEl && document.contains(originEl)) origin = originEl;
+  if (!origin && fromRoute?.type === 'checklist') origin = document.getElementById('checklistBtn');
+  if (!origin && fromId) origin = document.querySelector('.spotbtn[data-id="' + fromId + '"]');
+  if (!origin && fromRoute && fromRoute.type === 'system') origin = document.querySelector('#systemGrid .spotbtn[data-sys="' + fromRoute.id + '"]');
+  if (scroll && origin) {
+    origin.scrollIntoView({behavior:tourMotion(), block:'center'});
+    const gen = navGen;
+    setTimeout(() => { if (navGen === gen && origin.isConnected && document.activeElement !== origin) origin.focus({preventScroll: true}); }, tourMotion() === 'instant' ? 0 : 350);
+  } else if (scroll) {
+    mapScroll.scrollIntoView({behavior:tourMotion(), block:'start'});
+  }
+}
+window.addEventListener('hashchange', () => {
+  if (suppressHash) { suppressHash = false; return; }
+  const mm = location.hash.match(/^#\/lesson\/([\w-]+)$/);
+  const sm = location.hash.match(/^#\/system\/([\w-]+)$/);
+  const cm = location.hash.match(/^#\/checklist$/);
+  if (mm && byId[mm[1]] && current !== mm[1]) selectLesson(mm[1], true);
+  else if (sm && SYSTEMS_BY_ID[sm[1]]) selectSystem(sm[1], true);
+  else if (cm) selectChecklist(true);
+  else if (!mm && !sm && !cm && (current || lastRoute)) backToHouse(true);
+});
+
+const LESSON_FLOWS = {
+  fridge:['תא המקרר','המערכת מעבירה חום','אוויר במטבח'],sink:['כיור','מים שנשארים בסיפון','צינור הביוב'],
+  toilet:['מים בניאגרה','מעבר נפתח בהדחה','מים זורמים לקערה'], 'window-mold':['אוויר לח','זכוכית קרה','טיפות על הזכוכית'],
+  ac:['חום בחדר','המזגן מעביר חום','החום נפלט בחוץ'], 'gas-stove':['ריח מחשיד','לא בודקים את המקור','מקום בטוח ופנייה לעזרה'],
+  'washing-machine':['התוף מסתובב','מים מתנקזים','לחות יכולה להישאר בגומייה'], wifi:['הנתב משדר','קירות מחלישים את האות','המכשיר קולט'],
+  light:['ואט: הספק','לומן: כמות אור','האהיל מכוון את האור'], 'water-heater':['קרינת שמש','הקולט מחמם מים','המיכל שומר חום'],
+  'sofa-outlet':['שקע','מפצל: יותר מקומות','מגבלת העומס לא משתנה'], bed:['הגוף מפעיל לחץ','שכבות המזרן מחלקות את העומס','הוראות הדגם קובעות איך מתחזקים'],
+  'electrical-panel':['כניסת חשמל','לוח סגור ומסומן','מעגלים ברחבי הדירה'],
+  'electric-meter':['הדירה משתמשת בחשמל','מונה מודד אנרגיה','הקריאה מצטברת'],
+  'gas-entry':['אספקת גז','תוואי סגור','מכשיר גז מתאים'], intercom:['קריאה מהכניסה','דיבור עם הדירה','מחליטים אם לפתוח'],
+  'kitchen-tap':['מים בצנרת','ידית משנה את הזרימה','המים יוצאים מפיית הברז'],
+  'clothes-dryer':['התוף מסובב את הכביסה','אוויר אוסף לחות','הלחות יוצאת או מתעבה לפי הדגם']
+};
+function backToLessonRoom(room){
+  setView(ROOM_TO_CROP[room]);
+  lastOriginEl = roomChips.querySelector('[aria-pressed="true"]');
+  backToHouse(true);
+}
+function lessonDetails(l){
+  const parts = [['תחזוקה שוטפת ובדיקות פשוטות', l.maintenance],['תקלות נפוצות ומה בודקים בבטחה', l.troubleshooting],['מתי פונים לבעל מקצוע', l.professional]];
+  const html = parts.filter(([,items]) => items?.length).map(([name,items]) => '<section><h3>' + name + '</h3><ul>' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</ul></section>').join('');
+  return html ? '<div class="lesson-details">' + html + '</div>' : '';
+}
+function renderLesson(){
+  const l = byId[current];
+  const room = DATA.rooms[l.room];
+  const srcs = (DATA.sources[l.id] || []).map(s => '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>').join(' · ');
+  const idx = LESSONS.findIndex(x => x.id === l.id);
+  const answerText = l.answer || ANSWERS[l.id];
+  const flow = l.flow || LESSON_FLOWS[l.id];
+  const next = LESSONS[(idx + 1) % LESSONS.length];
+  lessonMount.innerHTML =
+    '<article class="lesson" id="lessonCard">' +
+      '<div class="crumb">' + esc(room.name) + ' · פינה ' + (idx + 1) + ' מתוך ' + LESSONS.length + '</div>' +
+      '<h2 tabindex="-1" id="lessonHeading">' + esc(l.title) + '</h2>' +
+      '<p class="objname">החפץ: ' + esc(l.name) + '</p>' +
+      (answerText ? '<div class="answer-first"><b>בקצרה: </b>' + esc(answerText) + '</div>' : '') +
+      (SAFETY[l.id] ? '<div class="safety-banner ' + SAFETY[l.id].tone + '">' + esc(SAFETY[l.id].text) + '</div>' : '') +
+      '<p class="intro">' + esc(l.intro) + '</p>' +
+      '<h3>איך זה עובד?</h3>' +
+      (flow ? '<ol class="lesson-flow" aria-label="המחשה: איך זה עובד">' + flow.map(n => '<li>' + esc(n) + '</li>').join('') + '</ol>' : '') +
+      '<ol class="steps">' + l.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+      (SIMS[l.id] ? '<div id="simMount"></div>' : '') +
+      lessonDetails(l) +
+      '<div class="lesson-nav"><button type="button" class="primary" id="startQuiz" aria-expanded="false" aria-controls="lessonQuiz">בואו נתרגל תרחיש ←</button></div>' +
+      '<section class="quiz" id="lessonQuiz" hidden><h3 id="quizHeading" tabindex="-1">תרגול: ' + esc(l.name) + '</h3>' +
+        '<p class="q">' + esc(l.question) + '</p>' +
+        '<div class="opts" id="opts">' +
+          l.options.map((o, i) =>
+            '<button type="button" class="opt" data-i="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>'
+          ).join('') +
+        '</div>' +
+        '<div class="feedback" id="feedback" role="status" aria-live="polite"></div>' +
+      '</section>' +
+      (CASES_BY_HOTSPOT[l.id] ? '<h3>תרחישים מהחיים</h3>' + CASES_BY_HOTSPOT[l.id].map(c => caseHtml(c)).join('') : '') +
+      (srcs ? '<p class="lesson-src">מקורות להעמקה: ' + srcs + '</p>' : '') +
+      '<div class="lesson-nav">' +
+        '<button type="button" class="primary" id="nextBtn">לפינה הבאה: ' + esc(next.name) + '</button>' +
+        '<button type="button" id="backBtn">חזרה לחדר: ' + esc(room.name) + '</button>' +
+      '</div>' +
+    '</article>';
+  document.getElementById('startQuiz').addEventListener('click', e => {
+    e.currentTarget.setAttribute('aria-expanded','true');
+    const quiz = document.getElementById('lessonQuiz');
+    quiz.hidden = false;
+    document.getElementById('quizHeading').focus({preventScroll:true});
+    quiz.scrollIntoView({behavior:tourMotion(),block:'start'});
+  });
+  document.querySelectorAll('#opts .opt').forEach(btn =>
+    btn.addEventListener('click', () => answer(parseInt(btn.dataset.i, 10))));
+  wireCases(lessonMount);
+  if (SIMS[l.id]) SIMS[l.id](document.getElementById('simMount'));
+  document.getElementById('nextBtn').addEventListener('click', () => selectLesson(next.id, true));
+  document.getElementById('backBtn').addEventListener('click', () => backToLessonRoom(l.room));
+}
+
+/* --- answer first: the immediate verified action, before explanation/model/quiz --- */
+const ANSWERS = {
+  'fridge': 'בהפסקת חשמל: הדלת נשארת סגורה ורושמים מתי החשמל נפל. דלת סגורה קונה שעות של קור.',
+  'sink': 'כיור שלא היה בשימוש ומסריח: מזרימים מים לתוך הניקוז ובודקים אם הריח נחלש.',
+  'toilet': 'טיפות צבע מאכל במיכל, בלי הדחה: אם הצבע הגיע לקערה, יש נזילה פנימית שכדאי לטפל בה.',
+  'window-mold': 'טיפות על הזכוכית אחרי מקלחת: מאווררים במהלך המקלחת ואחריה.',
+  'ac': 'המספר בשלט הוא יעד, לא מהירות. מכווננים לטמפרטורה רגילה ונותנים לחדר זמן.',
+  'gas-stove': 'ריח גז: לא נוגעים במתג או מכשיר, מתרחקים ומתקשרים ל-102 ממקום בטוח.',
+  'washing-machine': 'ניגוב וייבוש לפי הוראות היצרן יכולים לצמצם ריח. משאירים את דלת המכונה פתוחה לאוורור רק כשאין לילדים או לחיות מחמד גישה אליה.',
+  'wifi': 'מכבים את הנתב לחצי דקה ומדליקים. אם זה חוזר: מעלים ומרכזים אותו בבית.',
+  'light': 'כדי להשוות בהירות, מחפשים לומן על האריזה. אם המנורה מהבהבת שוב ושוב, יש סימני חריכה או ריח שרוף, לא נוגעים ופונים לחשמלאי מורשה.',
+  'water-heater': 'אם אין מים חמים באופן חוזר, מתעדים מתי זה קורה ופונים לבעל הדירה או לטכנאי דודים. לא עולים לגג ולא מתפעלים את לוח החשמל כחלק מהבדיקה.',
+  'sofa-outlet': 'ריח שרוף, חריכה, חום מורגש או פצפוץ ליד שקע: לא מתקרבים, לא נוגעים ולא מנתקים. אם יש עשן, אש או סכנה מיידית, מתרחקים ומתקשרים ל-102 ממקום בטוח. אחרת לא משתמשים בשקע ופונים לחשמלאי מורשה.',
+  'bed': 'בדקו בתווית אם מותר לסובב את המזרן מקצה לקצה או להפוך אותו. אלה שתי פעולות שונות.',
+};
+
+/* --- safety banners: verified safe first actions, before everything else --- */
+const SAFETY = {
+  'gas-stove': { tone: 'danger', text: 'חשד לריח גז הוא חירום עכשיו: לא נוגעים במתג או מכשיר, לא מחפשים את המקור. מתרחקים, וממקום בטוח מתקשרים ל-102 ולמוקד החירום של ספק הגז.' },
+  'sofa-outlet': { tone: 'warn', text: 'עשן, אש או סכנה מיידית: מתרחקים ומתקשרים ל-102 ממקום בטוח. בלי סכנה מיידית, סימני אזהרה עדיין מחייבים להימנע משימוש בשקע ולפנות לחשמלאי מורשה. לא מתקרבים, לא נוגעים ולא מנתקים כדי לבדוק.' },
+};
+
+/* --- simulations: visible causal action, one per lesson that has one --- */
+let simTimer = null;
+function stopSim(){ if (simTimer) { clearInterval(simTimer); simTimer = null; } }
+
+function simFridge(mount){
+  const ROOM = 25, COLD = 4;
+  let temp = COLD, power = true, door = false;
+  mount.innerHTML =
+    '<div class="sim-box">' +
+      '<div class="sim-title">מעבדה קטנה: משחקים עם המקרר</div>' +
+      '<div class="sim-stage">' +
+        '<div class="sim-fridge" id="simFridge"><div class="sim-door"></div><div class="sim-temp" id="simTemp"></div></div>' +
+        '<div class="sim-status" id="simStatus" aria-live="polite"></div>' +
+      '</div>' +
+      '<div class="sim-controls">' +
+        '<button type="button" id="simPower" aria-pressed="true">מדמים הפסקת חשמל</button>' +
+        '<button type="button" id="simDoor" aria-pressed="false">פותחים את הדלת</button>' +
+        '<button type="button" id="simReset">מאפסים</button>' +
+      '</div>' +
+      '<p class="sim-status" style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">שימו לב איך הטמפרטורה מגיבה לכל פעולה. אחרי זה באה השאלה.</p>' +
+    '</div>';
+  const fridge = document.getElementById('simFridge');
+  const tempEl = document.getElementById('simTemp');
+  const statusEl = document.getElementById('simStatus');
+  const powerBtn = document.getElementById('simPower');
+  const doorBtn = document.getElementById('simDoor');
+  function draw(){
+    const ratio = (temp - COLD) / (ROOM - COLD);
+    fridge.style.background = 'hsl(' + (205 - 170 * ratio) + ' 45% ' + (88 - 12 * ratio) + '%)';
+    fridge.classList.toggle('open', door);
+    tempEl.textContent = Math.round(temp) + '°';
+    let s;
+    if (power && temp <= COLD + 0.5) s = 'קר ויציב. המדחס מפנה חום החוצה.';
+    else if (power && door) s = 'המדחס עובד, אבל חום נכנס מהדלת הפתוחה.';
+    else if (power) s = 'הטמפרטורה יורדת בחזרה.';
+    else if (door) s = 'מתחמם מהר! בלי חשמל ועם דלת פתוחה.';
+    else s = 'מתחמם לאט. הדלת הסגורה שומרת על הקור.';
+    statusEl.textContent = s;
+    powerBtn.textContent = power ? 'מדמים הפסקת חשמל' : 'מסיימים את ההפסקה המדומה';
+    powerBtn.setAttribute('aria-pressed', String(power));
+    doorBtn.textContent = door ? 'סוגרים את הדלת' : 'פותחים את הדלת';
+    doorBtn.setAttribute('aria-pressed', String(door));
+  }
+  function tick(){
+    if (power && door) temp = Math.max(COLD, temp - 0.15);
+    else if (power) temp = Math.max(COLD, temp - 1.1);
+    else if (door) temp = Math.min(ROOM, temp + 1.6);
+    else temp = Math.min(ROOM, temp + 0.4);
+    draw();
+  }
+  powerBtn.addEventListener('click', () => { power = !power; draw(); });
+  doorBtn.addEventListener('click', () => { door = !door; draw(); });
+  document.getElementById('simReset').addEventListener('click', () => { temp = COLD; power = true; door = false; draw(); });
+  draw();
+  simTimer = setInterval(tick, 700);
+}
+function simSink(mount){
+  let wet = true;
+  mount.innerHTML =
+    '<div class="sim-box">' +
+      '<div class="sim-title">מעבדה קטנה: הסיפון מתחת לכיור</div>' +
+      '<div class="sim-stage">' +
+        '<svg viewBox="0 0 200 120" width="130" height="78" aria-hidden="true" style="flex:none">' +
+          '<path d="M45 12 V62 Q45 92 75 92 H125 Q155 92 155 62 V12" fill="none" stroke="#d8d2c9" stroke-width="26" stroke-linecap="round"/>' +
+          '<path d="M45 12 V62 Q45 92 75 92 H125 Q155 92 155 62 V12" fill="none" stroke="#251f21" stroke-width="26" stroke-linecap="round" opacity=".12"/>' +
+          '<path id="simWater" d="M45 60 Q45 92 75 92 H125 Q155 92 155 60" fill="none" stroke="#7db8d8" stroke-width="14" stroke-linecap="round"/>' +
+          '<g id="simSmell" style="display:none" fill="#8a7f55">' +
+            '<circle cx="155" cy="42" r="4"/><circle cx="148" cy="24" r="3"/><circle cx="160" cy="10" r="2.4"/>' +
+          '</g>' +
+        '</svg>' +
+        '<div class="sim-status" id="simStatus" aria-live="polite"></div>' +
+      '</div>' +
+      '<div class="sim-controls">' +
+        '<button type="button" id="simRun">מזרימים מים</button>' +
+        '<button type="button" id="simWait">מדלגים חודש בלי שימוש</button>' +
+        '<button type="button" id="simReset">מאפסים</button>' +
+      '</div>' +
+    '</div>';
+  const water = mount.querySelector('#simWater');
+  const smell = mount.querySelector('#simSmell');
+  const statusEl = mount.querySelector('#simStatus');
+  function draw(){
+    water.style.display = wet ? 'inline' : 'none';
+    smell.style.display = wet ? 'none' : 'inline';
+    statusEl.textContent = wet
+      ? 'הסיפון מלא. מחסום המים במקום, וריחות לא עוברים.'
+      : 'הסיפון יבש. אין מחסום, וריחות מהביוב יכולים לעלות.';
+  }
+  mount.querySelector('#simRun').addEventListener('click', () => { wet = true; draw(); });
+  mount.querySelector('#simWait').addEventListener('click', () => { wet = false; draw(); });
+  mount.querySelector('#simReset').addEventListener('click', () => { wet = true; draw(); });
+  draw();
+}
+const SIMS = { 'fridge': simFridge, 'sink': simSink };
+
+function answer(i){
+  if (answered) return;
+  const l = byId[current];
+  const opts = document.querySelectorAll('#opts .opt');
+  const fb = document.getElementById('feedback');
+  if (i === l.correct) {
+    answered = true;
+    opts.forEach(b => {
+      b.disabled = true;
+      const bi = parseInt(b.dataset.i, 10);
+      if (bi === l.correct) b.classList.add('is-correct'); else b.classList.add('is-dim');
+    });
+    fb.className = 'feedback show good';
+    fb.innerHTML = '<div class="verdict">✓ התרגול הושלם</div><p>' + esc(l.right) + '</p>' +
+      (l.summary ? '<p><b>מה לוקחים מהתרגול:</b> ' + esc(l.summary) + '</p>' : '') +
+      '<div class="lesson-nav quiz-actions"><button type="button" id="quizRoom">חזרה לחדר</button></div>';
+    document.getElementById('quizRoom').addEventListener('click', () => backToLessonRoom(l.room));
+    done.add(l.id); saveDone(); updateProgress();
+    fb.setAttribute('tabindex', '-1'); fb.focus({preventScroll: true});
+    fb.scrollIntoView({behavior:tourMotion(), block:'nearest'});
+  } else {
+    opts.forEach(b => {
+      const bi = parseInt(b.dataset.i, 10);
+      if (bi === i) { b.classList.add('is-wrong'); b.disabled = true; }
+    });
+    fb.scrollIntoView({behavior:tourMotion(), block:'nearest'});
+    fb.className = 'feedback show bad';
+    fb.innerHTML = '<div class="verdict">✗ לא הפעם</div><p>' + esc((l.optionFeedback && l.optionFeedback[i]) || l.wrong) + '</p>' +
+      '<button type="button" class="retry" id="retryBtn">עוד ניסיון</button>';
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      opts.forEach(b => { b.classList.remove('is-wrong'); b.disabled = false; });
+      fb.className = 'feedback'; fb.innerHTML = '';
+      const first = document.querySelector('#opts .opt:not(:disabled)');
+      if (first) first.focus({preventScroll: true});
+    });
+    fb.setAttribute('tabindex','-1');
+    fb.focus({preventScroll:true});
+    fb.scrollIntoView({behavior:tourMotion(), block:'nearest'});
+  }
+}
+
+let resetArm = null;
+document.getElementById('resetBtn').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  if (!resetArm) {
+    btn.textContent = 'בטוח? עוד לחיצה מאפסת';
+    resetArm = setTimeout(() => { btn.textContent = 'איפוס'; resetArm = null; }, 4000);
+  } else {
+    clearTimeout(resetArm); resetArm = null;
+    done = new Set(); saveDone();
+    tourVisited.clear(); tourRound.clear();
+    try { localStorage.removeItem(TOUR_KEY); } catch (e) {}
+    updateProgress();
+    btn.textContent = 'ההתקדמות אופסה';
+    setTimeout(() => { btn.textContent = 'איפוס'; }, 2500);
+  }
+});
+document.getElementById('brandHome').addEventListener('click', (e) => {
+  e.preventDefault(); window.scrollTo({top: 0, behavior: tourMotion()});
+});
+document.getElementById('checklistBtn').addEventListener('click', (e) => {
+  lastOriginEl = e.currentTarget;
+  checklistReturnItem = null;
+  selectChecklist(true);
+});
+
+buildChips();
+buildTour();
+buildQuick();
+buildRooms();
+buildSystems();
+updateProgress();
+
+let bootLanded = false;
+let userScrolled = false;
+window.addEventListener('wheel', () => { userScrolled = true; }, {passive: true, once: true});
+window.addEventListener('touchmove', () => { userScrolled = true; }, {passive: true, once: true});
+window.addEventListener('keydown', () => { userScrolled = true; }, {once: true});
+function bootRoute(){
+  const m = location.hash.match(/^#\/lesson\/([\w-]+)$/);
+  const ms = location.hash.match(/^#\/system\/([\w-]+)$/);
+  const mc = location.hash.match(/^#\/checklist$/);
+  if (m && byId[m[1]] && current !== m[1]) selectLesson(m[1], false);
+  else if (ms && SYSTEMS_BY_ID[ms[1]] && !document.getElementById('lessonHeading')) selectSystem(ms[1], false);
+  else if (mc && !(lastRoute && lastRoute.type === 'checklist' && document.getElementById('lessonHeading'))) selectChecklist(false);
+  if (!userScrolled && (m || ms || mc) && document.getElementById('lessonHeading')) {
+    bootLanded = true;
+    lessonMount.scrollIntoView({behavior:'auto', block:'start'});
+  }
+}
+bootRoute();
+window.addEventListener('load', bootRoute);
+let bootTries = 0;
+const bootPoll = setInterval(() => {
+  bootRoute();
+  if (document.getElementById('lessonHeading') || ++bootTries > 20) clearInterval(bootPoll);
+}, 300);
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#ffe9a8;color:#3a2f1d;text-align:center;font-size:12.5px;padding:4px 10px;border-top:2px solid #251f21;font-family:system-ui">תצוגה מקדימה זמנית — הדגם התלת־ממדי המשודרג עוד בעבודה</div></body>
+  </html>
