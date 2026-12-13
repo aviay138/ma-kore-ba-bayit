@@ -205,6 +205,48 @@ footer .safety{color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion:reduce){
   .bayit-apartment .bayit-pin-ring,.bayit-apartment .bayit-pin-disc,.bayit-apartment .bayit-pin-cross{transition:none}
 }
+/* The optional house tour: a field guide that lives alongside the map. */
+.tour-entry{display:flex;justify-content:center;margin:12px 0 0}
+.tour-entry a{font-weight:700;font-size:15px;color:var(--ink);text-underline-offset:4px;padding:9px 12px}
+.tour-shell{background:#f7eddd;border:2px solid var(--line);border-radius:24px;padding:clamp(12px,3.1vw,27px);box-shadow:var(--shadow)}
+.tour-kicker{display:inline-flex;gap:8px;align-items:center;margin:0 0 9px;font-size:13px;font-weight:700;color:#365c50}
+.tour-kicker::before{content:"";height:9px;width:9px;border:1.5px solid var(--line);border-radius:50%;background:var(--sun)}
+.tour-shell .map-title{text-align:start;font-size:clamp(29px,6vw,43px)}
+.tour-shell .map-label{text-align:start;color:var(--muted);margin:5px 0 0;font-weight:400;line-height:1.55}
+.tour-controls{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:14px 0 13px}
+.tour-controls .roomchips{margin:0;gap:6px;justify-content:flex-start;flex:1 1 430px}
+.tour-controls .roomchips button{padding:5px 11px;min-height:44px;font-size:14px;box-shadow:none}
+.tour-shuffle,.tour-open{background:var(--sun);border:2px solid var(--line);border-radius:12px;padding:8px 13px;min-height:44px;font-weight:700;font-size:14px;box-shadow:2px 2px 0 var(--line)}
+.tour-shuffle:hover,.tour-open:hover{background:#ffda60}
+.tour-stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(225px,1fr);align-items:start;gap:14px}
+.tour-stage .map-scroll{box-shadow:none;overflow:hidden;background:#f4efec}
+.tour-stage .map-scroll svg{aspect-ratio:720/460;height:auto}
+.tour-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tour-angle{background:var(--card);border:1.5px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;min-height:44px;padding:5px 10px}
+.tour-angle[aria-pressed="true"]{background:#e3f0e9;color:#284a3e}
+.tour-perspective{perspective:920px;perspective-origin:50% 45%;background:radial-gradient(ellipse at 50% 72%,#eddfcb,#f6ede8 73%)}
+.tour-art{transform-origin:50% 49%}
+.tour-perspective[data-depth="true"] .tour-art{transform:rotateY(-12deg) rotateX(7deg) scale(.965)}
+.tour-perspective[data-depth="false"] .bayit-depth{display:none}
+@media (prefers-reduced-motion:no-preference){.tour-art{transition:transform .22s ease-out}}
+@media (max-width:360px){.tour-controls .roomchips button{padding-inline:8px;font-size:13px}.tour-tools{gap:5px}.tour-shuffle{padding-inline:10px}}
+
+.tour-preview{border:2px solid var(--line);border-radius:18px;background:var(--card);padding:14px;min-width:0;scroll-margin-top:76px}
+.tour-preview .tour-room{margin:0 0 5px;font-size:13px;font-weight:700;color:#365c50;line-height:1.5}
+.tour-preview h3{font-size:clamp(22px,4.9vw,27px);scroll-margin-top:76px}
+.tour-preview .tour-clue{font-size:15px;color:var(--muted);line-height:1.55;margin:7px 0 11px}
+.tour-open{margin-bottom:10px}
+.tour-open[hidden]{display:none}
+.tour-objects{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tour-objects button{background:#fff;border:1.5px solid var(--line);border-radius:99px;font-size:13px;font-weight:500;padding:5px 9px;min-height:42px;text-align:start;line-height:1.3}
+.tour-objects button[aria-pressed="true"]{background:#e3f0e9;border-color:#365c50;font-weight:700}
+.tour-objects button:hover{border-color:#365c50;background:#e3f0e9}
+.tour-preview .tour-objects-label{font-size:13px;font-weight:700;border-top:1px solid #decdc0;margin:9px 0 6px;padding-top:8px}
+.bayit-apartment .bayit-hotspot[data-tour-selected="true"] .bayit-pin-ring,.bayit-apartment .bayit-hotspot:focus-visible .bayit-pin-ring{fill:var(--sun);stroke-width:3}
+.bayit-apartment .bayit-hotspot[data-tour-selected="true"] .bayit-pin-disc{fill:#365c50}
+.bayit-apartment .bayit-hotspot[aria-hidden="true"]{visibility:hidden}
+@media (max-width:690px){.tour-stage{grid-template-columns:1fr;gap:11px}.tour-controls{gap:8px}.tour-controls .roomchips{flex-basis:100%}}
+
 .cl-teaser-sub{margin:4px 0 10px;color:var(--muted);font-size:14.5px}
 .cl-open .dot{border-radius:4px}
 .checklist .cl-progress{font-weight:700;font-size:15px;color:var(--teal-dark);margin:12px 0 2px}
@@ -242,6 +284,7 @@ footer .safety{color:var(--ink);font-weight:500}
     <div class="search-results" id="searchResults" hidden></div>
     <p class="quick-label">או לוחצים על הבעיה:</p>
     <div class="roomchips" id="quickChips" role="group" aria-label="בעיות נפוצות"></div>
+    <p class="tour-entry"><a id="tourEntry" href="#house">רק באתם להסתקרן? סיבוב בדירה ↓</a></p>
   </section>
 
   <section class="rooms" id="checklistTeaser" aria-label="צ'ק-ליסט לחורף">
@@ -265,15 +308,33 @@ footer .safety{color:var(--ink);font-weight:500}
   </section>
 
   <section class="map-section" aria-label="מפת הבית" id="house">
-    <h2 class="map-title">מעדיפים לטייל בבית?</h2>
-    <p class="map-label">בוחרים חדר להתקרב אליו, או לוחצים על נקודה בבית:</p>
-    <div class="roomchips" id="roomChips" role="group" aria-label="מבט על חדר"></div>
-    <div class="map-scroll" id="mapScroll">
+    <div class="tour-shell">
+      <p class="tour-kicker">12 חפצים, 6 חדרים</p>
+      <h2 class="map-title" id="tourHeading" tabindex="-1">סיבוב בדירה</h2>
+      <p class="map-label">מה מסתתר מאחורי הדברים שאנחנו רואים כל יום? מתקרבים לחדר או בוחרים נקודה על האיור.</p>
+      <div class="tour-controls">
+        <div class="roomchips" id="roomChips" role="group" aria-label="מבט על חדר"></div>
+        <div class="tour-tools">
+          <button class="tour-shuffle" id="tourShuffle" type="button"><span aria-hidden="true">✦</span> תפתיעו אותי</button>
+          <button class="tour-angle" id="tourAngle" type="button" aria-pressed="true">מבט עם עומק</button>
+        </div>
+      </div>
+      <div class="tour-stage">
+        <div class="map-scroll tour-perspective" id="mapScroll" data-depth="true">
+          <div class="tour-art">
 <svg xmlns="http://www.w3.org/2000/svg" class="bayit-apartment" id="apartmentSvg"
-    viewBox="0 0 720 460" aria-hidden="true" focusable="false">
+    viewBox="0 0 720 460" role="group" aria-label="איור הדירה">
     <defs><pattern id="bayit-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9D807A" opacity=".3"/></pattern></defs>
-    <rect width="720" height="460" rx="17" fill="#F4EFEC"/>
+    <rect width="720" height="460" rx="17" fill="#F4EFEC" fill-opacity=".46"/>
     <rect width="720" height="460" rx="17" fill="url(#bayit-dots)"/>
+    <g class="bayit-depth" aria-hidden="true" stroke="#40362F" stroke-width="2" stroke-linejoin="round">
+      <path d="M54 420h637l23 7-24 15H61l-23-8Z" fill="#775744" opacity=".15" stroke="none"/>
+      <path d="M39 32 61 15h626l17 16-24 12H35Z" fill="#EDD2AC"/>
+      <path d="m52 30 14-10h612l10 10Z" fill="#F7E1BF" stroke="none"/>
+      <path d="m680 42 24-11-1 370-19 14 1-357Z" fill="#795C52"/>
+      <path d="m684 214 19-11m-19 214 19-15m-19-178 19-12" stroke="#BE9A82" stroke-width="1.4"/>
+      <path d="m685 415 18-14-3 19-19 15H50l-15-8h646Z" fill="#70554D"/>
+    </g>
     <g class="bayit-illustration" stroke="#40362F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M28 42 39 32h641l13 10-10 8H37Z" fill="#D4BAA9"/>
       <path d="M35 43h648v15H35Z" fill="#A17C71"/>
@@ -472,8 +533,18 @@ footer .safety{color:var(--ink);font-weight:500}
       <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g>
   </svg>
+          </div>
+        </div>
+        <div class="tour-preview" id="tourPreview">
+          <p class="tour-room" id="tourRoom">כל הבית</p>
+          <h3 id="tourPreviewTitle" tabindex="-1">מה נבדוק קודם?</h3>
+          <p class="tour-clue" id="tourClue">לחיצה על חפץ נותנת הצצה קצרה. את ההסבר פותחים רק אם מתחשק.</p>
+          <button class="tour-open" id="tourOpen" type="button" hidden>פותחים את ההסבר ←</button>
+          <p class="tour-objects-label">חפצים שאפשר לבחור גם מהרשימה:</p>
+          <div class="tour-objects" id="tourObjects" role="group" aria-label="חפצים לבחירה"></div>
+        </div>
+      </div>
     </div>
-    <p class="map-hint">כל נקודה בבית מופיעה גם ככפתור ברשימת הנושאים שמעל.</p>
   </section>
 
   <section class="rooms" id="systemsSection" aria-label="מערכות הבית" style="display:none">
@@ -529,9 +600,95 @@ function updateProgress(){
   });
 }
 
+let tourCrop = 'all';
+let tourSpot = null;
+const tourPins = [...svg.querySelectorAll('.bayit-hotspot')];
+const tourTitle = document.getElementById('tourPreviewTitle');
+const tourOpen = document.getElementById('tourOpen');
+const tourObjects = document.getElementById('tourObjects');
+const tourVisited = new Set();
+const tourMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 function setView(cropKey){
+  tourCrop = cropKey;
   svg.setAttribute('viewBox', CROPS[cropKey] || CROPS.all);
   roomChips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.crop === cropKey)));
+  if (tourSpot && cropKey !== 'all' && ROOM_TO_CROP[byId[tourSpot].room] !== cropKey) tourSpot = null;
+  updateTour();
+}
+function updateTour(){
+  const l = byId[tourSpot];
+  const inView = x => tourCrop === 'all' || ROOM_TO_CROP[x.room] === tourCrop;
+  const room = Object.keys(ROOM_TO_CROP).find(key => ROOM_TO_CROP[key] === tourCrop);
+  document.getElementById('tourRoom').textContent = l ? DATA.rooms[l.room].name : (room ? DATA.rooms[room].name : 'כל הבית');
+  tourTitle.textContent = l ? l.name : 'מה נבדוק קודם?';
+  document.getElementById('tourClue').textContent = l ? l.title : 'לחיצה על חפץ נותנת הצצה קצרה. את ההסבר פותחים רק אם מתחשק.';
+  tourOpen.hidden = !l;
+  if (l) tourOpen.setAttribute('aria-label', 'פותחים את ההסבר על ' + l.name);
+  for (const pin of tourPins) {
+    const x = byId[pin.dataset.hotspot];
+    const visible = inView(x);
+    pin.setAttribute('aria-hidden', String(!visible));
+    pin.setAttribute('tabindex', visible ? '0' : '-1');
+    pin.setAttribute('aria-pressed', String(x.id === tourSpot));
+    pin.setAttribute('data-tour-selected', String(x.id === tourSpot));
+  }
+  for (const b of tourObjects.children) {
+    const x = byId[b.dataset.tourSpot];
+    b.hidden = !inView(x);
+    b.setAttribute('aria-pressed', String(x.id === tourSpot));
+  }
+}
+function previewSpot(id){
+  tourSpot = id;
+  tourVisited.add(id);
+  updateTour();
+  tourTitle.focus({preventScroll:true});
+  const top = document.querySelector('.top').getBoundingClientRect().bottom;
+  const rect = document.getElementById('tourPreview').getBoundingClientRect();
+  if (rect.top < top || tourOpen.getBoundingClientRect().bottom > innerHeight - 8) {
+    document.getElementById('tourPreview').scrollIntoView({behavior:tourMotion(), block:'start'});
+  }
+}
+function buildTour(){
+  for (const pin of tourPins) {
+    const l = byId[pin.dataset.hotspot];
+    pin.setAttribute('role', 'button');
+    pin.setAttribute('aria-label', l.name + ', ' + DATA.rooms[l.room].name);
+    pin.addEventListener('click', () => previewSpot(l.id));
+    pin.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); previewSpot(l.id); }
+    });
+  }
+  for (const l of LESSONS) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.tourSpot = l.id; b.textContent = l.name;
+    b.addEventListener('click', () => previewSpot(l.id));
+    tourObjects.appendChild(b);
+  }
+  document.getElementById('tourAngle').addEventListener('click', e => {
+    const depth = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(depth));
+    mapScroll.dataset.depth = String(depth);
+  });
+  document.getElementById('tourShuffle').addEventListener('click', () => {
+    let choices = LESSONS.filter(x => !tourVisited.has(x.id));
+    if (!choices.length) { tourVisited.clear(); choices = LESSONS.filter(x => x.id !== tourSpot); }
+    const next = choices[Math.floor(Math.random() * choices.length)];
+    setView(ROOM_TO_CROP[next.room]);
+    previewSpot(next.id);
+  });
+  tourOpen.addEventListener('click', () => {
+    if (!tourSpot) return;
+    lastOriginEl = tourOpen;
+    selectLesson(tourSpot, true);
+  });
+  document.getElementById('tourEntry').addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.getElementById('tourHeading').focus({preventScroll:true});
+    document.getElementById('house').scrollIntoView({behavior:tourMotion(), block:'start'});
+  });
+  setView('all');
 }
 
 /* quick problem chips: no typing, straight to the answer */
@@ -575,7 +732,7 @@ function buildChips(){
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = label; b.dataset.crop = key;
     b.setAttribute('aria-pressed', String(key === 'all'));
-    b.addEventListener('click', () => { setView(key); mapScroll.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+    b.addEventListener('click', () => { setView(key); });
     return b;
   };
   roomChips.appendChild(mk('all', 'כל הבית'));
@@ -1172,9 +1329,6 @@ function answer(i){
   }
 }
 
-document.querySelectorAll('.bayit-hotspot').forEach(g =>
-  g.addEventListener('click', () => selectLesson(g.dataset.hotspot, true)));
-
 let resetArm = null;
 document.getElementById('resetBtn').addEventListener('click', (e) => {
   const btn = e.currentTarget;
@@ -1198,6 +1352,7 @@ document.getElementById('checklistBtn').addEventListener('click', (e) => {
 });
 
 buildChips();
+buildTour();
 buildQuick();
 buildRooms();
 buildSystems();
