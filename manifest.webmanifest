@@ -1,0 +1,33 @@
+{
+  "name": "מה קורה בבית?",
+  "short_name": "מה קורה בבית?",
+  "description": "בית אחד, ובכל פינה משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efec",
+  "theme_color": "#f4efec",
+  "icons": [
+    {
+      "src": "https://github.com/aviay138/ma-kore-ba-bayit/releases/download/home-site-preview-assets/12-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://github.com/aviay138/ma-kore-ba-bayit/releases/download/home-site-preview-assets/13-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://github.com/aviay138/ma-kore-ba-bayit/releases/download/home-site-preview-assets/14-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
+}
