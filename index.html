@@ -530,6 +530,7 @@ function buildQuick(){
     b.type = 'button'; b.textContent = q.label;
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => {
+      lastOriginEl = b;
       if (q.kind === 'lesson') selectLesson(q.id, true);
       else selectSystem(q.id, true);
       if (q.caseId) {
@@ -610,6 +611,7 @@ function buildSystems(){
 
 let navGen = 0;
 let lastRoute = null;
+let lastOriginEl = null;
 function selectSystem(id, scroll){
   stopSim();
   navGen++;
@@ -808,6 +810,7 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
           }
         }, 750);
       };
+      lastOriginEl = b;
       if (b.dataset.kind === 'lesson') selectLesson(b.dataset.id, true);
       else if (b.dataset.id) { selectLesson(b.dataset.id, true); jumpToCase(); }
       else if (b.dataset.sys) { selectSystem(b.dataset.sys, true); jumpToCase(); }
@@ -844,7 +847,9 @@ function backToHouse(scroll){
   navGen++;
   const fromId = current;
   const fromRoute = lastRoute;
+  const originEl = lastOriginEl;
   lastRoute = null;
+  lastOriginEl = null;
   current = null;
   lessonMount.innerHTML = '<div class="lesson-empty">עוד לא נבחרה פינה. לוחצים על נקודה בבית או על חפץ מהרשימה, וההסבר נפתח כאן.</div>';
   document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
@@ -854,7 +859,8 @@ function backToHouse(scroll){
     catch (e) { suppressHash = true; location.hash = ''; }
   }
   let origin = null;
-  if (fromId) origin = document.querySelector('.spotbtn[data-id="' + fromId + '"]');
+  if (originEl && document.contains(originEl)) origin = originEl;
+  if (!origin && fromId) origin = document.querySelector('.spotbtn[data-id="' + fromId + '"]');
   if (!origin && fromRoute && fromRoute.type === 'system') origin = document.querySelector('#systemGrid .spotbtn[data-sys="' + fromRoute.id + '"]');
   if (scroll && origin) {
     origin.scrollIntoView({behavior:'smooth', block:'center'});
