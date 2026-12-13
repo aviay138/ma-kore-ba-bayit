@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>מה קורה בבית?</title>
-<meta name="description" content="בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
+<meta name="description" content="בית אחד, ובכל פינה משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="מה קורה בבית?">
-<meta property="og:description" content="בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
+<meta property="og:description" content="בית אחד, ובכל פינה משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
 <meta name="theme-color" content="#f4efec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 <style>
 :root{
   --paper:#f4efec; --card:#fdfbf7; --ink:#251f21; --muted:#6b6259;
-  --teal:#73a89a; --teal-dark:#477a6d; --sun:#ffc62b; --red:#c94f4f; --green:#5b8f6f;
+  --teal:#73a89a; --teal-dark:#38685a; --sun:#ffc62b; --red:#c94f4f; --green:#5b8f6f;
   --line:#251f21; --shadow:5px 5px 0 rgba(37,31,33,.9);
   --display:'Secular One', 'Rubik', sans-serif; --text:'Rubik', system-ui, sans-serif;
 }
@@ -85,6 +85,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
 .spotbtn:hover{transform:translate(-1px,-1px);background:#fffef9}
 .spotbtn .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ink);border:1.5px solid var(--line)}
 .spotbtn[aria-current="true"]{background:var(--sun)}
+.spotbtn[aria-current="true"] .what,.spotbtn[aria-current="true"] .check{color:#322923}
 .spotbtn.is-done .dot{background:var(--teal)}
 .spotbtn .name{font-weight:700}
 .spotbtn .what{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
@@ -220,13 +221,14 @@ footer .safety{color:var(--ink);font-weight:500}
 .tour-shuffle:hover,.tour-open:hover{background:#ffda60}
 .tour-stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(225px,1fr);align-items:start;gap:14px}
 .tour-stage .map-scroll{box-shadow:none;overflow:hidden;background:#f4efec}
-.tour-stage .map-scroll svg{aspect-ratio:720/460;height:auto}
-.tour-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tour-stage .map-scroll svg{aspect-ratio:720/460;height:auto}.tour-stage .map-scroll[data-overview="true"] svg{aspect-ratio:886/460}
+.tour-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tour-tools button{font-size:12px;padding-inline:8px}
 .tour-angle{background:var(--card);border:1.5px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;min-height:44px;padding:5px 10px}
 .tour-angle[aria-pressed="true"]{background:#e3f0e9;color:#284a3e}
 .tour-perspective{perspective:920px;perspective-origin:50% 45%;background:radial-gradient(ellipse at 50% 72%,#eddfcb,#f6ede8 73%)}
 .tour-art{transform-origin:50% 49%}
 .tour-perspective[data-depth="true"] .tour-art{transform:rotateY(-12deg) rotateX(7deg) scale(.965)}
+@media(pointer:coarse){.tour-art{transition:none!important}}
 .tour-perspective[data-depth="false"] .bayit-depth{display:none}
 @media (prefers-reduced-motion:no-preference){.tour-art{transition:transform .22s ease-out}}
 @media (max-width:360px){.tour-controls .roomchips button{padding-inline:8px;font-size:13px}.tour-tools{gap:5px}.tour-shuffle{padding-inline:10px}}
@@ -254,7 +256,7 @@ footer .safety{color:var(--ink);font-weight:500}
 .tour-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.48fr);align-items:end;gap:12px 24px;margin-bottom:11px}
 .tour-meter{align-self:end;color:var(--tour-cloud);font-size:13px;font-weight:500;line-height:1.4;display:grid;gap:6px;max-width:236px;width:100%}
 .tour-meter b{color:#fff4df;font-size:15px;font-weight:700}
-.tour-segments{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;direction:rtl}
+.tour-segments{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;direction:rtl}
 .tour-segments span{height:6px;border-radius:6px;background:#56656a}
 .tour-segments .lit{background:var(--tour-amber)}
 .tour-controls{border-top:1px solid var(--tour-stroke);padding-top:10px;margin:0 0 10px}
@@ -297,7 +299,7 @@ footer .safety{color:var(--ink);font-weight:500}
 .tour-shell:not([data-night="true"]) .tour-meter b,.tour-shell:not([data-night="true"]) .tour-map-meta b,.tour-shell:not([data-night="true"]) .tour-controls .roomchips button,.tour-shell:not([data-night="true"]) .tour-angle,.tour-shell:not([data-night="true"]) .tour-preview,.tour-shell:not([data-night="true"]) .tour-objects button{color:#282421}
 .tour-shell:not([data-night="true"]) .tour-controls .roomchips button[aria-pressed="true"],.tour-shell:not([data-night="true"]) .tour-objects button[aria-pressed="true"]{background:#d0e8d9;border-color:#537563;color:#19352e}
 .tour-shell:not([data-night="true"]) .tour-angle[aria-pressed="true"]{background:#e6efe5;border-color:#718777;color:#19352e}
-.tour-shell:not([data-night="true"]) .tour-shell :focus-visible,.tour-shell:not([data-night="true"]) :focus-visible{outline-color:#231911}
+.tour-shell:not([data-night="true"]) :focus-visible{outline-color:#231911}
 .tour-shell:not([data-night="true"]) .tour-shuffle,.tour-shell:not([data-night="true"]) .tour-open{background:#f5bf64}
 .tour-shell:not([data-night="true"]) .tour-fact{background:#fff0d2;color:#282421}
 .tour-shell:not([data-night="true"]) .tour-objects button{background:#fffcf5;border-color:#998577}
@@ -316,7 +318,14 @@ footer .safety{color:var(--ink);font-weight:500}
 .tour-shell .tour-tools{width:100%}
 @media(min-width:691px){.tour-shell .tour-tools{width:auto}}
 @media(max-width:690px){.tour-controls .roomchips{gap:4px}.tour-controls .roomchips button{font-size:12px;padding-inline:6px}.tour-hud{gap:5px}}
-.soundless-note{margin:0;color:var(--muted)}
+.map-section{margin-top:14px}
+.tour-subtitle{font-size:17px;font-weight:700;margin:1px 0 0}
+.tour-hud-actions{display:grid;gap:7px;align-items:center}
+.tour-fast{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:44px;text-decoration:none;font-weight:700;font-size:14px;padding-inline:11px;background:var(--tour-panel);border:1.5px solid var(--tour-stroke);border-radius:99px;color:inherit;white-space:nowrap}
+.tour-fast:hover{text-decoration:underline;text-underline-offset:3px}
+.find-section{margin-top:36px}.find-section h2{font-size:29px}.find-section .searchbox{margin-top:9px}
+@media(max-width:690px){.tour-hud-actions{grid-template-columns:auto minmax(0,1fr);gap:7px}.tour-hud-actions .tour-meter{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:center}.tour-hud-actions .tour-meter span{white-space:nowrap}.tour-fast{padding-inline:7px;font-size:13px}}
+
 .lesson-flow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));padding:0;list-style:none;margin:0 0 14px}
 .lesson-flow li{display:flex;align-items:center;justify-content:center;text-align:center;position:relative;min-height:64px;padding:9px;border:1.5px solid var(--line);border-radius:12px;background:#e6efe5;font-weight:700;font-size:14px;line-height:1.45}
 .lesson-flow li:not(:last-child)::after{content:'←';position:absolute;inset-inline-end:-9px;top:calc(50% - 12px);width:17px;color:#fff;background:#335e53;border-radius:99px;z-index:1}
@@ -330,7 +339,7 @@ footer .safety{color:var(--ink);font-weight:500}
 .lesson .quiz,.lesson #startQuiz{scroll-margin-top:84px}
 button:not(.reset),input[type=search]{min-height:44px}
 .reset,.brand{min-height:44px;min-width:44px;align-content:center}.reset{white-space:nowrap}
-.cl-item label{min-height:44px}
+.cl-item label{min-height:44px;align-content:center}.cl-item input{width:44px;height:44px;padding:0;margin:0}.tour-controls .roomchips button{min-width:44px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
 
 .cl-teaser-sub{margin:4px 0 10px;color:var(--muted);font-size:14.5px}
@@ -345,65 +354,35 @@ button:not(.reset),input[type=search]{min-height:44px}
 .cl-tag{font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;background:#fdf3dc}
 .cl-tag.pro{background:#f7e0de}
 .cl-link{display:inline-block;margin-top:8px;font-weight:700;font-size:14.5px}
+.lesson-src a,.cl-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:2px 4px;vertical-align:middle;overflow-wrap:anywhere}
+.cl-item input[type="checkbox"]{width:44px;height:44px;padding:0;margin:0;flex:0 0 44px}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#" id="brandHome">מה קורה <b>בבית?</b></a>
   <div style="display:flex;align-items:center;gap:4px">
-    <div class="progress-pill" role="status"><span id="progressText">0/12 פינות</span><span class="bar"><i id="progressBar"></i></span></div>
+    <div class="progress-pill" role="status"><span id="progressText">0/18 פינות</span><span class="bar"><i id="progressBar"></i></span></div>
     <button class="reset" id="resetBtn" type="button">איפוס</button>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <h1>מה קורה <span class="q">בבית?</span></h1>
-    <p>בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. כותבים או בוחרים את הבעיה, ומקבלים תשובה ברורה.</p>
-    <a class="hint" href="#find">כותבים או בוחרים את הבעיה ↓</a>
-  </section>
-
-  <section class="find-section" id="find" aria-label="מצאו את הבעיה">
-    <div class="searchbox">
-      <input id="searchInput" type="search" placeholder="כותבים מה קורה אצלכם, למשל: ריח מהכיור" aria-label="חיפוש לפי תסמין">
-    </div>
-    <div class="search-results" id="searchResults" hidden></div>
-    <p class="quick-label">או לוחצים על הבעיה:</p>
-    <div class="roomchips" id="quickChips" role="group" aria-label="בעיות נפוצות"></div>
-    <p class="tour-entry"><a id="tourEntry" href="#house">רק באתם להסתקרן? סיבוב בדירה ↓</a></p>
-  </section>
-
-  <section class="rooms" id="checklistTeaser" aria-label="צ'ק-ליסט לחורף">
-    <div class="roomcard">
-      <h3>מוכנים לחורף?<span class="count">צ'ק-ליסט עונתי חדש</span></h3>
-      <p class="cl-teaser-sub">עשר בדיקות פשוטות לדירה לפני הגשם ואחריו.</p>
-      <button type="button" class="spotbtn cl-open" id="checklistBtn"><span class="dot" style="background:var(--sun)"></span><span><span class="name">פותחים את הצ'ק-ליסט</span><span class="what">10 בדיקות · הסימונים נשמרים אצלכם במכשיר</span></span><span class="check"></span></button>
-    </div>
-  </section>
-
-  <section class="rooms" aria-label="כל הנושאים">
-    <h2>כל הנושאים, לפי חדרים</h2>
-    <p class="sub">בוחרים את החפץ או הבעיה. מסומן ✓ אחרי שעניתם נכון על השאלה.</p>
-    <div class="roomgrid" id="roomGrid"></div>
-  </section>
-
-  <section class="lesson-zone" aria-live="polite">
-    <div id="lessonMount">
-      <div class="lesson-empty">עוד לא נבחר נושא. לוחצים על בעיה למעלה, והתשובה נפתחת כאן.</div>
-    </div>
-  </section>
-
   <section class="map-section" aria-label="מפת הבית" id="house">
     <div class="tour-shell">
       <div class="tour-hud">
         <div>
-          <p class="tour-kicker">חדר חקירה · 6 חדרים</p>
-          <h2 class="map-title" id="tourHeading" tabindex="-1">סיבוב בדירה</h2>
+          <p class="tour-kicker">חדר חקירה · 7 חללים</p>
+          <h1 class="map-title" id="tourHeading" tabindex="-1">מה קורה בבית?</h1>
+          <p class="tour-subtitle">סיבוב בדירה</p>
           <p class="map-label">בכל חפץ מסתתר גילוי קטן על הבית.</p>
         </div>
-        <div class="tour-meter" id="tourMeter">
-          <span id="tourCount"><b>0 מתוך 12</b> גילויים</span>
-          <div class="tour-segments" id="tourSegments" aria-hidden="true"></div>
+        <div class="tour-hud-actions">
+          <a class="tour-fast" href="#find" id="fastEntry"><span aria-hidden="true">⌕&nbsp;</span> מחפשים תשובה?</a>
+          <div class="tour-meter" id="tourMeter">
+          <span id="tourCount"><b>0 מתוך 18</b> גילויים</span>
+            <div class="tour-segments" id="tourSegments" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
       <div class="tour-controls">
@@ -420,11 +399,11 @@ button:not(.reset),input[type=search]{min-height:44px}
           <div class="map-scroll tour-perspective" id="mapScroll" data-depth="true">
           <div class="tour-art">
 <svg xmlns="http://www.w3.org/2000/svg" class="bayit-apartment" id="apartmentSvg"
-    viewBox="0 0 720 460" role="group" aria-label="איור הדירה">
+    viewBox="-166 0 886 460" role="group" aria-label="איור הדירה">
     <style>.bayit-room-hit{pointer-events:all}</style>
     <defs><pattern id="bayit-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9D807A" opacity=".3"/></pattern></defs>
-    <rect width="720" height="460" rx="17" fill="#F4EFEC" fill-opacity=".46"/>
-    <rect width="720" height="460" rx="17" fill="url(#bayit-dots)"/>
+    <rect x="-166" width="886" height="460" rx="17" fill="#F4EFEC" fill-opacity=".46"/>
+    <rect x="-166" width="886" height="460" rx="17" fill="url(#bayit-dots)"/>
     <g class="bayit-depth" aria-hidden="true" stroke="#40362F" stroke-width="2" stroke-linejoin="round">
       <path d="M54 420h637l23 7-24 15H61l-23-8Z" fill="#775744" opacity=".15" stroke="none"/>
       <path d="M39 32 61 15h626l17 16-24 12H35Z" fill="#EDD2AC"/>
@@ -557,6 +536,39 @@ button:not(.reset),input[type=search]{min-height:44px}
       <path d="M21 134h174m-170 17h166m-157-16v27m29-27v27m29-27v27m29-27v27m29-27v27m29-27v27" stroke="#795F51" stroke-width="1.8"/>
       </g>
     </g>
+    <g transform="translate(-155 125)" stroke="#40362F" stroke-width="2" stroke-linejoin="round" role="presentation" aria-hidden="true">
+      <path d="M0 0h190v222H0Z" fill="#a28472"/><path d="M8 9h177v190H8Z" fill="#E8D3C0"/><path d="M8 175h177v27H8Z" fill="#CBAA8A"/>
+      <path d="M9 198h177l-12 16H2Z" fill="#745e52"/><path d="M5 3 17-8h171l-8 12Z" fill="#f2d4ae"/>
+      <rect x="30" y="18" width="124" height="23" rx="11" fill="#fff9ee" stroke-width="1"/>
+      <text x="92" y="34" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">כניסה ומסדרון</text>
+      <path d="M71 58h43v122H71Z" fill="#866e62"/><path d="M76 65h33v115H76Z" fill="#c2a388"/><circle cx="103" cy="126" r="2.5" fill="#faf1db"/>
+      <rect x="17" y="54" width="41" height="30" rx="4" fill="#cfdfdc"/><path d="M21 73h33" opacity=".65"/>
+      <rect x="127" y="58" width="43" height="34" rx="4" fill="#f1e8d8"/><rect x="135" y="64" width="24" height="8" rx="1.5" fill="#648382" stroke="none"/>
+      <rect x="20" y="132" width="32" height="34" rx="4" fill="#cfad79"/><path d="M28 142h17m-15 7h13" fill="none" opacity=".8"/>
+      <rect x="135" y="128" width="20" height="37" rx="3" fill="#d7e1da"/><path d="M139 136h12m-12 4h12m-12 4h12" stroke-width=".9"/><circle cx="145" cy="156" r="2.5" fill="#747e70"/>
+    </g>
+    <g data-hotspot="electrical-panel" class="bayit-hotspot" transform="translate(-117 194)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g data-hotspot="electric-meter" class="bayit-hotspot" transform="translate(-9 201)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g data-hotspot="gas-entry" class="bayit-hotspot" transform="translate(-119 275)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g data-hotspot="intercom" class="bayit-hotspot" transform="translate(-9 274)"><circle r="29" class="bayit-pin-hit" fill="transparent"/><circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/><circle r="14" class="bayit-pin-disc" fill="#251F21"/><path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/><path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+    <g aria-hidden="true" stroke="#40362F" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M572 122h27l-4 7h-20Z" fill="#b5c9c0"/><path d="M585 122v-10q0-5 5-5h5v4" fill="none" stroke-width="2"/>
+      <rect x="293" y="327" width="43" height="52" rx="5" fill="#e6dcc7"/><circle cx="315" cy="355" r="13" fill="#82a7a1"/><path d="M302 334h15m-11 20q10-6 18 0" fill="none"/>
+    </g>
+    <g data-hotspot="kitchen-tap" class="bayit-hotspot" transform="translate(594 111)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g>
+    <g data-hotspot="clothes-dryer" class="bayit-hotspot" transform="translate(314 348)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+    </g>
     <g data-hotspot="fridge" class="bayit-hotspot" transform="translate(645 136)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
@@ -647,6 +659,37 @@ button:not(.reset),input[type=search]{min-height:44px}
     </div>
   </section>
 
+  <section class="find-section" id="find" aria-label="מצאו את הבעיה">
+    <h2>תשובות מהירות</h2>
+    <div class="searchbox">
+      <input id="searchInput" type="search" placeholder="כותבים מה קורה אצלכם, למשל: ריח מהכיור" aria-label="חיפוש לפי תסמין">
+    </div>
+    <div class="search-results" id="searchResults" hidden></div>
+    <p class="quick-label">או לוחצים על הבעיה:</p>
+    <div class="roomchips" id="quickChips" role="group" aria-label="בעיות נפוצות"></div>
+    <p class="tour-entry"><a id="tourEntry" href="#house">רק באתם להסתקרן? סיבוב בדירה ↓</a></p>
+  </section>
+
+  <section class="rooms" id="checklistTeaser" aria-label="צ'ק-ליסט לחורף">
+    <div class="roomcard">
+      <h3>מוכנים לחורף?<span class="count">צ'ק-ליסט עונתי חדש</span></h3>
+      <p class="cl-teaser-sub">עשר בדיקות פשוטות לדירה לפני הגשם ואחריו.</p>
+      <button type="button" class="spotbtn cl-open" id="checklistBtn"><span class="dot" style="background:var(--sun)"></span><span><span class="name">פותחים את הצ'ק-ליסט</span><span class="what">10 בדיקות · הסימונים נשמרים אצלכם במכשיר</span></span><span class="check"></span></button>
+    </div>
+  </section>
+
+  <section class="rooms" aria-label="כל הנושאים">
+    <h2>כל הנושאים, לפי חדרים</h2>
+    <p class="sub">בוחרים את החפץ או הבעיה. מסומן ✓ אחרי שעניתם נכון על השאלה.</p>
+    <div class="roomgrid" id="roomGrid"></div>
+  </section>
+
+  <section class="lesson-zone" aria-live="polite">
+    <div id="lessonMount">
+      <div class="lesson-empty">עוד לא נבחר נושא. לוחצים על בעיה למעלה, והתשובה נפתחת כאן.</div>
+    </div>
+  </section>
+
   <section class="rooms" id="systemsSection" aria-label="מערכות הבית" style="display:none">
     <h2>מערכות הבית</h2>
     <p class="sub">איך דברים מתחברים מאחורי הקירות.</p>
@@ -661,10 +704,10 @@ button:not(.reset),input[type=search]{min-height:44px}
   </div>
 </footer>
 
+<script src="./lessons-data.js"></script>
 <script>
-const DATA = {"lessons": [{"id": "fridge", "room": "kitchen", "name": "מקרר", "title": "לאן נעלם החום מהמקרר?", "intro": "המקרר לא מייצר קור. הוא משתמש בחשמל כדי להעביר חום מתוך התא אל המטבח. כשהחשמל נפסק, הבידוד והדלת הסגורה מאטים את כניסת החום בחזרה.", "steps": ["נוזל הקירור סופג חום בתוך המקרר.", "המדחס מניע את מחזור הקירור.", "החום עובר מהמקרר לאוויר במטבח.", "הדלת הסגורה מאטה את כניסת החום."], "question": "החשמל נפל לפני רבע שעה. אף אחד לא צריך אוכל כרגע. מה הכי יעזור לשמור על האוכל קר?", "options": ["לפתוח מדי פעם ולבדוק ביד", "לכוון את המקרר לדרגה הכי קרה", "להשאיר את הדלת סגורה ולרשום מתי החשמל נפל", "להעביר את האוכל למדף העליון"], "correct": 2, "right": "כל פתיחה מכניסה אוויר חם. דלת סגורה קונה זמן, ורישום שעת ההפסקה יעזור להעריך בהמשך אם האוכל נשמר בטמפרטורה בטוחה.", "wrong": "בלי חשמל המקרר לא מפנה חום. פתיחה לבדיקה או לסידור האוכל מכניסה חום, והמגע ביד לא קובע אם מזון בטוח. עדיף להשאיר סגור ולעקוב אחרי הזמן.", "optionFeedback": ["כל פתיחה מכניסה אוויר חם, ומגע ביד לא אומר אם המזון בטוח.", "בלי חשמל, שינוי ההגדרה לא מפעיל את הקירור. הדלת והבידוד הם מה שמאטים את כניסת החום.", "הדלת הסגורה מאטה את כניסת החום. רישום שעת ההפסקה יעזור לבדוק בהמשך כמה זמן עבר, אבל לא מחליף בדיקת בטיחות מזון.", "העברה למדף אחר מחייבת לפתוח את הדלת ולהכניס חום. בתרחיש הזה אין צורך לפתוח אותה."]}, {"id": "sink", "room": "bathroom", "name": "כיור", "title": "למה הצינור מתחת לכיור מתעקל?", "intro": "בסיפון שמתחת לכיור נשארת כמות קטנה של מים גם אחרי שהכיור התרוקן. המים יוצרים מחסום בין האוויר בחדר לבין צנרת הביוב. בכיור שלא השתמשו בו הרבה זמן, המים עלולים להתאדות.", "steps": ["המים יורדים מפתח הכיור.", "חלק מהם נשארים בעיקול הסיפון.", "שכבת המים חוסמת מעבר של ריחות מהביוב.", "כשאין שימוש לאורך זמן, השכבה יכולה להתאדות."], "question": "חזרתם אחרי חודש ומפתח הניקוז של כיור שלא היה בשימוש עולה ריח ביוב. המים מתנקזים כרגיל. מה כדאי לנסות קודם?", "options": ["להזרים מעט מים ולבדוק אם הריח נחלש", "לכסות את פתח הניקוז בפקק", "להשתמש בפומפה כדי לפתוח סתימה", "להפעיל מאוורר ולהמתין בלי להשתמש בכיור"], "correct": 0, "right": "מים טריים יכולים למלא את הסיפון ולהחזיר את המחסום. אם הריח חוזר או לא נעלם, כדאי לפנות לאיש מקצוע במקום להניח שזו התאדות בלבד.", "wrong": "אין כאן סימן לסתימה. לפני שמטפלים בריח או בניקוז, נסו להשיב את מחסום המים בסיפון. התרגיל מתייחס לריח ביוב שמקורו בפתח הניקוז, לא לחשד לדליפת גז.", "optionFeedback": ["המים יכולים למלא שוב את הסיפון ולהחזיר את המחסום לריח. אם הריח לא נעלם או חוזר, כדאי לפנות לאיש מקצוע.", "פקק מכסה את הפתח, אבל לא מחזיר את המים שהתאדו מהסיפון.", "המים מתנקזים כרגיל, אז אין כאן סימן לסתימה. פומפה לא מחזירה מים לסיפון יבש.", "אוורור עשוי להפחית את הריח בחדר, אבל הוא לא מחזיר את מחסום המים בפתח הניקוז."]}, {"id": "toilet", "room": "bathroom", "name": "ניאגרה", "title": "אפשר שהאסלה תדלוף בלי שלולית?", "intro": "הניאגרה אוגרת מים בין הדחות. בזמן ההדחה נפתח מעבר לקערה, ואז הוא אמור להיסגר. אם האטימה לא מחזיקה, מים יכולים לעבור לקערה בלי להשאיר טיפה על הרצפה.", "steps": ["הניאגרה מתמלאת במים.", "לחיצה פותחת מעבר לקערה.", "אחרי ההדחה המעבר אמור להיסגר.", "אם מים ממשיכים לעבור לקערה, יש נזילה פנימית."], "question": "בניאגרה נגישה שמתם כמה טיפות צבע מאכל במיכל, בלי להדיח. אחרי עשר דקות הופיע צבע בקערה. מה המסקנה?", "options": ["הבדיקה לא תקפה בלי להדיח", "צריך לחפש שלולית כדי לאשר שיש נזילה", "הצבע נובע ממילוי רגיל של המיכל", "מים עוברים מהמיכל לקערה בלי הדחה"], "correct": 3, "right": "הצבע חשף מעבר מים שלא אמור לקרות בין הדחות. עכשיו כדאי להדיח כדי שהצבע לא יכתים, ולדווח על הנזילה לבעל הדירה או לאינסטלטור.", "wrong": "בלי הדחה הקערה לא אמורה לקבל מים צבועים מהמיכל. השלולית לא רלוונטית: המים נשארים במסלול הפנימי של האסלה.", "optionFeedback": ["דווקא לא מדיחים בזמן הבדיקה: הדחה תעביר צבע לקערה גם אם אין נזילה.", "לא חייבת להיות שלולית. בבדיקה הזאת המים יכולים לדלוף בתוך האסלה, מהמיכל לקערה.", "מילוי רגיל של המיכל לא מסביר למה צבע מהמיכל הגיע לקערה בלי הדחה.", "הצבע בקערה מגלה מעבר מים בין ההדחות. עכשיו אפשר להדיח כדי שלא יישאר כתם, ולדווח לבעל הדירה או לאינסטלטור."]}, {"id": "window-mold", "room": "bathroom", "name": "חלון עם אדים", "title": "הטיפות על החלון לא באו מבחוץ", "intro": "אחרי מקלחת חמה, האוויר בחדר מכיל יותר אדי מים. ליד זכוכית קרה האוויר מתקרר, וחלק מהאדים נעשים לטיפות. אם לחות נשארת לאורך זמן, היא מעודדת עובש.", "steps": ["המקלחת מוסיפה אדי מים לאוויר.", "האוויר הלח מגיע לזכוכית קרה.", "חלק מהאדים מתעבים והופכים לטיפות.", "אוורור מוציא חלק מהלחות מהחדר."], "question": "כל פעם אחרי מקלחת הטיפות חוזרות בצד הפנימי של החלון. בין המקלחות אין סימני רטיבות. מה הכי כדאי לנסות?", "options": ["לנגב את הזכוכית בלבד ולסגור את החלון", "להפעיל ונטה שמוציאה אוויר החוצה או לפתוח חלון", "לחפש קודם סדק באיטום החיצוני של החלון", "לסגור גם את החלון וגם את הדלת כדי לשמור על החום"], "correct": 1, "right": "אוורור מפחית את הלחות באוויר, לא רק את הטיפות שכבר נוצרו. רטיבות שנשארת גם בלי מקלחת, או כתם שחוזר בקיר, מצדיקים בירור של מקור הרטיבות.", "wrong": "ניגוב מסיר את הטיפות, אבל לא את עודפי הלחות. התזמון אחרי מקלחת מכוון קודם לעיבוי, ולכן מתחילים באוורור.", "optionFeedback": ["ניגוב מסיר את הטיפות שכבר נוצרו, אבל בלי אוורור הלחות באוויר נשארת והטיפות עלולות לחזור.", "אוורור החוצה מפחית את הלחות שממנה נוצרות הטיפות. אם הרטיבות מופיעה גם בלי מקלחת, כדאי לברר מה מקורה.", "הטיפות מופיעות מבפנים אחרי מקלחת ונעלמות בין מקלחות. זה מצביע קודם על עיבוי מהלחות בחדר, לא על בעיה באיטום מבחוץ.", "סגירת החלון והדלת לא מוציאה את הלחות שנוצרה במקלחת. כשהאוויר הלח פוגש את הזכוכית, טיפות יכולות להיווצר שוב."]}, {"id": "ac", "room": "living", "name": "מזגן", "title": "המספר בשלט הוא יעד, לא מהירות", "intro": "כשמזגן מקרר, הוא מעביר חום מהחדר החוצה. המספר בשלט הוא הטמפרטורה שמבקשים להגיע אליה, לא הבטחה שהאוויר שיוצא מהמזגן יהיה בטמפרטורה הזאת או שהחדר יתקרר מהר יותר.", "steps": ["אוויר החדר עובר דרך היחידה הפנימית.", "מערכת הקירור קולטת ממנו חום.", "היחידה החיצונית פולטת את החום החוצה.", "הבקרה מתאימה את הפעולה ליעד שהוגדר."], "question": "נכנסתם לסלון חם ואתם רוצים להגיע ל-24 מעלות. מישהו מציע לכוון ל-16 ואז להחזיר ל-24. באיזו דרך עדיף להתחיל?", "options": ["לכוון ל-16 ואז לבדוק כל כמה דקות", "להפעיל מצב אוורור בלבד במקום קירור", "לכוון ל-24 במצב קירור ולתת למזגן לעבוד", "לפתוח חלון כדי להאיץ את הקירור"], "correct": 2, "right": "24 הוא היעד בפועל. כיוון ל-16 לא מבטיח הגעה מהירה יותר ל-24, ועלול לקרר מעבר למה שהתכוונתם אם תשכחו להחזיר את ההגדרה.", "wrong": "אין צורך להגדיר יעד נמוך יותר רק כדי להגיע ל-24. מצב אוורור מזיז אוויר אבל אינו מפעיל את הקירור.", "optionFeedback": ["16 היא טמפרטורת יעד, לא כפתור למהירות. ההגדרה לא מבטיחה הגעה מהירה יותר ל-24, ואם שוכחים להחזיר אותה החדר עלול להתקרר יותר משצריך.", "מצב אוורור מזיז אוויר ויכול להרגיש נעים, אבל הוא לא מפעיל את הקירור של המזגן.", "24 היא הטמפרטורה שרוצים בחדר. במצב קירור אפשר להגדיר אותה ישירות, בלי לעבור קודם דרך 16.", "חלון פתוח לא מאיץ את עבודת המזגן. אם בחוץ חם יותר, האוויר שנכנס מקשה על קירור החדר."]}, {"id": "gas-stove", "room": "kitchen", "name": "כיריים בגז", "title": "ריח גז? לא מחפשים את התקלה", "intro": "חשד לריח גז הוא מצב חירום, גם אם הכיריים כבויות. ניצוץ קטן ממכשיר או ממתג חשמלי עלול להצית גז שדלף. הפעולה החשובה היא להתרחק ולהזעיק עזרה ממקום בטוח.", "steps": ["מזהים ריח חשוד ועוצרים.", "לא נוגעים במתגים או במכשירי חשמל, ולא מדליקים אש.", "מתרחקים מאזור הריח בלי להתעכב כדי לחפש מקור.", "ממקום בטוח מתקשרים ל-102 ולמוקד החירום של ספק הגז."], "question": "נכנסתם למטבח ויש ריח חזק שמעלה חשד לדליפת גז. מה עושים עכשיו?", "options": ["מדליקים אור כדי לראות אם הכיריים פתוחות", "יוצאים למקום בטוח ומשם מזעיקים עזרה", "מפעילים קולט אדים כדי לפנות את הריח", "נשארים ליד הכיריים ומתקשרים לספק"], "correct": 1, "right": "יציאה בלי לגעת במתגים מפחיתה את הסיכון. בישראל מתקשרים ממקום בטוח ל-102 ולמוקד החירום של ספק הגז, ופועלים לפי ההנחיות.", "wrong": "לא מחכים במטבח ולא מפעילים מתג או מכשיר חשמלי. קודם מתרחקים, ומשם מזעיקים עזרה.", "optionFeedback": ["הפעלת מתג אור עלולה ליצור ניצוץ. בחשד לדליפת גז לא בודקים את הכיריים: יוצאים ומזעיקים עזרה ממקום בטוח.", "יוצאים בלי לגעת במתגים או לחפש את המקור. ממקום בטוח מתקשרים ל-102 ולמוקד החירום של ספק הגז ופועלים לפי ההנחיות.", "קולט אדים הוא מכשיר חשמלי, והפעלתו עלולה ליצור ניצוץ. לא מפעילים אותו כשיש חשד לדליפה: יוצאים ומזעיקים עזרה ממקום בטוח.", "פנייה לספק הגז מתאימה, אבל לא נשארים ליד הכיריים כדי להתקשר. יוצאים קודם ומתקשרים ממקום בטוח."]}, {"id": "washing-machine", "room": "laundry", "name": "מכונת כביסה", "title": "למה מכונה נקייה מריחה כמו כביסה רטובה?", "intro": "במכונה עם פתח קדמי, קפלי הגומי סביב הדלת יכולים להישאר לחים גם אחרי הסחיטה. כביסה רטובה שנשארת בתוף ושאריות חומר כביסה הן עוד מקורות אפשריים לריח.", "steps": ["הסחיטה מוציאה חלק גדול מהמים מהבגדים.", "מים יכולים להישאר בקפל הגומי של הדלת.", "כביסה שנשארת בתוף מאריכה את זמן הלחות.", "הוצאה, ניגוב ואוורור עוזרים למכונה להתייבש."], "question": "הכביסה יצאה בזמן, אבל ליד דלת המכונה יש ריח טחוב וקפל הגומי עדיין לח. מה כדאי לבדוק ולעשות קודם?", "options": ["להוסיף יותר מרכך לכביסה הבאה", "לבחור סחיטה מהירה יותר בכל כביסה", "להקטין את הכמות בכל מחזור", "לנגב את קפל הגומי ולתת למכונה להתאוורר"], "correct": 3, "right": "הקפל הלח הוא הרמז. ניגוב ואוורור לפי הוראות היצרן מטפלים בלחות במקום להסתיר את הריח. אווררו רק אם ילדים וחיות לא יכולים להיכנס למכונה.", "wrong": "כמות הכביסה והסחיטה עשויות להשפיע על הלחות בבגדים, אבל הרמז כאן הוא מים שנשארו בקפל הגומי. אפשר לנגב לפי הוראות היצרן; מרכך לא יפתור את מקור הריח.", "optionFeedback": ["מרכך עשוי לשנות את הריח של הכביסה, אבל הוא לא מייבש את קפל הגומי שנשאר לח.", "סחיטה מוציאה מים מהבגדים. כאן הרמז הוא שהלחות נשארה בקפל הגומי עצמו.", "פחות כביסה עשויה לעזור כשהמכונה עמוסה מדי. כאן אין סימן לעומס, ויש רמז ישיר: קפל גומי שנשאר לח.", "ניגוב ואוורור לפי הוראות היצרן מטפלים בלחות בקפל. אווררו רק כשילדים וחיות לא יכולים להיכנס למכונה."]}, {"id": "wifi", "room": "living", "name": "נתב Wi-Fi", "title": "למה האינטרנט נעלם רק בחדר אחד?", "intro": "הנתב משדר אות אלחוטי. כשהאות עובר דרך קירות או מגיע לחדר מרוחק, החיבור יכול להיחלש גם אם קו האינטרנט תקין. בדיקה באותו מכשיר בשני מקומות עוזרת להבדיל בין בעיית כיסוי לבעיית חיבור כללית.", "steps": ["הנתב שולח אות אלחוטי למכשירים.", "מרחק ומכשולים יכולים להחליש את האות.", "משווים את אותו מכשיר ליד הנתב ובחדר הרחוק.", "מיקום פתוח ומרכזי יכול לשפר את הכיסוי."], "question": "אותו סרטון עובד חלק בטלפון ליד הנתב, אבל נתקע שוב ושוב בחדר מעבר לשני קירות. מה כדאי לבדוק קודם?", "options": ["אם מיקום פתוח ומרכזי יותר משפר את הקליטה בחדר", "אם חבילת אינטרנט מהירה יותר תפתור את הבעיה", "אם רק אפליקציית הווידאו צריכה עדכון", "אם איכות וידאו נמוכה מסתירה את התקיעות"], "correct": 0, "right": "כשהתקיעות תלויות במקום באותו מכשיר, הכיסוי האלחוטי הוא חשוד טוב. נסו מיקום פתוח יותר, או השוו קליטה כשהדלת לחדר פתוחה אם אי אפשר להזיז את הנתב.", "wrong": "חבילה אחרת או איכות נמוכה יותר לא בודקות למה התקיעות מופיעות דווקא בחדר הזה. כדאי לבדוק קודם את מסלול האות בין הנתב לחדר.", "optionFeedback": ["אותו סרטון עובד ליד הנתב, אז כדאי לבדוק קודם אם מיקום פתוח יותר משפר את האות בדרך לחדר.", "חבילה מהירה יותר לא בהכרח משפרת את האות דרך הקירות. ההבדל בין שני המקומות מצביע קודם על הקליטה בחדר.", "האפליקציה כבר עובדת באותו טלפון ליד הנתב. זה רמז לבדוק קודם מה משתנה בין המקומות: הקליטה.", "איכות וידאו נמוכה יכולה להקל על ההזרמה, אבל היא לא מסבירה למה הסרטון עובד ליד הנתב ונתקע רק בחדר."]}, {"id": "light", "room": "bedroom", "name": "מנורת קריאה", "title": "ואט ולומן מספרים שני סיפורים שונים", "intro": "ואט (W) מתאר את ההספק החשמלי של הנורה. לומן (lm) מתאר כמה אור נראה הנורה מפיקה. נורות שונות יכולות להפיק כמות דומה של אור גם כשהן צורכות הספק שונה.", "steps": ["על האריזה מחפשים את נתון הלומן.", "ואט מודד הספק חשמלי, לא את כמות האור.", "לומן מודד את כמות האור שהנורה מפיקה.", "מיקום המנורה והאהיל משפיעים על האור שמגיע לדף."], "question": "משווים שתי נורות שמתאימות למנורת הקריאה: 6W ו-800 lm, או 9W ו-800 lm. מה אפשר להסיק מהאריזות?", "options": ["נורת 9W מפיקה יותר אור כי היא צורכת יותר", "שתיהן מפיקות כמות אור דומה, ונורת 6W צורכת פחות הספק", "נורת 6W מפיקה יותר אור כי היא יעילה יותר", "שתיהן בהכרח יאירו באותו גוון כי הלומן זהה"], "correct": 1, "right": "נתון הלומן זהה, אז כמות האור הכוללת דומה. נורת 6W צריכה פחות הספק כדי להפיק אותה כמות אור. גוון וכיוון האור הם נתונים אחרים.", "wrong": "משווים לומן כדי לדעת כמה אור הנורה מפיקה, ו-ואט כדי להשוות את ההספק. נתון הלומן לא מציין את גוון האור.", "optionFeedback": ["ואט מודד הספק, לא כמות אור. שתי הנורות מסומנות ב-800 לומן, ולכן כמות האור הכוללת דומה.", "אותו לומן פירושו כמות אור כוללת דומה. הנורה של 6 ואט מפיקה אותה עם פחות הספק.", "נורת 6 ואט יעילה יותר כי היא מפיקה אותה כמות אור בפחות הספק. היא לא מפיקה יותר אור: על שתיהן כתוב 800 לומן.", "לומן אומר כמה אור יוצא, לא מה הגוון שלו. שני דגמים עם אותו לומן יכולים להאיר בגוונים שונים."]}, {"id": "water-heater", "room": "balcony", "name": "דוד שמש", "title": "השמש מחממת, הדוד שומר", "intro": "בדוד שמש טיפוסי, הקולט מנצל את קרינת השמש כדי לחמם מים. המיכל המבודד מאחסן אותם לשימוש מאוחר יותר. כשחימום השמש לא מספיק, בחלק מהמערכות יש גוף חימום חשמלי לגיבוי.", "steps": ["קרינת השמש פוגעת במשטח שבקולט.", "חום מהקולט עובר למים.", "המים החמים נאספים במיכל המבודד.", "כשפותחים ברז חם, משתמשים במים שנאגרו."], "question": "ביום בהיר היו מים חמים בערב. ביום מעונן, בלי חימום חשמלי, המים היו פחות חמים. מה ההסבר הסביר הראשון?", "options": ["עננים מפחיתים את יכולת המיכל לשמור על חום", "מים חמים נוצרים רק ברגע שפותחים את הברז", "הקולט קיבל פחות קרינת שמש, ולכן עבר פחות חום למים", "בערב המיכל מתרוקן גם אם לא השתמשו במים"], "correct": 2, "right": "המיכל שומר על חלק מהחום שכבר הגיע למים. ביום מעונן הקולט עשוי לקבל פחות קרינה, ולכן המים יכולים להתחיל את הערב בטמפרטורה נמוכה יותר.", "wrong": "הקולט הוא החלק שמכניס חום למים, והמיכל מאט את איבוד החום. השינוי בכמות השמש הוא ההסבר הראשון, לא הוכחה לתקלה.", "optionFeedback": ["עננות מפחיתה את הקרינה שמגיעה לקולט. היא לא משנה את הבידוד של המיכל, שמאט את איבוד החום.", "המים מתחממים ונאגרים עוד לפני שפותחים את הברז. הפתיחה מוציאה מים מהמיכל, היא לא מה שמחמם אותם.", "ביום מעונן מגיעה פחות קרינת שמש לקולט, ולכן פחות חום עשוי לעבור למים. המיכל שומר על החום שכבר נכנס.", "המיכל לא מתרוקן מעצמו בערב. מים יכולים להיות פחות חמים בלי שחסרים מים במיכל."]}, {"id": "sofa-outlet", "room": "living", "name": "שקע ליד הספה", "title": "ריח שרוף או סימן חריכה ליד שקע", "intro": "מפצל מוסיף מקומות לחיבור, לא עוד יכולת נשיאה לשקע. ריח שרוף, סימני חריכה או קולות פצפוץ ליד שקע הם סימני אזהרה גם אם מכשיר מחובר עדיין עובד.", "steps": ["מפצל מאפשר לחבר כמה מכשירים לנקודה אחת.", "ריבוי חיבורים לא מגדיל את העומס שמותר להפעיל.", "סימן חריכה או פצפוץ הם סיבה להפסיק שימוש.", "לא נוגעים בשקע חשוד ופונים לחשמלאי מורשה."], "question": "ליד השקע התגלה סימן חריכה ישן. כרגע אין ריח שרוף, עשן או חום מורגש בסביבה. מה עושים לפני שמשתמשים בו שוב?", "options": ["נמנעים משימוש וממגע ופונים מיד לחשמלאי מורשה", "מחכים לראות אם יופיע גם ריח שרוף", "מחליפים את המפצל וממשיכים להשתמש בשקע", "בודקים אם התקלה חוזרת עם מכשיר אחר"], "correct": 0, "right": "גם אם מכשיר עדיין עובד, חריכה היא סימן אזהרה. לא מנסים לבדוק את השקע בעצמכם. אם יש עשן, אש או סכנה מיידית, מתרחקים ומתקשרים ל-102 ממקום בטוח.", "wrong": "חריכה מספיקה כדי להפסיק שימוש. לא מחכים לסימן נוסף ולא מנסים מכשיר אחר. לא נוגעים בשקע ופונים לחשמלאי מורשה.", "optionFeedback": ["גם חריכה ישנה בלי עשן או ריח היא סימן אזהרה. לא נוגעים בשקע ולא משתמשים בו עד בדיקה של חשמלאי מורשה. אם יש עשן, אש או סכנה מיידית, מתרחקים ומתקשרים ל-102 ממקום בטוח.", "אין צורך לחכות לריח שרוף. סימן חריכה כבר מספיק כדי לא להשתמש בשקע ולפנות לחשמלאי מורשה.", "מפצל חדש לא אומר שהשקע בטוח. אל תשתמשו בשקע החשוד לפני בדיקה של חשמלאי מורשה.", "חיבור מכשיר אחר לא מוכיח שהשקע בטוח. לא מנסים לשחזר את התקלה: נמנעים משימוש ומפנים את הבדיקה לחשמלאי מורשה."]}, {"id": "bed", "room": "bedroom", "name": "מיטה", "title": "איך נותנים לשינה סיכוי טוב יותר?", "intro": "כשקשה להירדם, שווה לבדוק את התנאים שאפשר לשנות: טמפרטורה, רעש והרגלי מסך לפני השינה. שינוי אחד בכל פעם מאפשר לראות מה באמת עוזר.", "steps": ["מכוונים לשעת שינה ולקימה עקביות.", "שומרים על חדר שקט וקריר בנוחות.", "מכבים מסכים לפחות חצי שעה לפני השינה.", "בודקים אחרי כמה לילות אם מרגישים שינוי."], "question": "החדר שקט ונעים, אבל כבר כמה לילות הגלילה בטלפון ממשיכה עד שהעיניים נעצמות. מהו ניסוי ראשון פשוט ששומר על שאר התנאים?", "options": ["לשנות את זווית הכרית ולהמשיך בגלילה", "לקרר את החדר יותר ולהמשיך עם הטלפון", "להזיז את שעת השינה לשעה מאוחרת יותר", "לשים את הטלפון בצד חצי שעה לפני שעת השינה הרגילה"], "correct": 3, "right": "זה שינוי אחד שאפשר לבדוק בלי לשנות את כל שגרת הערב. אם הקושי נמשך באופן קבוע או פוגע בתפקוד ביום, אפשר להתייעץ עם איש מקצוע רפואי.", "wrong": "אין כאן רמז שהחדר חם או שהכרית לא מתאימה. מתחילים בהרגל שבולט בתרחיש: שמים את הטלפון בצד לפני השינה ומשאירים את שאר התנאים דומים.", "optionFeedback": ["בתיאור אין רמז שהכרית מפריעה. החלפתה תוך כדי המשך הגלילה לא בודקת את ההרגל שמופיע בתרחיש.", "החדר כבר נעים. קירור נוסף לא בודק אם הגלילה סמוך לשינה היא מה שמפריע.", "דחיית שעת השינה משנה את לוח הזמנים במקום לבדוק את הגלילה באותה שעת שינה.", "שומרים על שעת השינה הרגילה, ומשנים רק את השימוש בטלפון. כך קל יותר לבדוק אם הפסקת הגלילה עוזרת."]}], "rooms": {"kitchen": {"name": "מטבח"}, "living": {"name": "סלון"}, "bedroom": {"name": "חדר שינה"}, "bathroom": {"name": "חדר רחצה"}, "laundry": {"name": "חדר כביסה"}, "balcony": {"name": "מרפסת"}}, "sources": {"fridge": [{"label": "OpenStax, College Physics", "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators"}, {"label": "FDA, בטיחות מזון בהפסקת חשמל", "url": "https://www.fda.gov/food/food-safety-during-emergencies/power-outages-key-tips-consumers-about-food-safety"}], "sink": [{"label": "Michigan State University, סיפון יבש", "url": "https://ehs.msu.edu/news/2020-02-13-dry-drain.html"}], "toilet": [{"label": "EPA WaterSense, זיהוי נזילות", "url": "https://www.epa.gov/watersense/fix-leak-week"}], "window-mold": [{"label": "EPA, לחות ועובש בבית", "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"}], "ac": [{"label": "OpenStax, תרמודינמיקה", "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators"}, {"label": "Goodman, מיתוסים על מזגנים", "url": "https://www.goodmanmfg.com/resources/hvac-learning-center/operation/10-common-air-conditioner-myths-busted"}], "gas-stove": [{"label": "כבאות והצלה, מוקד 102", "url": "http://www.gov.il/he/pages/contact_us"}, {"label": "המוסד לבטיחות ולגיהות, דליפות גז", "url": "https://www.osh.org.il/site/news/news062011.html"}, {"label": "כבאות והצלה בישראל: מוקד חירום", "url": "https://www.gov.il/he/pages/contact_us"}, {"label": "סונול גז פלוס: בטיחות גז", "url": "https://www.sonolgasplus.co.il/safety"}], "washing-machine": [{"label": "Samsung, ריח במכונת כביסה", "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007246/"}], "wifi": [{"label": "Google Nest, רשת אלחוטית איטית", "url": "https://support.google.com/googlehome/answer/6246489?hl=en"}], "light": [{"label": "ENERGY STAR, לומן ובהירות", "url": "https://www.energystar.gov/products/learn-about-brightness"}, {"label": "FTC, מדריך לקריאת תווית נורות", "url": "https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-gpo25713/pdf/GOVPUB-FT-PURL-gpo25713.pdf"}], "water-heater": [{"label": "מכון ויצמן, מבנה דוד השמש", "url": "https://stwww1.weizmann.ac.il/energy/%d7%9e%d7%94%d7%95-%d7%9e%d7%91%d7%a0%d7%94-%d7%93%d7%95%d7%93-%d7%94%d7%a9%d7%9e%d7%a9/"}], "sofa-outlet": [{"label": "Electrical Safety First, עומס על שקעים", "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/overloading-sockets/"}, {"label": "משרד העבודה, רישיון חשמלאי", "url": "https://www.gov.il/he/service/applying-for-an-electricians-license"}, {"label": "כבאות והצלה בישראל: מוקד חירום", "url": "https://www.gov.il/he/pages/contact_us"}], "bed": [{"label": "CDC, הרגלי שינה", "url": "https://www.cdc.gov/sleep/about/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fsleep%2Fabout_sleep%2Fsleep_hygiene.html"}]}, "systems": [{"id": "water-loop", "title": "מים בבית: מהמד עד לניקוז", "teaser": "זרם חלש, חשבון חריג וניקוז שעולה נראים כמו בעיות מים. הם קורים בשלושה מקומות שונים בדרך.", "hotspots": ["sink", "toilet", "washing-machine", "water-heater"], "diagram": [{"label": "מד המים", "detail": "סופר מים שעוברים לתוך הדירה, גם אם הם זורמים בלי שמישהו פתח ברז."}, {"label": "ענפי אספקה", "detail": "המים מתפצלים בין הברזים והמכשירים. חלק עוברים דרך דוד המים לפני שמגיעים לברז החם."}, {"label": "נקודת שימוש", "detail": "בברז בודקים איך מים נכנסים. בפתח הניקוז בודקים איך הם יוצאים. אלה שתי מערכות שונות."}, {"label": "ענפי ניקוז", "detail": "מי השימוש עוברים דרך נקודות ניקוז שונות שמתכנסות לצינור משותף."}], "cases": [{"id": "weak-flow", "hotspot": "sink", "title": "הזרם במטבח נחלש", "symptoms": ["רק ברז אחד חלש", "כמה ברזים חלשים", "רק הזרם החם חלש"], "question": "גם המים הקרים וגם החמים זורמים חלש בברז המטבח. במקלחת ובכיור האמבטיה הזרם רגיל. מה בודקים קודם?", "options": [{"text": "מסתכלים אם יש לכלוך או אבנית בפיית ברז המטבח", "feedback": "שני הזרמים משתמשים באותה פייה, בעוד שאר הברזים עובדים כרגיל. לכן מתחילים בנקודה המקומית. ניקוי או טיפול רק לפי הוראות הברז; אם הזרם נשאר חלש, פונים לאינסטלטור."}, {"text": "מבררים אם גם לשכנים יש ירידת לחץ", "feedback": "בדיקה אצל שכנים מועילה כשגם כמה ברזים בבית חלשים. כרגע הזרם התקין בחדרים אחרים מצביע קודם לברז המטבח."}, {"text": "מתחילים בבדיקה של דוד המים", "feedback": "בעיה בצד המים החמים לבדה לא מסבירה למה גם הקרים חלשים באותו ברז."}, {"text": "בודקים אם הכיור מתנקז באיטיות", "feedback": "קצב הניקוז לא קובע את הזרם שיוצא מהברז. אלה שני מסלולים שונים."}], "correct": 0, "contrast": "אם גם המים הקרים חלשים בכמה ברזים, בודקים אם גם אצל השכנים או אם יש הודעת תאגיד. רק בדירה? פונים לבעל הדירה או לאינסטלטור. אם רק החם חלש בכמה ברזים, מוסרים את המידע הזה לטכנאי; לא פותחים את הדוד.", "safeNext": "מתחילים בתצפית ובהשוואת ברזים חם/קר בזה אחר זה. לא מפרקים צנרת או ברז ראשי כדי לבדוק ניחוש."}, {"id": "running-meter", "hotspot": "toilet", "title": "המד מתקדם כשאף אחד לא משתמש במים", "symptoms": ["חשבון או התראה חריגים", "המד מתקדם בלי שימוש", "אין שלולית"], "question": "צילמתם את המד הדירתי לפני שעתיים. מכונת הכביסה, המדיח וההשקיה לא פעלו, ואף אחד לא השתמש במים. המד בכל זאת התקדם. מה אפשר להסיק?", "options": [{"text": "יש בוודאות צינור שבור בתוך קיר", "feedback": "המד מלמד שעברו מים, אבל לא מראה איפה. לפני תיקון צריך לאתר את המקור."}, {"text": "אם אין שלולית, אי אפשר שתהיה נזילה", "feedback": "מים יכולים לעבור מניאגרה לקערה בלי להגיע לרצפה; גם נזילה נסתרת לא חייבת להיות גלויה."}, {"text": "יש חשד לצריכה לא מתוכננת או לנזילה, אבל עוד לא יודעים איפה", "feedback": "נכון. תעדו את הקריאות ובדקו אם ניאגרה ממלאת את עצמה או שיש טפטוף גלוי. אם המד ממשיך להתקדם ללא שימוש, פנו לבעל הדירה או לאינסטלטור."}, {"text": "החשבון לבדו מספיק כדי לדעת באיזה חדר הבעיה", "feedback": "חשבון מוגדל יכול לשקף גם שינוי בשימוש. אפילו מד שמתקדם בלי שימוש לא מצביע לחדר מסוים."}], "correct": 2, "contrast": "מד קבוע בזמן ללא שימוש אינו מאשר שיש נזילה רציפה בזמן הבדיקה, אבל גם לא שולל שימוש חריג קודם או טפטוף שמופיע לסירוגין. מד מתקדם אחרי שימוש במכשיר אינו תצפית נקייה.", "safeNext": "מזהים את המד הדירתי לפי החשבון או התאגיד. בודקים אותו בתחילת ובסוף פרק זמן שבו אף ברז או מכשיר לא צורך מים. אין צורך לגעת במד או בשסתומים."}, {"id": "shared-drain-backup", "hotspot": "sink", "title": "מים עולים בפתח שלא פתחנו", "symptoms": ["כמה פתחים מבעבעים", "מים עולים בנקודה אחרת", "מי ביוב חוזרים לבית"], "question": "הדחתם את האסלה, ומים מלוכלכים עלו בפתח המקלחת. גם הכיור התחיל לבעבע. מה עושים עכשיו?", "options": [{"text": "שוטפים את המקלחת כדי לדלל את המים המלוכלכים", "feedback": "המים הנוספים עלולים לחזור שוב דרך הניקוז אם הקו לא מעביר אותם. מפסיקים שימוש במים."}, {"text": "מנסים עוד הדחה כדי לראות אם זה חוזר", "feedback": "כבר יש מידע מספיק: מים עלו מפתח אחר. בדיקה חוזרת יכולה להגדיל את ההצפה."}, {"text": "בודקים קודם אם התייבש הסיפון בכיור", "feedback": "סיפון יבש יכול להסביר ריח ביוב מניקוז שלא השתמשו בו. הוא לא מסביר מי ביוב שעולים במקלחת בזמן הדחה."}, {"text": "מפסיקים שימוש במים, מתרחקים מהמים המלוכלכים ומזעיקים טיפול", "feedback": "נכון. זה סימן אפשרי לבעיה בהמשך קו משותף. פונים מיד לבעל הדירה או לוועד ולאינסטלטור. אם הדירות הסמוכות נפגעו, אומרים זאת בפנייה ובודקים מול תאגיד המים והביוב המקומי."}], "correct": 3, "contrast": "כיור אחד שלא היה בשימוש מריח אבל מתנקז היטב? לעיתים מספיק לחדש את מחסום המים בסיפון. ניקוז אחד איטי והשאר תקינים? סביר להתחיל בבירור מקומי. כמה פתחים מגיבים יחד או מי ביוב חוזרים? לא מזרימים עוד מים כדי לבדוק.", "safeNext": "לא נוגעים במים המלוכלכים, לא מערבבים חומרים לפתיחת סתימות ולא מפעילים מכונת כביסה או מדיח בעת הצפה. אם מים הגיעו לאזור חשמל, לא נכנסים לשטח הרטוב ולא נוגעים במתגים; פונים לעזרה ממקום בטוח."}], "experiment": {"title": "איפה החסימה משפיעה?", "prompt": "בחרו נקודה באיור לפני שתראו מה קורה. לא מנסים את זה בניקוז אמיתי.", "controls": [{"label": "חסימה בענף של הכיור", "prediction": "איזו נקודה תתרוקן לאט?", "reveal": "רק בענף הכיור. המים מהמקלחת מגיעים לקו המשותף דרך ענף אחר.", "highlight": ["sink"]}, {"label": "חסימה אחרי המפגש", "prediction": "האם שימוש באסלה יכול להשפיע על פתח המקלחת?", "reveal": "כן. אם המים לא זורמים הלאה, הם עלולים לעלות דרך פתח נמוך במסלול המשותף.", "highlight": ["toilet", "sink", "shared-drain"]}], "alt": "מסלולי הניקוז של הכיור, האסלה והמקלחת נפגשים. חסימה לפני נקודת המפגש נשארת בענף אחד. אחרי המפגש היא יכולה להשפיע על כמה פתחים."}, "sources": [{"title": "עיריית טורונטו: זרימה חלשה ובדיקה מול שכנים", "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/no-water-or-low-water-pressure/"}, {"title": "המקצוען: השוואת מים חמים וקרים וברז יחיד מול כמה ברזים", "url": "https://hamiktsoan.com/low-water-pressure/"}, {"title": "מי שיקמה: קריאת מד מים", "url": "https://mei-shikma.co.il/engineering-watermeter/"}, {"title": "EPA WaterSense: בדיקה בזמן ללא שימוש וזיהוי נזילה באסלה", "url": "https://www.epa.gov/watersense/fix-leak-week"}, {"title": "עיריית Roseville: גיבוי ביוב בכמה פתחים והפסקת שימוש במים", "url": "https://www.roseville.ca.gov/environmental_utilities/at_your_service/sewer/call_us_first/"}, {"title": "Seattle Public Utilities: צינור משותף, מי ביוב ופנייה לטיפול", "url": "https://www.seattle.gov/documents/departments/spu/services/drainagesewer/troubleshootingyoursewerproblem.pdf"}, {"title": "Michigan State University: ריח ביוב וסיפון יבש", "url": "https://ehs.msu.edu/news/2020-02-13-dry-drain.html"}]}, {"id": "clog-prevention", "title": "סתימה בכיור: לזהות לפני שמוסיפים מים", "teaser": "ניקוז איטי בכיור אחד, כמה פתחים מבעבעים והצפת ביוב הם מצבים שונים.", "hotspots": ["sink", "toilet"], "diagram": [{"label": "מסננת", "detail": "עוצרת חתיכות אוכל לפני הכניסה לניקוז."}, {"label": "ענף הכיור", "detail": "שאריות מוצקות ושומן יכולים להצטבר ולהצר את המעבר."}, {"label": "קו משותף", "detail": "בהמשך נפגשים מים מכמה כלים. חסימה שם יכולה להשפיע על יותר מפתח אחד."}], "cases": [{"id": "one-slow-drain", "hotspot": "sink", "title": "רק הכיור במטבח מתרוקן לאט", "symptoms": ["יש שאריות גלויות במסננת", "כל שאר הניקוזים עובדים", "אין חזרת ביוב"], "question": "כיור המטבח מתרוקן לאט אחרי בישול. במסננת יש שאריות אוכל. האסלה והמקלחת עובדות כרגיל. מה הצעד הראשון?", "options": [{"text": "לבדוק אם גם אצל השכנים יש הצפה", "feedback": "כדאי להשוות עם שכנים אם יש חזרת ביוב או כמה פתחים שנפגעו. כרגע יש סימן מקומי גלוי."}, {"text": "לרוקן את המסננת הנשלפת לפח ולבדוק אם הזרימה השתפרה", "feedback": "מתחילים במה שרואים ושאפשר לבדוק בלי לפרק צינור. אם גם אחרי ניקוי המסננת הניקוז חוזר להיות איטי, פונים לבעל הדירה או לאינסטלטור."}, {"text": "להזרים הרבה מים חמים כדי לשטוף שומן", "feedback": "מים חמים לא מסלקים שומן מהצנרת. השומן עלול להתקרר ולהצטבר בהמשך הקו, ומים נוספים עלולים למלא את הכיור."}, {"text": "לפתוח את החיבור שמתחת לכיור כדי לראות מה בתוכו", "feedback": "עדיין אין צורך לפרק. התחילו בבדיקה הגלויה וההפיכה: המסננת."}], "correct": 1, "contrast": "אם כמה פתחים מבעבעים יחד או מים מלוכלכים עולים מפתח אחר, מפסיקים שימוש במים ולא עורכים בדיקת זרימה נוספת.", "safeNext": "במצב מקומי ואיטי בלבד אפשר לרוקן מסננת נשלפת בלי לפרק. למניעה: גורפים שאריות לפח; לא שופכים שומן, גם כשהוא נוזלי, לכיור."}], "experiment": {"title": "מה המסננת באמת תופסת?", "prompt": "בחרו מה אתם שולחים לכיור המצויר.", "controls": [{"label": "גרגרי אורז", "prediction": "האם המסננת יכולה לעצור אותם?", "reveal": "מסננת מתאימה תתפוס שאריות מוצקות גדולות מהפתחים שלה, לפני שהן נכנסות לצינור.", "highlight": ["strainer"]}, {"label": "שומן נוזלי", "prediction": "האם המסננת תגן על הצינור?", "reveal": "שומן נוזלי עובר דרך הרשת. הוא עלול להידבק ולהצטבר בהמשך, לכן שומרים אותו מחוץ לכיור.", "highlight": ["shared-drain"]}], "alt": "גרגרי אוכל נעצרים במסננת; שומן נוזלי עובר ואפשר שיצטבר בצינור."}, "sources": [{"title": "עיריית סן דייגו: מסננת ושאריות מזון", "url": "https://www.sandiego.gov/public-utilities/sewer-spill-reduction/preventing-sewer-spills"}, {"title": "עיריית אוטווה: שומן לא מנוקז, גם לא במים חמים", "url": "https://ottawa.ca/en/living-ottawa/drinking-water-stormwater-and-wastewater/wastewater-and-sewers/wastewater-education/disposing-fats-oils-and-grease"}, {"title": "עיריית Roseville: סימני גיבוי ביוב", "url": "https://www.roseville.ca.gov/environmental_utilities/at_your_service/sewer/call_us_first/"}]}, {"id": "moisture-path", "title": "כתם רטוב: מה מקור המים?", "teaser": "אדים על הזכוכית אחרי מקלחת וכתם קבוע ליד חלון אינם אותו הסימן.", "hotspots": ["window-mold", "sink", "bed"], "diagram": [{"label": "אוויר לח", "detail": "מקלחת מוסיפה אדי מים. על משטח קר יכולים להיווצר טיפות מבפנים."}, {"label": "חדירה מבחוץ", "detail": "גשם יכול להיכנס דרך פגם בקיר, בגג או סביב חלון."}, {"label": "מים מתוך המבנה", "detail": "נזילה בצנרת או הצפה בחדר אחר עלולות להרטיב קיר או תקרה."}], "cases": [{"id": "wet-after-rain", "hotspot": "window-mold", "title": "כתם חוזר במקום קבוע אחרי גשם", "symptoms": ["מופיע סביב חלון גם בלי מקלחת", "אותו מקום בכל פעם", "מתרחב אחרי גשם"], "question": "בכל גשם מופיע כתם בפינה העליונה ליד החלון. הוא חוזר גם בימים שבהם לא התקלחתם בחדר. מה עושים?", "options": [{"text": "מדווחים על דפוס הרטיבות עם תמונות ותאריכים ומבקשים בדיקת מקור", "feedback": "הקשר לגשם מעלה חשד לחדירה מבחוץ. התיעוד עוזר למי שבודק, אבל לא מוכיח בדיוק איפה המים נכנסים."}, {"text": "מסתפקים בניגוב כי זו כנראה לחות מהמקלחת", "feedback": "ניגוב לא מטפל במים שנכנסים דרך המבנה, והתזמון לא מתאים לעיבוי ממקלחת בלבד."}, {"text": "צובעים מעל הכתם ורואים אם חוזר", "feedback": "כיסוי הכתם לא עוצר את מקור המים. עדיף לתעד ולברר לפני כיסוי."}, {"text": "אוטמים מיד את מסגרת החלון מבפנים", "feedback": "הכתם לא מוכיח שהמים נכנסים דווקא דרך המסגרת. צריך למצוא את המקור במקום לאטום לפי ניחוש."}], "correct": 0, "contrast": "טיפות מפוזרות על הזכוכית מיד אחרי מקלחת ונעלמות אחרי אוורור? זה מתאים לעיבוי. רטיבות שמופיעה גם בלי גשם או רחצה יכולה להצביע על מקור אחר, כמו נזילה. יותר מגורם אחד אפשרי.", "safeNext": "מצלמים רק ממקום בטוח, רושמים מתי הופיע ומדווחים לבעל הדירה או לוועד. לא עולים לגג. אם הרטיבות סמוכה לחשמל לא נוגעים בשקע או במתג, ומזעיקים עזרה ממקום בטוח לפי חומרת המצב."}], "experiment": {"title": "מה משתנה כשמחליפים את מקור המים?", "prompt": "הפעילו מצב אחד וחפשו איפה מצטברת הלחות באיור.", "controls": [{"label": "מקלחת עם אוורור כבוי", "prediction": "איפה יופיעו טיפות קודם?", "reveal": "אדי מים באוויר יכולים להתעבות על הזכוכית הקרה. אוורור מסייע להפחית לחות.", "highlight": ["window-glass"]}, {"label": "גשם ופתח קטן באיטום", "prediction": "האם ונטה תעצור את כניסת המים?", "reveal": "לא. היא מוציאה אוויר לח, אבל לא סוגרת מסלול שבו מים נכנסים מבחוץ.", "highlight": ["window-edge"]}], "alt": "עיבוי מפוזר על פני זכוכית, מול מסלול חדירת גשם וכתם ממוקד ליד המסגרת. האיור מדגים אפשרויות ולא מאבחן רטיבות."}, "sources": [{"title": "EPA: עיבוי ואוורור בבית", "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"}, {"title": "GOV.UK: סוגי רטיבות, איתור מקור ותיקון", "url": "https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2"}]}, {"id": "cooling-and-airflow", "title": "מקרר ומזגן: להזיז חום ולהוביל אוויר", "teaser": "הגדרת הטמפרטורה לא עוזרת אם האוויר לא מגיע למקום שצריך לקרר.", "hotspots": ["fridge", "ac"], "diagram": [{"label": "חלל קר", "detail": "תא המקרר או חדר ממוזג. החום נכנס כשפותחים דלת או כשבחוץ חם יותר."}, {"label": "מחזור קירור", "detail": "המקרר מעביר חום למטבח. מזגן מפוצל מעביר חום מן החדר אל היחידה בחוץ."}, {"label": "זרימת אוויר", "detail": "במכשיר שמפזר אוויר מפתחים, חסימה יכולה לשנות את חלוקת הקור."}], "cases": [{"id": "blocked-fridge-vent", "hotspot": "fridge", "title": "אחרי קניות גדולות, לא כל המדפים מרגישים קרים", "symptoms": ["המקרר מלא", "אריזה מכסה פתח אוורור", "קירור לא אחיד"], "question": "במקרר עם פתחי אוורור פנימיים, קופסה גדולה מכסה פתח. צנצנת במדף אחד קרה אבל מוצרים רחוקים ממנו פחות. מה בודקים קודם?", "options": [{"text": "מורידים את היעד הכי נמוך שאפשר", "feedback": "יעד נמוך יותר לא פותח נתיב אוויר חסום. ייתכן שמדף אחד יתקרר יותר בלי לתקן את החלוקה."}, {"text": "פותחים את הדלת לכמה דקות כדי לפזר את הקור", "feedback": "פתיחת הדלת מכניסה חום מן המטבח. פיזור אוויר פנימי דורש פתחי זרימה פנויים כשהדלת סגורה."}, {"text": "מפנים את הפתח ובודקים טמפרטורה במדחום לפי הוראות הדגם", "feedback": "מתחילים בחסימה גלויה ומוודאים במדידה, לא לפי תחושת יד. אם המקרר לא מצליח לשמור על טמפרטורה בטוחה, בודקים את מצב המזון לפי הנחיות בטיחות ופונים לשירות."}, {"text": "מחליטים לפי הטעם אם המזון נשמר קר מספיק", "feedback": "טעם, ריח ומראה לא קובעים אם מזון בטוח. מדחום והיסטוריית הזמן והטמפרטורה מועילים יותר."}], "correct": 2, "contrast": "אריזה חוסמת פתח? קודם בודקים זרימת אוויר. הדלת לא נסגרת בגלל אריזה? מתחילים בפינוי ההפרעה לסגירה. אין קירור בכל התא גם בלי חסימה ועם דלת סגורה? בירור לפי דגם ופנייה לשירות.", "safeNext": "לא פותחים חלקים במקרר. אין להסתמך על מגע או טעימה לקביעת בטיחות מזון. FDA ממליץ על כ-4 מעלות צלזיוס או פחות (40°F ומטה)."}], "experiment": {"title": "אותו מקרר, חלוקת קור אחרת", "prompt": "בחרו אם הקופסה חוסמת פתח או נמצאת לצד הפתח.", "controls": [{"label": "קופסה מול פתח", "prediction": "האם כל המדפים יתקררו באופן דומה?", "reveal": "האיור מראה פחות זרימה למדף הרחוק. זה מסביר פיזור אפשרי, לא טמפרטורה אמיתית.", "highlight": ["blocked-vent"]}, {"label": "פתח פנוי", "prediction": "מה משתנה?", "reveal": "האוויר יכול להגיע לחלקים נוספים של התא. עדיין צריך למדוד אם יש חשד שהמזון לא נשמר קר.", "highlight": ["open-vent"]}], "alt": "דלת סגורה בשני המצבים. קופסה לפני הפתח חוסמת חלק מחיצי האוויר. כשהקופסה זזה, החיצים מגיעים למדפים אחרים."}, "sources": [{"title": "OpenStax: מחזור קירור והעברת חום", "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators"}, {"title": "Samsung: פתחי האוורור וסגירת הדלת", "url": "https://www.samsung.com/us/support/troubleshoot/TSG10003479/"}, {"title": "FDA: טמפרטורת מקרר ובטיחות מזון", "url": "https://www.fda.gov/food/food-safety-during-emergencies/power-outages-key-tips-consumers-about-food-safety"}]}, {"id": "first-apartment", "title": "יום קבלת המפתח: ארבע בדיקות ששווה לעשות", "teaser": "כשיש צילום, מספר מונה ואיש קשר, תקלה ביום ראשון לא מתחילה מניחושים.", "hotspots": ["sink", "light", "gas-stove", "bed"], "diagram": [{"label": "מצב התחלתי", "detail": "מצלמים ליקויים גלויים במעמד המסירה ומתעדים תאריך, מפתחות ופריטים שסוכמו."}, {"label": "מונים וחשבונות", "detail": "רושמים את מספר המונה והקריאה ליום המסירה. בודקים עם התאגיד והספקים מה נדרש לעדכון ועל שם מי החשבון."}, {"label": "מים ותחזוקה", "detail": "מבקשים שיראו איפה זיהוי המד והברז הדירתי, ורושמים למי פונים אם יש נזילה. לא נוגעים בברז לא מזוהה."}, {"label": "בטיחות", "detail": "שמים לב לדרך היציאה ולגלאי עשן. בודקים גלאי נגיש לפי הוראות הדגם, ומבררים עם בעל הדירה כשחסר גלאי או כשהוא לא מגיב. לא פותחים ציוד חשמלי או גז."}], "cases": [{"id": "document-handover", "hotspot": "sink", "title": "יש שני מדי מים דומים ליד הדירה", "symptoms": ["יום קבלת המפתח", "יש מד לדירה ומד סמוך", "צריך לתעד לפני שימוש"], "question": "הגעתם לדירה שכורה. ליד הדלת יש שני מדי מים דומים. איזה תיעוד הכי יעזור אם הקריאה בחשבון הבא לא תיראה נכונה?", "options": [{"text": "תמונה של הספרות במד שנמצא הכי קרוב לדירה", "feedback": "מיקום לבדו לא מזהה את המד. תמונה של ספרות בלי המספר המזהה עלולה לתעד דירה אחרת."}, {"text": "צילום החשבון האחרון בלי למדוד שוב", "feedback": "החשבון האחרון לא בהכרח מתאר את רגע המסירה. צריך גם קריאת פתיחה ליום שקיבלתם מפתח."}, {"text": "אישור בעל פה ממי שמסר את המפתח", "feedback": "זה עוזר למצוא את המד, אבל לא שומר נתון שאפשר להשוות מאוחר יותר. עדיף להתאים מספר ולתעד."}, {"text": "הצלבת מספר המד עם החשבון או התאגיד, ותמונה מתוארכת של המספר והקריאה", "feedback": "נכון. מספר המד עונה על השאלה איזה מד, והקריאה בתאריך ידוע עונה מאיזו נקודה מתחילים. שמרו את התיעוד יחד עם פרוטוקול המסירה ואישור העדכון."}], "correct": 3, "contrast": "מספר מד קבוע מזהה את המד. הקריאה משתנה ככל שמשתמשים במים. החשבון אינו מתעד אוטומטית את רגע המסירה.", "safeNext": "לתהליך החלפת המחזיק או המשלם בודקים את התנאים אצל התאגיד והספק הרלוונטיים. הקריאה אינה תחליף לבקשה או לאישור ההחלפה. לא מפרסמים תמונות שמכילות מידע אישי."}], "experiment": {"title": "מה אפשר להוכיח מתמונה אחת?", "prompt": "שתי תמונות מציגות אותה קריאה אבל רמת תיעוד שונה.", "controls": [{"label": "קריאה בלבד", "prediction": "מה חסר לבירור?", "reveal": "אי אפשר לזהות בוודאות מאיזה מד נלקחה הקריאה או באיזה מועד.", "highlight": ["reading"]}, {"label": "קריאה, מספר ותאריך", "prediction": "מה אפשר להשוות אחר כך?", "reveal": "אפשר לשייך למד הנכון ולהשוות לקריאה במועד המסירה.", "highlight": ["reading", "serial", "date"]}], "alt": "בצילום הראשון מופיעה קריאה. בצילום השני מופיעים גם מספר מד ותאריך התיעוד."}, "sources": [{"title": "מי שיקמה: מספר מד לעומת קריאת מד", "url": "https://mei-shikma.co.il/engineering-watermeter/"}, {"title": "מי דרום השרון: מסמכים להחלפת משלמים", "url": "https://www.mei-dsharon.co.il/%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%AA-%D7%9E%D7%A9%D7%9C%D7%9E%D7%99%D7%9D/"}, {"title": "זירת הנדל״ן: פרוטוקול מסירה וחשבונות", "url": "https://zirat-nadlan.co.il/madrich/transfer-utilities-apartment"}, {"title": "המינהל לכבאות בארה״ב: בדיקת גלאי עשן לפי סוג", "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"}]}, {"id": "laundry-cycle", "title": "כביסה ראשונה: לקרוא תווית, לפזר עומס ולייבש", "teaser": "שתי ערמות באותו משקל לא בהכרח מסתובבות אותו דבר בתוף.", "hotspots": ["washing-machine", "bed"], "diagram": [{"label": "לפני כביסה", "detail": "מתאימים תוכנית כביסה וייבוש לפי תווית הבגד והוראות המכונה."}, {"label": "פיזור בתוף", "detail": "פריט גדול שסופג מים עלול להתקבץ בצד אחד. בתוף לא מאוזן המכונה יכולה להאט או לוותר על סחיטה מהירה."}, {"label": "בסוף המחזור", "detail": "מוציאים כביסה רטובה. במכונת פתח קדמי בודקים אם נשארה לחות בקפל הגומי, ומייבשים לפי הוראות היצרן."}], "cases": [{"id": "wet-laundry-after-spin", "hotspot": "washing-machine", "title": "המצעים יצאו ספוגים מים", "symptoms": ["מחזור הסתיים", "מצעים התקבצו בצד אחד", "אין שלולית בתוף"], "question": "המצעים יצאו רטובים מהרגיל. אין מים עומדים בתוף, והמכונה סימנה חוסר איזון. מה בודקים קודם?", "options": [{"text": "מוסיפים חומר כביסה ומתחילים מחזור מלא", "feedback": "זאת לא בעיית ניקוי. עוד חומר ומחזור מלא לא נותנים מענה לחוסר האיזון."}, {"text": "אחרי שהתוף נעצר והדלת משתחררת, מפרידים ומפזרים את המצעים לפי הוראות הדגם", "feedback": "נכון. כשהעומס מתחלק, למכונה קל יותר לסחוט. אם הדגם והתווית מתירים, ממשיכים בסחיטה מתאימה. אם זה חוזר גם בעומס רגיל, פונים לשירות."}, {"text": "מעבירים את כל המצעים יחד למייבש בדרגת חום מקסימלית", "feedback": "זה עוקף את שאלת הסחיטה, ועלול לא להתאים לתוויות. קודם בודקים את פיזור הכביסה ואחר כך מייבשים לפי התווית."}, {"text": "בודקים אם הסיפון בכיור באותו חדר יבש", "feedback": "סיפון יבש יכול להסביר ריח מהניקוז, אבל לא את חוסר האיזון שמופיע בתצוגה או את פיזור המצעים בתוף."}], "correct": 1, "contrast": "כביסה רטובה עם סימון חוסר איזון אינה כמו תוף שמלא במים או הודעת שגיאת ניקוז. אם מים עומדים או שהדלת נעולה, לא פותחים בכוח ולא מפעילים מחזורים שוב ושוב. פונים לפי הוראות הדגם או לשירות.", "safeNext": "בודקים תוויות, ממתינים לעצירה מלאה ומפזרים רק כביסה נגישה. לא מסירים מכסים, נוגעים בחיבורים או מפרקים רכיבים."}], "experiment": {"title": "אותה כביסה, פיזור אחר", "prompt": "בחרו איך הכביסה מונחת בתוף המצויר.", "controls": [{"label": "גוש רטוב בצד אחד", "prediction": "מה יקרה לסחיטה?", "reveal": "עומס שמרוכז בצד אחד יכול לגרום לתנודות. הבקרה עשויה להאט את הסחיטה.", "highlight": ["one-side"]}, {"label": "מצעים מפוזרים", "prediction": "למה זה משנה?", "reveal": "כשהמשקל מתחלק טוב יותר, התוף יכול להסתובב בצורה יציבה יותר.", "highlight": ["distributed"]}], "alt": "גוש כביסה בצד אחד לעומת פריטים מפוזרים מסביב לתוף. האיור מתאר איזון, לא הגדרות של דגם מסוים."}, "sources": [{"title": "Samsung: סחיטה חלשה ופיזור הכביסה", "url": "https://www.samsung.com/us/support/troubleshoot/TSG10003485/"}, {"title": "Samsung: מניעת לחות וריח במכונה", "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007246/"}, {"title": "FTC: תוויות טיפול בכביסה ובייבוש", "url": "https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule"}]}, {"id": "cleaning-basics", "title": "לנקות בלי לערבב חומרים", "teaser": "לכלוך גלוי, חיטוי ובטיחות הם שלוש שאלות שונות.", "hotspots": ["sink", "toilet"], "diagram": [{"label": "המשטח", "detail": "בודקים מאיזה חומר עשוי המשטח ובוחרים מוצר שמתאים לו."}, {"label": "ניקוי", "detail": "ניקוי מסיר לכלוך. בשגרה, כשאין מחלה בבית, לרוב אין צורך להוסיף חומר חיטוי."}, {"label": "המוצר", "detail": "משתמשים בכל חומר לפי התווית. לא מערבבים חומרי ניקוי או חיטוי."}], "cases": [{"id": "clean-counter-not-mix", "hotspot": "sink", "title": "ניגוב שיש אחרי ארוחת ערב", "symptoms": ["פירורים ולכלוך רגיל", "אין טיפול מיוחד שנדרש למשטח", "חומר אחד מספיק"], "question": "על השיש נשארו פירורים וסימני אוכל רגילים. אין לכלוך חריג או מחלה בבית. מה מתאים לניקוי השגרתי?", "options": [{"text": "להעביר מטלית יבשה ולהשאיר את הכתמים לפעם הבאה", "feedback": "מטלית יבשה יכולה להסיר פירורים, אבל שכבת לכלוך שנשארת דורשת ניקוי שמתאים למשטח."}, {"text": "להתחיל מחומר חיטוי בכל ניקוי", "feedback": "חיטוי אינו תחליף להסרת הלכלוך קודם, ובמצב שגרתי לרוב אינו נחוץ."}, {"text": "להסיר פירורים ולנקות במים וסבון או בחומר שמתאים למשטח", "feedback": "נכון. משתמשים במוצר מתאים אחד לפי התווית. אם נדרש חיטוי במצב אחר, מנקים קודם ונוהגים לפי הוראות מוצר החיטוי, בלי לערבב חומרים."}, {"text": "לבחור את החומר בעל הריח החזק ביותר", "feedback": "ריח חזק לא מוכיח יעילות. בוחרים לפי המשטח, הצורך והתווית, לא לפי הריח."}], "correct": 2, "contrast": "לכלוך שגרתי דורש ניקוי; אחרי מחלה עשוי להיות צורך בחיטוי נוסף לפי הנחיות מתאימות. התרגיל לא עוסק במשטח שבא במגע עם בשר נא.", "safeNext": "לא מערבבים חומרי ניקוי, גם לא אם אחד לא עבד. שומרים באריזה המקורית ומאווררים לפי ההוראות. בחשד לחשיפה לחומר פונים למרכז הארצי למידע בהרעלות: 04-7771900. בקושי נשימה או תסמינים חמורים, פונים מיד למד״א ב-101 ממקום בטוח."}], "experiment": {"title": "מה נשאר אחרי כל מעבר?", "prompt": "בחרו דרך ניקוי באיור. אין כאן ניסוי עם חומרים אמיתיים.", "controls": [{"label": "מטלית יבשה", "prediction": "האם גם שכבת הלכלוך תיעלם?", "reveal": "הפירורים יכולים להיעלם, אבל שכבת לכלוך יכולה להישאר על המשטח.", "highlight": ["crumbs"]}, {"label": "ניקוי מתאים למשטח", "prediction": "מה קורה ללכלוך שנדבק?", "reveal": "ניקוי בעזרת מים וסבון או חומר מתאים עוזר להסיר גם לכלוך דבוק. אין כאן מדידת חיידקים.", "highlight": ["smudge"]}], "alt": "מטלית יבשה מסירה פירורים. ניקוי מתאים מסיר גם שכבת לכלוך באיור. אין ערבוב או שימוש בחומרים אמיתיים."}, "sources": [{"title": "CDC: מתי ואיך לנקות ולחטא בבית", "url": "https://cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html"}, {"title": "משרד הבריאות: שימוש בטוח בחומרי ניקוי", "url": "https://www.gov.il/en/pages/01042019_2_2"}, {"title": "רמב״ם: המרכז הארצי למידע בהרעלות", "url": "https://www.rambam.org.il/en/departmentsandclinics/laboratories-division/clinical-pharmacology-and-toxicology/national-center-for-the-treatment-of-poisoning/"}, {"title": "משרד הבריאות: זיהוי חשיפה וטלפוני חירום", "url": "https://me.health.gov.il/en/parenting/raising-children/safe-environment/home-safety/pesticides/"}]}, {"id": "sys-houseplants", "title": "עציצים בבית", "teaser": "איך לקרוא סימני מצוקה של צמח בית ולהבדיל בין יותר מדי מים, מעט מדי מים ובעיית אור - לפני שמרימים ידיים.", "hotspots": [], "room_names": ["סלון", "מטבח"], "diagram": [{"label": "עלים", "detail": ""}, {"label": "אדמה בעציץ", "detail": ""}, {"label": "חור ניקוז ותחתית", "detail": ""}, {"label": "מיקום ואור", "detail": ""}], "sources": [{"title": "University of Maryland Extension", "url": "https://www.extension.umd.edu/resource/yellowing-leaves-indoor-plants"}, {"title": "University of Maryland Extension", "url": "https://www.extension.umd.edu/resource/overwatered-indoor-plants"}, {"title": "UC Statewide IPM Program", "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"}], "cases": [{"id": "case-yellow-leaves", "hotspot": null, "title": "למה העלים מצהיבים?", "symptoms": ["עלים של עציץ בית מצהיבים, בדרך כלל מהעלים התחתונים קודם."], "question": "מה הבדיקה הראשונה שתפריד בין הגורמים הנפוצים?", "options": [{"text": "לתת מים מיד - עלים צהובים זה בטוח צמא", "feedback": "זו הטעות הנפוצה. השקיית יתר היא הסיבה מספר אחת לכשל של צמחי בית, והיא גורמת בדיוק להצהבה כזו. אם האדמה כבר רטובה, עוד מים יחמירו את המצב."}, {"text": "להכניס אצבע 2-3 ס״מ לתוך האדמה ולחוש אם היא רטובה או יבשה", "feedback": "נכון. אדמה רטובה ודביקה + עלים צהובים מצביעה על השקיית יתר (שורשים טבועים). אדמה יבשה ומתכווצת מצביעה על צמא. אותה צהבהבות, שני טיפולים הפוכים - ולכן הבדיקה קודם."}, {"text": "להעביר מיד ליד החלון - חסר לו אור", "feedback": "אור יכול להיות גורם, אבל העברה חדה ממקום חשוך לשמש ישירה מלחיצה את הצמח עוד יותר. קודם בודקים את האדמה; רק אם היא במצב סביר שוקלים אור ומיקום."}, {"text": "לקצוץ את כל העלים הצהובים וזהו", "feedback": "קיצוץ מסיר את הסימפטום אבל לא את הגורם. אם השורשים נרקבים מהשקיית יתר, הצמח ימשיך להידרדר גם בלי העלים הצהובים."}], "correct": 1, "contrast": "כלל אצבע פשוט: משקים לפי מצב האדמה, לא לפי יום קבוע בשבוע. עציץ עם חור ניקוז ותחתית שמרוקנים אחרי השקיה.", "safeNext": "בדיקת אצבע באדמה בעומק 2-3 ס״מ · לבדוק שלעציץ יש חור ניקוז ושאין מים עומדים בתחתית · אם רטוב מדי: להפסיק להשקות, לרוקן מים מהתחתית, לאפשר ייבוש · אם יבש: להשקות היטב עד שמים יוצאים מחור הניקוז, ואז לתת לאדמה להתייבש חלקית לפני הפעם הבאה | מתי להעלות למקצוע: צמח יקר או גדול עם ריקבון שורשים מתקדם (ריח רע מהאדמה, שורשים שחורים ורכים) - שיחה עם משתלה מקצועית על החלפת מצע וגיזום שורשים.", "firstStep": "בדיקת אצבע באדמה בעומק 2-3 ס״מ"}], "experiment": {"title": "מבחן האצבע: אותו צמח, שתי אדמות", "prompt": "מה יקרה אם תשקה עכשיו?", "alt": "אותו סימפטום (עלים צהובים), שתי סיבות הפוכות. הבדיקה באדמה היא ההבדלה.", "controls": [{"label": "אדמה רטובה-דביקה", "reveal": "צמח עם עלים צהובים תחתונים, אדמה כהה ומרפרפת, מים עומדים בתחתית הצהבה תתפשט כלפי מעלה; השורשים חונקים בלי חמצן."}, {"label": "אדמה יבשה ומתכווצת", "reveal": "אדמה בהירה מתנתקת מדפנות העציץ, עלים נפולים אבל לא רכים הצמח יתאושש תוך ימים; המים צריכים לצאת מחור הניקוז."}]}}, {"id": "sys-bathroom-routine", "title": "מקלחת ושירותים נקיים בלי לקרצף כל יום", "teaser": "איך שגרה קטנה אחרי כל מקלחת מונעת את רוב הקרצוף, ואיך מבדילים בין שכבת סבון, עובש ואבנית.", "hotspots": [], "room_names": ["אמבטיה"], "diagram": [{"label": "מקלחת ודוש", "detail": ""}, {"label": "רובה וסיליקון", "detail": ""}, {"label": "אסלה", "detail": ""}, {"label": "אוורור (חלון/מאוורר)", "detail": ""}], "sources": [{"title": "US EPA", "url": "https://www.epa.gov/mold/should-i-use-bleach-clean-mold"}, {"title": "American Cleaning Institute", "url": "https://www.cleaninginstitute.org/cleaning-tips/clean-home/room-room/bathroom-cleaning-tips"}], "cases": [{"id": "case-shower-grime", "hotspot": null, "title": "שכבה ורודה-ורדרדה ונקודות שחורות במקלחת", "symptoms": ["שכבה ורדרדה דביקה על הרובה והסיליקון, לידה נקודות שחורות קטנות."], "question": "מה עושים קודם?", "options": [{"text": "אקונומיקה חזקה על הכל, ובמקביל חומר ניקוי אחר כדי לחזק", "feedback": "מסוכן. לעולם לא מערבבים אקונומיקה (כלור) עם חומרים אחרים - שילוב עם אמוניה או חומצות פולט גזים רעילים. EPA גם לא ממליץ על אקונומיקה כשגרה נגד עובש: צריך להסיר את העובש פיזית, לא רק להרוג אותו."}, {"text": "ניקוי שגרתי עם ממס סבון/חומר אמבטיה וספוג, שטיפה וייבוש - ואז שינוי שגרה", "feedback": "נכון. השכבה הוורודה היא בדרך כלל שאריות סבון + ביו-פילם, והשחור הוא עובש שמתפרח בלחות. ניקוי פיזי + אוורור וייבוש אחרי מקלחת פותרים את השורש, לא רק את הסימפטום."}, {"text": "זה רק אסתטי, אפשר להתעלם", "feedback": "השכבה עצמה לא מסוכנת בדרך כלל, אבל היא סימן שהמשטח נשאר רטוב לאורך זמן - אותו תנאי שמזמין עובש אמיתי ברובה ובסיליקון."}, {"text": "לקרוע את הסיליקון ולמרוח מחדש", "feedback": "החלפת סיליקון היא שלב אחרון לעובש שחדר לתוך החומר, לא צעד ראשון. קודם מנסים ניקוי יסודי; רק אם הנקודות חוזרות מהר מאותו מקום - שוקלים החלפה."}], "correct": 1, "contrast": "הלחות היא האויב, לא הלכלוך: ייבוש אחרי מקלחת חוסך את רוב הקרצוף. לא מערבבים חומרי ניקוי אף פעם. אקונומיקה לא נגד עובש כשגרה - מסירים פיזית ומייבשים.", "safeNext": "ניקוי פיזי עם חומר ניקוי לאמבטיה וספוג/מברשת לרובה · שטיפה וייבוש מלא של המשטח · שגרה: מגב גומי (מגב מקלחת) או פתיחת חלון/מאוורר אחרי כל מקלחת · מגבת לא מונחת רטובה בקומקום; וילון מקלחת פרוש לייבוש | מתי להעלות למקצוע: עובש שחוזר שוב ושוב מאותה רובה למרות ניקוי ואוורור, או רטיבות בקיר מחוץ למקלחת - ייתכן נזילה סמויה; לתעד ולפנות לבעל הדירה/אינסטלטור. עובש בשטח גדול (מעל כמטר רבוע) - בעל מקצוע.", "firstStep": "ניקוי פיזי עם חומר ניקוי לאמבטיה וספוג/מברשת לרובה"}, {"id": "case-toilet-routine-v2", "hotspot": null, "title": "איך שומרים על אסלה נקייה בלי לקרצף כל יום", "symptoms": ["טבעת חומה-צהובה בקו המים באסלה, וריח שחוזר גם אחרי הדחה."], "question": "מה שגרת הניקוי הנכונה?", "options": [{"text": "רק מטלית מבושמת על המושב פעם בשבוע - זה מה שרואים", "feedback": "המושב הוא החלק הכי נראה אבל לא מקור הריח והטבעת. הטבעת היא שקעי מים קשים בתוך הכוס, והריח יושב מתחת לשפת הכוס ובחורים של סילוק המים - מקומות שמטלית לא מגיעה אליהם."}, {"text": "חומר אסלות בפנים (כולל מתחת לשפה) + מברשת אסלה, וחומר מעקר למושב ולידית - לפי הוראות התווית", "feedback": "נכון. שני אזורים, שתי מטרות: בתוך הכוס מברשת ארוכה מנקה את חורי השפה ואת המלכודת, וחומר נוזלי סמיך נצמד למשטח האנכי. על המושב והידית - חומר מעקר לפי הוראות התווית של המוצר שקניתם. פעם בשבוע מספיק לרוב הדירות."}, {"text": "טבליות מכסח שמתמוססות במכל פותרות הכל", "feedback": "טבליות עוזרות בין ניקויים אבל לא מחליפות מברשת: הן לא מסירות שקעים קיימים מתחת לשפה. בונוס: חלק מהטבליות פוגעות בגומיות המכל בטווח הארוך."}, {"text": "אם יש טבעת עיקשת - לערבב אקונומיקה עם חומר להסרת אבנית", "feedback": "מסוכן ואסור: חומרי אבנית חומציים + אקונומיקה (כלור) פולטים גז כלור רעיל. טבעת עיקשת מטפלים עם חומר להסרת אבנית בלבד, זמן פעולה לפי התווית, ואוורור."}], "correct": 1, "contrast": "הדחה מלאה תמיד, ניקוי שבועי קצר עדיף על חודשי ארוך, ולעולם לא לערבב חומרי ניקוי.", "safeNext": "חומר אסלות סמיך מתחת לשפת הכוס, המתנה לפי התווית, ואז מברשת - כולל חורי השפה · מושב, מכסה וידית הדחה עם חומר מעקר לפי הוראות התווית · מברשת האסלה עצמה: לשטוף ולייבש לפני שמחזירים למעמד · טבעת אבנית עיקשת: חומר הסרת אבנית בלבד (לא לערבב!), או אבן פומיס ייעודית לאסלה בעדינות | מתי להעלות למקצוע: ריח ביוב מהאסלה למרות ניקוי יסודי - ייתכן אטם גומי תקול או בעיית אוורור ביוב; אינסטלטור. סדק בכוס או אסלה רועדת - לא DIY לשוכר דירה; בעל הדירה.", "firstStep": "חומר אסלות סמיך מתחת לשפת הכוס, המתנה לפי התווית, ואז מברשת - כולל חורי השפה"}], "experiment": {"title": "אותה מקלחת: עם ייבוש אחרי שימוש ובלי", "prompt": "מה יצמח כאן תוך שבועיים?", "alt": "ההשקעה הקטנה אחרי השימוש מחליפה את ההשקעה הגדולה בניקוי.", "controls": [{"label": "נשאר רטוב אחרי מקלחת", "reveal": "טיפות על קירות, וילון מקופל, חלון סגור; שבוע אחר כך - שכבה ורדרדה ונקודות ברובה ביו-פילם ועובש; ניקוי הבא ידרוש קרצוף."}, {"label": "מייבשים אחרי מקלחת", "reveal": "מגב גומי על הקירות, וילון פרוש, חלון פתוח 15 דקות כמעט כלום; ניקוי שגרתי קל פעם בשבוע מספיק."}]}}, {"id": "sys-trash-bin", "title": "פח הזבל", "teaser": "למה הפח מסריח גם אחרי החלפת שקית, ואיך שגרה פשוטה שומרת עליו נקי.", "hotspots": [], "room_names": ["מטבח"], "diagram": [{"label": "גוף הפח", "detail": ""}, {"label": "תחתית הפח", "detail": ""}, {"label": "מכסה", "detail": ""}, {"label": "שקית", "detail": ""}], "sources": [{"title": "HGTV", "url": "https://www.hgtv.com/lifestyle/clean-and-organize/deodorizing-trash-cans"}], "cases": [{"id": "case-bin-smell", "hotspot": null, "title": "הפח מסריח גם אחרי שהחלפתי שקית", "symptoms": ["ריח רע מהפח מיד אחרי החלפת שקית חדשה ונקייה."], "question": "מאיפה הריח באמת מגיע?", "options": [{"text": "מהשקית החדשה - צריך שקיות עם ריח", "feedback": "שקית חדשה לא מסריחה, ושקיות מבושמות רק מכסות. הריח חי בפח עצמו: נוזלים ושאריות שדלפו משקיות קודמות והצטברו בתחתית ובמכסה."}, {"text": "מהתחתית והמכסה של הפח עצמו - שם נצברו שאריות ונוזלים", "feedback": "נכון. שקיות דולפות קצת כמעט תמיד, ומה שנשאר בתחתית מתסתס ומסריח. שקית חדשה על פח מלוכלך תסריח תוך יום. פתרון: רחיצה של הפח עצמו, ייבוש מלא, ואז שקית."}, {"text": "זה מהמטבח בכלל - לא קשור לפח", "feedback": "בדיקה פשוטה: הרחק את הפח, רחץ אותו, ותראה אם הריח נעלם. ברוב המקרים הפח הוא המקור - אבל אם הריח נשאר, בדוק את הניקוז בכיור (זבובי פירות אוהבים גם אותו)."}], "correct": 1, "contrast": "רחיצת פח פעם בחודש כשגרה. לנזקל אריזות עם נוזלים לפני הזריקה. שקית בגודל מתאים שלא נקרעת.", "safeNext": "רחיצת הפח עם מים חמים וסבון כלים; שטיפה וייבוש מלא (שמש זה בונוס) · לא לשכוח את המכסה ואת הצירים - שם מתחבא הריח · אחרי ייבוש: קמח סודה לשתייה בתחתית או מטלית עם טיפת חומץ לספיגת ריחות · שקית חדשה רק על פח יבש לגמרי | מתי להעלות למקצוע: אין צורך בבעל מקצוע. אם ריח חוזר למרות פח נקי - המקור במקום אחר (ניקוז, שאריות מתחת למקרר) וזה תרגיל הבחנה טוב למערכת המים.", "firstStep": "רחיצת הפח עם מים חמים וסבון כלים; שטיפה וייבוש מלא (שמש זה בונוס)"}], "experiment": {"title": "שקית חדשה על פח לא רחוץ מול פח רחוץ", "prompt": "מה יריח מחר?", "alt": "מחליפים את השקית, אבל מנקים את הפח.", "controls": [{"label": "שקית חדשה על פח מלוכלך", "reveal": "פח עם שכבה כהה בתחתית מתחת לשקית חדשה ומבריקה אותו ריח בדיוק; השקית לא פתרה את המקור."}, {"label": "פח רחוץ ויבש", "reveal": "פח נקי הפוך מתייבש, אחר כך שקית חדשה כלום; המקור הוסר."}]}}, {"id": "sys-fridge-food", "title": "אוכל במקרר", "teaser": "כמה זמן שאריות באמת מחזיקות, למה לא לדחוס את המקרר, ומה הכללים שלא מסתמכים על הרחה. אין זמן בטוח אחד לכל המזונות - הזמן תלוי בסוג המזון, בטמפרטורת המקרר ובאופן האחסון. ברירת המחדל כאן היא הנחיות לציבור הרחב (USDA/FDA), בתוספת כללי אחסון ישראליים לסדר המדפים והפרדה. להוראות מחמירות לאוכלוסיות בסיכון ראו הערת החריגים.", "hotspots": [], "room_names": ["מטבח"], "diagram": [{"label": "מדפים", "detail": ""}, {"label": "דלת (הכי חם)", "detail": ""}, {"label": "מדחום מקרר", "detail": ""}, {"label": "שאריות בקופסה", "detail": ""}], "sources": [{"title": "USDA FSIS", "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"}, {"title": "FoodSafety.gov (HHS)", "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts"}, {"title": "US FDA", "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety"}], "cases": [{"id": "case-leftovers-time-v3", "hotspot": null, "title": "שאריות מהשבוע - לאכול או לזרוק?", "symptoms": ["קופסת שאריות במקרר כבר כמה ימים. נראית ומריחה בסדר."], "question": "מה הכלל הבטוח?", "options": [{"text": "אם מריח טוב - אוכלים; האף יודע", "feedback": "האף לא מזהה חיידקי מחלה - רובם לא משנים ריח או טעם. הכלל הוא זמן וטמפרטורה, לא חושים."}, {"text": "שאריות מבושלות: למקרר תוך שעתיים, ולאכול תוך 3-4 ימים; לא בטוחים - זורקים", "feedback": "נכון. לפי USDA (הנחיות לציבור הרחב): שאריות מבושלות נכנסות למקרר תוך שעתיים מהבישול (שעה אחת בחום של מעל 32°C) ונאכלות תוך 3-4 ימים במקרר של 4°C ומטה. אין זמן אחד לכולם: דגים ומעדנים מתקלקלים מהר מתבשיל. כשבספק - זורקים בלי טעימה."}, {"text": "להשאיר עוד כמה שעות מחוץ למקרר לפני שמחממים", "feedback": "חיידקים מתרבים מהר בטווח 4-60°C. אוכל שנשאר מחוץ למקרר מעל שעתיים (שעה בחום קיצוני) - חימום מחדש לא הופך אותו לבטוח."}, {"text": "להקפיא - זה הורס את החיידקים", "feedback": "הקפאה עוצרת התרבות אבל לא הורסת חיידקים; אחרי הפשרה הם מתעוררים. הקפאה מאריכה חיי מדף של אוכל תקין, לא מצילה אוכל שכבר עבר את הזמן."}], "correct": 1, "contrast": "סימון תאריך + כלל 3-4 הימים. חדש מאחורה, ישן קדימה. כשבספק - זורקים. הערת החריגים: אוכלוסיות בסיכון (מחוסרי חיסון, חולים בטיפול פעיל): ההנחיות מחמירות - למשל מרכז דוידוף מורה למטופלים להכניס מזון מבושל למקרר תוך שעה ולאכול תוך 3 ימים. אלו הנחיות ייעודיות למטופלים, לא ברירת מחדל לציבור.", "safeNext": "לסמן קופסאות עם תאריך הבישול · לקרר מהר: קופסאות רדודות; למקרר תוך שעתיים · מדחום זול במקרר - 4°C ומטה (המקפיא 18-) · סדר מדפים נגד זיהום צולב: מזון מוכן לאכילה למעלה בכלים סגורים; בשר ודגים טריים מתחתם; ירקות וביצים בתחתית · הפשרה במקרר או מיקרוגל, לא על הדלפק | מתי להעלות למקצוע: חשד להרעלת מזון (הקאות, שלשול, חום) - לפנות לרופא. מקרר שלא מגיע ל-4°C למרות הגדרה מקסימלית - בעיית קירור לטכנאי (מחבר לשיעור זרימת האוויר).", "firstStep": "לסמן קופסאות עם תאריך הבישול"}], "experiment": {"title": "מקרר דחוס מול מקרר עם מעברי אוויר", "prompt": "מה יקרה לשאריות בפינה האחורית?", "alt": "FDA: דחיסת יתר מונעת זרימת אוויר קר. מקרר נכון = טמפרטורה נכונה בכל מקום, לא רק ליד החיישן.", "controls": [{"label": "מקרר דחוס לגמרי", "reveal": "מדפים מלאים קצה לקצה, פתחי אוורור חסומים; מדחום בפינה מראה 7°C אזורים חמים מדי; אוכל מתקלקל מהר גם במקרר שעובד."}, {"label": "מקרר עם רווחים", "reveal": "רווח בין קופסאות, פתחי אוורור פתוחים; מדחום מראה 3-4°C בכל המדף קירור אחיד; ה-3-4 ימים באמת מתקיימים."}]}}, {"id": "sys-fruit-flies", "title": "זבובי פירות במטבח", "teaser": "זבובים קטנים מסביב לכיור? מלכודת חומץ לבדה לא תסיים את זה - צריך למצוא את מקום ההטלה.", "hotspots": [], "room_names": ["מטבח", "אמבטיה"], "diagram": [{"label": "קערת פירות", "detail": ""}, {"label": "ניקוז כיור", "detail": ""}, {"label": "פח", "detail": ""}, {"label": "בקבוקים למחזור", "detail": ""}], "sources": [{"title": "Iowa State University Extension", "url": "https://yardandgarden.extension.iastate.edu/encyclopedia/fruit-vinegar-and-pomace-flies"}], "cases": [{"id": "case-fruit-flies", "hotspot": null, "title": "זבובים קטנים מסביב למטבח שחוזרים כל פעם", "symptoms": ["זבובונים קטנים מסביב לכיור והחלון. מלכודת חומץ תופסת כמה, אבל הם חוזרים."], "question": "למה המלכודת לא פותרת את הבעיה?", "options": [{"text": "המלכודת לא חזקה מספיק - צריך קפיץ יותר יעיל", "feedback": "המלכודת תופסת בוגרים, אבל כל יום בוקעים חדשים ממקום ההטלה. כל עוד יש חומר אורגני רטוב ומתסתס - יש דור הבא."}, {"text": "כי לא מצאנו את מקום ההטלה - זבובי פירות מטילים בכל מקום לח עם חומר אורגני מתסתס", "feedback": "נכון. פירות בשלים זה רק אופציה אחת: שכבת ריר בניקוז שאינו בשימוש תדיר, תחתית פח, בקבוקי מחזור לא שטופים, אזור רטוב מתחת למקרר. מוצאים את המקור, מנקים אותו - ורק אז המלכודת גומרת את הבוגרים."}, {"text": "הם באים מבחוץ - לסגור חלונות", "feedback": "אם הם נראים באופן קבוע סביב הכיור והחלון, ההטלה כמעט תמיד בתוך הבית. זבובונים נמשכים לאור וללחות, ולכן דווקא רואים אותם בחלון ובכיור - אבל שם לא בהכרח נולדו."}], "correct": 1, "contrast": "שטיפת בקבוקים לפני מחזור, ניקוי ניקוז מדי פעם, פירות בשלים במקרר. המלכודת רק מודדת שהצלחת.", "safeNext": "מבחן שקית: להדביק שקית ניילון על פתח הניקוז ללילה - זבובונים בשקית בבוקר = הניקוז הוא המקור · לשטוף ולקרצף את הניקוז ואת הריר שמעל פני המים · לבדוק: תחתית פח, בקבוקים ופחיות למחזור, רטיבות מתחת למקרר · פירות בשלים - למקרר או לקערה מכוסה | מתי להעלות למקצוע: אין צורך במדביר לזבובי פירות רגילים. אם מדובר במאות זבובים מניקוז שאינו נגיש (בניין משותף) - ועד בית/משרד אחזקה.", "firstStep": "מבחן שקית: להדביק שקית ניילון על פתח הניקוז ללילה - זבובונים בשקית בבוקר = הניקוז הוא המקור"}], "experiment": {"title": "מלכודת בלבד מול מציאת המקור", "prompt": "כמה זבובים יהיו בעוד שבוע?", "alt": "מלכודת טובה כמדידה וגמירה, אבל רק מציאת מקור ההטלה מסיימת את המחזור.", "controls": [{"label": "רק מלכודת חומץ", "reveal": "כוס עם זבובים שנתפסו ליד כיור, וברקע ניקוז עם שכבה כהה אותו מספר בערך; דור חדש בוקע כל הזמן מהניקוז."}, {"label": "ניקוי מקור + מלכודת", "reveal": "ניקוז מקרצף ונקי, מלכודת עם מעט זבובים אחרונים אפס או כמעט; אין מקום להטיל בו."}]}}, {"id": "sys-indoor-insects", "title": "חרקים בבית: נמלים, ג'וקים וזבובים", "teaser": "איך לזהות מהפגישה החוזרת איפה הבעיה חיה, מה עושים קודם בלי ריסוס, ומתי קוראים למדביר.", "hotspots": [], "room_names": ["מטבח", "אמבטיה", "סלון"], "diagram": [{"label": "נקודות כניסה (סדקים, חלונות)", "detail": ""}, {"label": "מקורות מזון (פירורים, פח, פירות)", "detail": ""}, {"label": "מקורות מים (נזילות, ניקוזים, אדמת עציצים)", "detail": ""}, {"label": "מחבואים (מאחורי מקרר, ארונות)", "detail": ""}], "sources": [{"title": "UC Statewide IPM Program", "url": "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7411.html"}, {"title": "Cornell IPM", "url": "https://cals.cornell.edu/integrated-pest-management/outreach-education/whats-bugging-you/cockroaches"}, {"title": "UC Agriculture and Natural Resources", "url": "https://www.ucanr.edu/blog/pests-urban-landscape/article/nuisance-flies-home"}, {"title": "Iowa State University Extension", "url": "https://yardandgarden.extension.iastate.edu/encyclopedia/fruit-vinegar-and-pomace-flies"}], "cases": [{"id": "case-ants-trail", "hotspot": null, "title": "שיירת נמלים למטבח שחוזרת", "symptoms": ["שביל נמלים מסודר מהחלון לכיור. מרססים, והן חוזרות אחרי יומיים."], "question": "למה הריסוס לא פותר את זה?", "options": [{"text": "צריך ריסוס חזק יותר על כל השביל", "feedback": "ריסוס הורג רק את הנמלים שרואים. הקן בחוץ שולח עוד, והריח החומרי שהן משאירות עדיין שם. UC IPM: ריסוס בבית לא מונע כניסה של נמלים נוספות."}, {"text": "לנקות את השביל במי סבון, לאתר את נקודת הכניסה ולאטום אותה, ולהסיר את מקור המזון", "feedback": "נכון. מי סבון וספוג מוחקים את שביל הריח שהנמלים משאירות. אטימת הסדק עוצרת את הכניסה, והסרת פירורים/שמנוניות/דבש מסירה את המטרה. פיתיונות (באיטים) מטפלים בקן עצמו - ריסוס לא."}, {"text": "נמלים זה חלק מהחיים, להתרגל", "feedback": "שביל קבוע אומר שיש נקודת כניסה פתוחה ומקור מזון נגיש. שלושה צעדים קטנים (ניקוי שביל, אטימה, הכלה) פותרים את רוב הפלישות הביתיות בלי כימיקלים."}], "correct": 1, "contrast": "אוכל אטום, פח ריק ונקי, סדקים אטומים, צמחייה רחוקה מהקיר החיצוני. המטרה: הבית פחות מעניין מהחוץ.", "safeNext": "ספוג ומי סבון על כל השביל - מוחק את שביל הריח · לעקוב אחורה: מאיפה הן נכנסות? לאטום סדקים עם סיליקון/אקרילן · אוכל בכלים אטומים, לא בשקיות פתוחות; פירורים ושמנוניות מיד לניקוי · לתקן ברזים דולפים - מים מושכים נמלים · אם זה לא מספיק: מדביר מקצועי", "firstStep": "ספוג ומי סבון על כל השביל - מוחק את שביל הריח"}, {"id": "case-cockroach-sighting", "hotspot": null, "title": "ראיתי ג'וק אחד במטבח בלילה", "symptoms": ["ג'וק אחד חמק מתחת למקרר כשנדלק האור."], "question": "מה המשמעות של ג'וק אחד?", "options": [{"text": "ג'וק אחד זה כלום, להרוג ולהמשיך הלאה", "feedback": "קורנל IPM: גם ג'וק אחד מצדיק ערנות. ג'וקים מתרבים מהר, ומה שרואים בלילה הוא בדרך כלל קצה של אוכלוסייה שמסתתרת במחבואים חמים ולחים - מאחורי המקרר, מתחת לכיור, בין ארונות."}, {"text": "לבדוק עם מלכודות דביקות איפה הם באמת, ולהקטין מחבואים, מזון ומים", "feedback": "נכון. מלכודות דביקות (מוניטורים) בפינות - מאחורי מקרר, מתחת לכיור, ליד הפח - מראות איפה הפעילות וכמה. במקביל: ניקוי שומנים מאחורי הכיריים, איטום סדקים, תיקון נזילות, אוכל אטום. ג'לי פיתיון בנקודות הפעילות יעיל מריסוס כללי."}, {"text": "מרססים ספריי בכל המטבח וזהו", "feedback": "ספריי כללי מפזר אותם למחבואים עמוקים יותר ולא מגיע לביצים. גישת IPM: ניטור, היגיינה, איטום, ופיתיונות נקודתיים - יעיל יותר ובטוח יותר בבית עם אוכל."}], "correct": 1, "contrast": "ג'וקים צריכים מזון, מים ומחבוא. מי שמוריד את שלושתם לא מזמין אותם: כיור נקי ללילה, נזילות מתוקנות, סדקים אטומים.", "safeNext": "מלכודות דביקות ב-3-4 נקודות חשודות למשך שבוע - מפת פעילות · ניקוי עמוק מאחורי הכיריים והמקרר (שומן = מזון) · איטום סדקים סביב צנרת מתחת לכיור וליד הארונות · אוכל אטום, פח מכוסה, אין כלים מלוכלכים בכיור ללילה · אם זה לא מספיק: מדביר מקצועי", "firstStep": "מלכודות דביקות ב-3-4 נקודות חשודות למשך שבוע - מפת פעילות"}, {"id": "case-fly-identification", "hotspot": null, "title": "זבובונים קטנים בבית - איזה זבוב זה בכלל?", "symptoms": ["זבובים קטנים בבית, לא ברור מאיפה. חלק בכיור, חלק ליד העציצים, חלק בחלון."], "question": "איך יודעים מה המקור לפי איפה שהם מופיעים שוב ושוב?", "options": [{"text": "זבוב זה זבוב - אותה מלכודת תעבוד על הכול", "feedback": "ארבעה זבובונים נפוצים מתרבים בארבעה מקומות שונים: זבובי פירות בפירות בשלים, זבובי ניקוז בריר שבצנרת, יתושי עציצים (fungus gnats) באדמה רטובה של עציצים, וזבובי בית בזבל. מלכודת אחת תתפוס קצת מכולם ולא תפתור אף אחד."}, {"text": "מיקום חוזר = רמז למקור: ניקוז -> זבובי ניקוז, עציצים -> יתושי אדמה, פירות -> זבובי פירות, פח -> זבובי בית", "feedback": "נכון. UC ANR: כל מין נולד במקום אחר, והמקום שבו הם חוזרים להופיע הוא הרמז. מבחן שקית על הניקוז מאשר זבובי ניקוז; אדמה רטובה של עציץ מגדלת יתושי אדמה (מחבר לשיעור העציצים - השקיית יתר!). מוצאים את מקום ההטלה, מייבשים/מנקים אותו, ורק אז מלכודת גומרת."}, {"text": "לסגור חלונות ולקנות מנורת UV", "feedback": "מנורת UV הורגת בוגרים בלבד. אם ההטלה בתוך הבית (ורוב הזבובונים הקטנים נולדים בפנים), סגירת חלונות לא תעזור - הדור הבא כבר בדרך."}], "correct": 1, "contrast": "הזבובון שאתה רואה נולד שבוע קודם במקום רטוב עם אוכל. ייבוש + ניקיון של אותן נקודות שובר את המחזור.", "safeNext": "לרשום שני ימים: איפה רואים הכי הרבה ומתי · ניקוז חשוד: מבחן שקית ניילון על הפתח ללילה · עציץ חשוד: לבדוק אם האדמה רטובה כל הזמן - לתת לה להתייבש בין השקיות · פח ומיחזור: ריקון, רחיצה, כיסוי · פירות בשלים: למקרר או לקערה מכוסה | מתי להעלות למקצוע: זבובי בית בהמונים או ריח סרחון - ייתכן בעיה בביוב משותף או גופה במרחב מוגן; ועד בית/מדביר. זבובונים בודדים לא מצריכים מדביר.", "firstStep": "לרשום שני ימים: איפה רואים הכי הרבה ומתי"}], "experiment": {"title": "אותו זבובון, ארבעה מקורות: מפת הדירה", "prompt": "מה יקרה אחרי שבוע?", "alt": "זיהוי לפי מקום חוזר הופך 'יש זבובים' לארבע בעיות קטנות עם פתרון לכל אחת.", "controls": [{"label": "מלכודת אחת באמצע המטבח", "reveal": "מלכודת חומץ על השיש; זבובונים ממשיכים להופיע בכיור, בעציץ ובחלון המלכודת מלאה, אבל כל מקור ממשיך לייצר דור חדש."}, {"label": "מיפוי לפי מיקום חוזר", "reveal": "מפת דירה עם ארבע נקודות מסומנות: ניקוז עם שקית בדיקה, עציץ מתייבש, פח שטוף, פירות מכוסים כל מקור טופל בנפרד; הזבובונים נעלמים לפי סדר."}]}}]};
-const CROPS = {"kitchen": "478 53 224 180", "bedroom": "255 53 224 180", "living": "32 53 224 180", "bath": "478 240 224 180", "laundry": "255 240 224 180", "balcony": "32 240 224 180", "all": "0 0 720 460"};
-const ROOM_TO_CROP = {"kitchen": "kitchen", "living": "living", "bedroom": "bedroom", "bathroom": "bath", "laundry": "laundry", "balcony": "balcony"};
+const CROPS = {"kitchen": "478 53 224 180", "bedroom": "255 53 224 180", "living": "32 53 224 180", "bath": "478 240 224 180", "laundry": "255 240 224 180", "balcony": "32 240 224 180", "entry": "-174 106 212 240", "all": "-166 0 886 460"};
+const ROOM_TO_CROP = {"kitchen": "kitchen", "living": "living", "bedroom": "bedroom", "bathroom": "bath", "laundry": "laundry", "balcony": "balcony", "entry": "entry"};
 
 const LESSONS = DATA.lessons;
 const byId = Object.fromEntries(LESSONS.map(l => [l.id, l]));
@@ -730,6 +773,7 @@ const TOUR_FACTS = {
 };
 const tourMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 function setView(cropKey){
+  if (cropKey === 'all') tourSpot = null;
   tourCrop = cropKey;
   mapScroll.dataset.overview = String(cropKey === 'all');
   svg.querySelectorAll('.bayit-room-hit').forEach(hit => {
@@ -744,6 +788,7 @@ function setView(cropKey){
 }
 function updateTour(){
   const l = byId[tourSpot];
+  resizeTourTargets();
   const inView = x => tourCrop === 'all' || ROOM_TO_CROP[x.room] === tourCrop;
   const room = Object.keys(ROOM_TO_CROP).find(key => ROOM_TO_CROP[key] === tourCrop);
   document.getElementById('tourRoom').textContent = l ? DATA.rooms[l.room].name : (room ? DATA.rooms[room].name : 'כל הבית');
@@ -754,7 +799,7 @@ function updateTour(){
   document.getElementById('tourClue').textContent = l ? l.title : 'בחרו נקודה באיור או חפץ מהרשימה.';
   const fact = document.getElementById('tourFact');
   fact.hidden = !l;
-  fact.textContent = l ? TOUR_FACTS[l.id] : '';
+  fact.textContent = l ? (l.fact || TOUR_FACTS[l.id] || l.steps[0]) : '';
   document.getElementById('tourPreview').dataset.discovery = String(!!l);
   tourOpen.hidden = !l;
   if (l) tourOpen.setAttribute('aria-label', 'פותחים את ההסבר על ' + l.name);
@@ -797,8 +842,20 @@ function previewSpot(id){
     document.getElementById('tourPreview').scrollIntoView({behavior:tourMotion(), block:'start'});
   }
 }
+function resizeTourTargets(){
+  const vb = svg.viewBox.baseVal;
+  const factor = Math.min(svg.clientWidth / vb.width, svg.clientHeight / vb.height);
+  if (!factor) return;
+  for (const pin of tourPins) pin.querySelector('.bayit-pin-hit').setAttribute('r', Math.max(29, 24 / factor));
+}
 function buildTour(){
   const shell = document.querySelector('.tour-shell');
+  document.getElementById('fastEntry').addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.getElementById('searchInput').focus({preventScroll:true});
+    document.getElementById('find').scrollIntoView({behavior:tourMotion(),block:'start'});
+  });
   document.getElementById('tourNight').addEventListener('click', e => {
     const night = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', String(night));
@@ -862,6 +919,8 @@ function buildTour(){
     document.getElementById('house').scrollIntoView({behavior:tourMotion(), block:'start'});
   });
   setView('all');
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeTourTargets).observe(svg);
+  else window.addEventListener('resize', resizeTourTargets);
 }
 
 /* quick problem chips: no typing, straight to the answer */
@@ -1004,7 +1063,7 @@ function selectSystem(id, scroll){
   if (scroll) {
     document.getElementById('lessonMount').scrollIntoView({behavior:tourMotion(), block:'start'});
     const h = document.getElementById('lessonHeading');
-    if (h) setTimeout(() => h.focus({preventScroll: true}), 350);
+    if (h) { const gen = navGen; setTimeout(() => { if (navGen === gen && h.isConnected) h.focus({preventScroll:true}); }, tourMotion() === 'instant' ? 0 : 350); }
   }
   const targetHash = '#/system/' + id;
   if (location.hash !== targetHash) {
@@ -1048,6 +1107,14 @@ function wireCases(root){
         contrast.hidden = false;
       } else {
         btn.classList.add('is-wrong'); btn.disabled = true;
+        const retry = document.createElement('button');
+        retry.type = 'button'; retry.className = 'retry'; retry.textContent = 'עוד ניסיון';
+        retry.addEventListener('click', () => {
+          card.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('is-wrong'); });
+          fb.innerHTML = ''; fb.className = 'feedback';
+          card.querySelector('.opt')?.focus();
+        });
+        fb.append(retry);
       }
     }));
   });
@@ -1104,7 +1171,13 @@ const LESSON_KEYWORDS = {
   'light': 'נורה נשרפת מהבהב להחליף',
   'water-heater': 'מים חמים אין מים חמים מקלחת קרה',
   'sofa-outlet': 'שקע חם שרוף ניצוץ',
-  'bed': 'שינה לא ישן מסכים',
+  'bed': 'מזרון רטיבות שקע במזרן להפוך סיבוב ראש רגליים',
+  'electrical-panel': 'לוח חשמל ממסר פחת פקק מאזת מאמ״ת מפסק קופץ',
+  'electric-meter': 'מונה חשמל קוטש קריאת צריכת חשמל חשבון',
+  'gas-entry': 'ריח גז מבואת גז ארון גז',
+  'intercom': 'אינטרקום דלת כניסה שומעים זמזם',
+  'kitchen-tap': 'ברז מטפטף נזילה פיית ברז מטבח',
+  'clothes-dryer': 'מייבש לא מייבש מסנן מוך כביסה לחה',
 };
 function hayMatch(hay, w){
   const variants = QUERY_EXPANSIONS[w] || [w];
@@ -1128,6 +1201,21 @@ function searchSymptoms(q){
   for (const s of SYSTEMS) for (const c of s.cases) {
     const hay = norm([c.title, s.title, c.question, ...c.symptoms, ...c.options.map(o => o.text)].join(' '));
     consider('case', c.hotspot, c.id, c.title, 'תרחיש: ' + c.symptoms.join(' · '), s.title, hay, s.id);
+  }
+  const noSpin = /(?:כביס|מכונה)/.test(q) && /(?:סוחט|סחט|סחיט|ספוג|רטוב)/.test(q);
+  const noHot = /מים חמים|מקלחת קרה/.test(q) && /אין|נגמר|קרה|לא מחמם|דוד/.test(q);
+  const promoted = noSpin ? {kind:'case',id:'washing-machine',caseId:'wet-laundry-after-spin',systemId:'laundry-cycle'} : noHot ? {kind:'lesson',id:'water-heater'} : null;
+  if (promoted) {
+    const i = scored.findIndex(r => promoted.caseId ? r.caseId === promoted.caseId : r.kind === 'lesson' && r.id === promoted.id);
+    if (i >= 0) scored[i].score = words.length + 1;
+    else if (promoted.caseId) {
+      const sys = SYSTEMS_BY_ID[promoted.systemId];
+      const c = sys.cases.find(x => x.id === promoted.caseId);
+      scored.push({...promoted, label:c.title, sub:'תרחיש: ' + c.symptoms.join(' · '), room:sys.title, score:words.length + 1});
+    } else {
+      const l = byId[promoted.id];
+      scored.push({...promoted, label:l.name, sub:l.title, room:DATA.rooms[l.room].name, score:words.length + 1});
+    }
   }
   scored.sort((a, b) => b.score - a.score);
   const best = scored.length ? scored[0].score : 0;
@@ -1182,7 +1270,7 @@ function selectLesson(id, scroll){
   if (scroll) {
     document.getElementById('lessonMount').scrollIntoView({behavior:tourMotion(), block:'start'});
     const h = document.getElementById('lessonHeading');
-    if (h) setTimeout(() => h.focus({preventScroll: true}), 350);
+    if (h) { const gen = navGen; setTimeout(() => { if (navGen === gen && h.isConnected) h.focus({preventScroll:true}); }, tourMotion() === 'instant' ? 0 : 350); }
   }
   const targetHash = '#/lesson/' + id;
   if (location.hash !== targetHash) {
@@ -1293,7 +1381,8 @@ function backToHouse(scroll){
   if (!origin && fromRoute && fromRoute.type === 'system') origin = document.querySelector('#systemGrid .spotbtn[data-sys="' + fromRoute.id + '"]');
   if (scroll && origin) {
     origin.scrollIntoView({behavior:tourMotion(), block:'center'});
-    setTimeout(() => { if (document.activeElement !== origin) origin.focus({preventScroll: true}); }, 350);
+    const gen = navGen;
+    setTimeout(() => { if (navGen === gen && origin.isConnected && document.activeElement !== origin) origin.focus({preventScroll: true}); }, tourMotion() === 'instant' ? 0 : 350);
   } else if (scroll) {
     mapScroll.scrollIntoView({behavior:tourMotion(), block:'start'});
   }
@@ -1309,24 +1398,52 @@ window.addEventListener('hashchange', () => {
   else if (!mm && !sm && !cm && (current || lastRoute)) backToHouse(true);
 });
 
+const LESSON_FLOWS = {
+  fridge:['תא המקרר','המערכת מעבירה חום','אוויר במטבח'],sink:['כיור','מים שנשארים בסיפון','צינור הביוב'],
+  toilet:['מים בניאגרה','מעבר נפתח בהדחה','מים זורמים לקערה'], 'window-mold':['אוויר לח','זכוכית קרה','טיפות על הזכוכית'],
+  ac:['חום בחדר','המזגן מעביר חום','החום נפלט בחוץ'], 'gas-stove':['ריח מחשיד','לא בודקים את המקור','מקום בטוח ופנייה לעזרה'],
+  'washing-machine':['התוף מסתובב','מים מתנקזים','לחות יכולה להישאר בגומייה'], wifi:['הנתב משדר','קירות מחלישים את האות','המכשיר קולט'],
+  light:['ואט: הספק','לומן: כמות אור','האהיל מכוון את האור'], 'water-heater':['קרינת שמש','הקולט מחמם מים','המיכל שומר חום'],
+  'sofa-outlet':['שקע','מפצל: יותר מקומות','מגבלת העומס לא משתנה'], bed:['הגוף מפעיל לחץ','שכבות המזרן מחלקות את העומס','הוראות הדגם קובעות איך מתחזקים'],
+  'electrical-panel':['כניסת חשמל','לוח סגור ומסומן','מעגלים ברחבי הדירה'],
+  'electric-meter':['הדירה משתמשת בחשמל','מונה מודד אנרגיה','הקריאה מצטברת'],
+  'gas-entry':['אספקת גז','תוואי סגור','מכשיר גז מתאים'], intercom:['קריאה מהכניסה','דיבור עם הדירה','מחליטים אם לפתוח'],
+  'kitchen-tap':['מים בצנרת','ידית משנה את הזרימה','המים יוצאים מפיית הברז'],
+  'clothes-dryer':['התוף מסובב את הכביסה','אוויר אוסף לחות','הלחות יוצאת או מתעבה לפי הדגם']
+};
+function backToLessonRoom(room){
+  setView(ROOM_TO_CROP[room]);
+  lastOriginEl = roomChips.querySelector('[aria-pressed="true"]');
+  backToHouse(true);
+}
+function lessonDetails(l){
+  const parts = [['תחזוקה שוטפת ובדיקות פשוטות', l.maintenance],['תקלות נפוצות ומה בודקים בבטחה', l.troubleshooting],['מתי פונים לבעל מקצוע', l.professional]];
+  const html = parts.filter(([,items]) => items?.length).map(([name,items]) => '<section><h3>' + name + '</h3><ul>' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</ul></section>').join('');
+  return html ? '<div class="lesson-details">' + html + '</div>' : '';
+}
 function renderLesson(){
   const l = byId[current];
   const room = DATA.rooms[l.room];
   const srcs = (DATA.sources[l.id] || []).map(s => '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>').join(' · ');
   const idx = LESSONS.findIndex(x => x.id === l.id);
+  const answerText = l.answer || ANSWERS[l.id];
+  const flow = l.flow || LESSON_FLOWS[l.id];
   const next = LESSONS[(idx + 1) % LESSONS.length];
   lessonMount.innerHTML =
     '<article class="lesson" id="lessonCard">' +
       '<div class="crumb">' + esc(room.name) + ' · פינה ' + (idx + 1) + ' מתוך ' + LESSONS.length + '</div>' +
       '<h2 tabindex="-1" id="lessonHeading">' + esc(l.title) + '</h2>' +
       '<p class="objname">החפץ: ' + esc(l.name) + '</p>' +
-      (ANSWERS[l.id] ? '<div class="answer-first"><b>בקצרה: </b>' + esc(ANSWERS[l.id]) + '</div>' : '') +
+      (answerText ? '<div class="answer-first"><b>בקצרה: </b>' + esc(answerText) + '</div>' : '') +
       (SAFETY[l.id] ? '<div class="safety-banner ' + SAFETY[l.id].tone + '">' + esc(SAFETY[l.id].text) + '</div>' : '') +
       '<p class="intro">' + esc(l.intro) + '</p>' +
-      '<h3>מה קורה שם?</h3>' +
+      '<h3>איך זה עובד?</h3>' +
+      (flow ? '<ol class="lesson-flow" aria-label="המחשה: איך זה עובד">' + flow.map(n => '<li>' + esc(n) + '</li>').join('') + '</ol>' : '') +
       '<ol class="steps">' + l.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
       (SIMS[l.id] ? '<div id="simMount"></div>' : '') +
-      '<div class="quiz"><h3>בדקו את עצמכם</h3>' +
+      lessonDetails(l) +
+      '<div class="lesson-nav"><button type="button" class="primary" id="startQuiz" aria-expanded="false" aria-controls="lessonQuiz">בואו נתרגל תרחיש ←</button></div>' +
+      '<section class="quiz" id="lessonQuiz" hidden><h3 id="quizHeading" tabindex="-1">תרגול: ' + esc(l.name) + '</h3>' +
         '<p class="q">' + esc(l.question) + '</p>' +
         '<div class="opts" id="opts">' +
           l.options.map((o, i) =>
@@ -1334,20 +1451,27 @@ function renderLesson(){
           ).join('') +
         '</div>' +
         '<div class="feedback" id="feedback" role="status" aria-live="polite"></div>' +
-      '</div>' +
+      '</section>' +
       (CASES_BY_HOTSPOT[l.id] ? '<h3>תרחישים מהחיים</h3>' + CASES_BY_HOTSPOT[l.id].map(c => caseHtml(c)).join('') : '') +
       (srcs ? '<p class="lesson-src">מקורות להעמקה: ' + srcs + '</p>' : '') +
       '<div class="lesson-nav">' +
         '<button type="button" class="primary" id="nextBtn">לפינה הבאה: ' + esc(next.name) + '</button>' +
-        '<button type="button" id="backBtn">חזרה לבית</button>' +
+        '<button type="button" id="backBtn">חזרה לחדר: ' + esc(room.name) + '</button>' +
       '</div>' +
     '</article>';
+  document.getElementById('startQuiz').addEventListener('click', e => {
+    e.currentTarget.setAttribute('aria-expanded','true');
+    const quiz = document.getElementById('lessonQuiz');
+    quiz.hidden = false;
+    document.getElementById('quizHeading').focus({preventScroll:true});
+    quiz.scrollIntoView({behavior:tourMotion(),block:'start'});
+  });
   document.querySelectorAll('#opts .opt').forEach(btn =>
     btn.addEventListener('click', () => answer(parseInt(btn.dataset.i, 10))));
   wireCases(lessonMount);
   if (SIMS[l.id]) SIMS[l.id](document.getElementById('simMount'));
   document.getElementById('nextBtn').addEventListener('click', () => selectLesson(next.id, true));
-  document.getElementById('backBtn').addEventListener('click', () => backToHouse(true));
+  document.getElementById('backBtn').addEventListener('click', () => backToLessonRoom(l.room));
 }
 
 /* --- answer first: the immediate verified action, before explanation/model/quiz --- */
@@ -1358,12 +1482,12 @@ const ANSWERS = {
   'window-mold': 'טיפות על הזכוכית אחרי מקלחת: מאווררים במהלך המקלחת ואחריה.',
   'ac': 'המספר בשלט הוא יעד, לא מהירות. מכווננים לטמפרטורה רגילה ונותנים לחדר זמן.',
   'gas-stove': 'ריח גז: לא נוגעים במתג או מכשיר, מתרחקים ומתקשרים ל-102 ממקום בטוח.',
-  'washing-machine': 'אחרי כביסה משאירים את הדלת פתוחה, ומנקים את הגומיה מדי פעם.',
+  'washing-machine': 'ניגוב וייבוש לפי הוראות היצרן יכולים לצמצם ריח. משאירים את דלת המכונה פתוחה לאוורור רק כשאין לילדים או לחיות מחמד גישה אליה.',
   'wifi': 'מכבים את הנתב לחצי דקה ומדליקים. אם זה חוזר: מעלים ומרכזים אותו בבית.',
   'light': 'כדי להשוות בהירות, מחפשים לומן על האריזה. אם המנורה מהבהבת שוב ושוב, יש סימני חריכה או ריח שרוף, לא נוגעים ופונים לחשמלאי מורשה.',
   'water-heater': 'אם אין מים חמים באופן חוזר, מתעדים מתי זה קורה ופונים לבעל הדירה או לטכנאי דודים. לא עולים לגג ולא מתפעלים את לוח החשמל כחלק מהבדיקה.',
   'sofa-outlet': 'ריח שרוף, חריכה, חום מורגש או פצפוץ ליד שקע: לא מתקרבים, לא נוגעים ולא מנתקים. אם יש עשן, אש או סכנה מיידית, מתרחקים ומתקשרים ל-102 ממקום בטוח. אחרת לא משתמשים בשקע ופונים לחשמלאי מורשה.',
-  'bed': 'מסכים כבויים לפחות חצי שעה לפני השינה, חדר קריר ושעות קבועות.',
+  'bed': 'בדקו בתווית אם מותר לסובב את המזרן מקצה לקצה או להפוך אותו. אלה שתי פעולות שונות.',
 };
 
 /* --- safety banners: verified safe first actions, before everything else --- */
@@ -1480,7 +1604,10 @@ function answer(i){
       if (bi === l.correct) b.classList.add('is-correct'); else b.classList.add('is-dim');
     });
     fb.className = 'feedback show good';
-    fb.innerHTML = '<div class="verdict">✓ נכון!</div><p>' + esc(l.right) + '</p>';
+    fb.innerHTML = '<div class="verdict">✓ התרגול הושלם</div><p>' + esc(l.right) + '</p>' +
+      (l.summary ? '<p><b>מה לוקחים מהתרגול:</b> ' + esc(l.summary) + '</p>' : '') +
+      '<div class="lesson-nav quiz-actions"><button type="button" id="quizRoom">חזרה לחדר</button></div>';
+    document.getElementById('quizRoom').addEventListener('click', () => backToLessonRoom(l.room));
     done.add(l.id); saveDone(); updateProgress();
     fb.setAttribute('tabindex', '-1'); fb.focus({preventScroll: true});
     fb.scrollIntoView({behavior:tourMotion(), block:'nearest'});
@@ -1499,6 +1626,9 @@ function answer(i){
       const first = document.querySelector('#opts .opt:not(:disabled)');
       if (first) first.focus({preventScroll: true});
     });
+    fb.setAttribute('tabindex','-1');
+    fb.focus({preventScroll:true});
+    fb.scrollIntoView({behavior:tourMotion(), block:'nearest'});
   }
 }
 
@@ -1560,4 +1690,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-  </html>
+</html>
