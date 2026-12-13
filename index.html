@@ -1180,11 +1180,25 @@ function buildTour(){
     updateSpatialExhibit();
     if (restoreFocus) roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   }
-  spatialToggle.addEventListener('click', () => {
+  let spatialLoading = false;
+  const spatialArgs = () => ({canvas:document.getElementById('tourSpatialCanvas'),status:document.getElementById('tourSpatialStatus'),buttons:document.querySelectorAll('[data-spatial-move]'),onRoom: key => { setView(key); },onObject:id => { if (byId[id]) previewSpot(id); },onProbe: () => { fridgeOpen = !fridgeOpen; updateFridge(); }, onFailure:spatialFailure});
+  spatialToggle.addEventListener('click', async () => {
+    if (spatialLoading) return;
     if (!spatialTour) {
+      spatialLoading = true;
+      const spatialStatus = document.getElementById('tourSpatialStatus');
+      spatialStatus.textContent = 'טוענים את הדגם…';
       try {
-        spatialTour = createSpatialTour({canvas:document.getElementById('tourSpatialCanvas'),status:document.getElementById('tourSpatialStatus'),buttons:document.querySelectorAll('[data-spatial-move]'),onRoom: key => { setView(key); },onObject:id => { if (byId[id]) previewSpot(id); },onProbe: () => { fridgeOpen = !fridgeOpen; updateFridge(); }, onFailure:spatialFailure});
-      } catch (e) {}
+        const [THREE, spatial3d] = await Promise.all([import('./three.module.min.js'), import('./spatial3d.js')]);
+        spatialTour = spatial3d.createSpatial3DTour({THREE, shell:document.querySelector('.tour-shell'), ...spatialArgs()});
+      } catch (e) { spatialTour = null; }
+      if (!spatialTour) {
+        try {
+          spatialTour = createSpatialTour(spatialArgs());
+        } catch (e) {}
+      }
+      spatialLoading = false;
+      spatialStatus.textContent = '';
       if (!spatialTour) { spatialFailure(); roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true}); return; }
     }
     spatialActive = !spatialActive;
@@ -2046,4 +2060,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-                                                </html>
+    </html>
