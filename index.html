@@ -227,9 +227,9 @@ footer .safety{color:var(--ink);font-weight:500}
     <div class="searchbox">
       <input id="searchInput" type="search" placeholder="כותבים מה קורה אצלכם, למשל: ריח מהכיור" aria-label="חיפוש לפי תסמין">
     </div>
+    <div class="search-results" id="searchResults" hidden></div>
     <p class="quick-label">או לוחצים על הבעיה:</p>
     <div class="roomchips" id="quickChips" role="group" aria-label="בעיות נפוצות"></div>
-    <div class="search-results" id="searchResults" hidden></div>
   </section>
 
   <section class="rooms" aria-label="כל הנושאים">
@@ -534,7 +534,11 @@ function buildQuick(){
       else selectSystem(q.id, true);
       if (q.caseId) setTimeout(() => {
         const card = document.querySelector('.casecard[data-case="' + q.caseId + '"]');
-        if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
+        if (card) {
+          card.scrollIntoView({behavior:'smooth', block:'start'});
+          const h = card.querySelector('h4');
+          if (h) setTimeout(() => h.focus({preventScroll: true}), 400);
+        }
       }, 750);
     });
     box.appendChild(b);
@@ -766,7 +770,9 @@ function searchSymptoms(q){
     consider('case', c.hotspot, c.id, c.title, 'תרחיש: ' + c.symptoms.join(' · '), s.title, hay);
   }
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, 8);
+  const best = scored.length ? scored[0].score : 0;
+  const filtered = best >= words.length ? scored.filter(r => r.score >= best) : scored;
+  return filtered.slice(0, 8);
 }
 let searchTimer = null;
 document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -1092,4 +1098,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-  </html>
+      </html>
