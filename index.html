@@ -283,7 +283,8 @@ footer .safety{color:var(--ink);font-weight:500}
 .tour-objects button{background:#18262f;color:#fff4df;border-color:#66777d;min-height:44px}
 .tour-objects button:hover{background:#2a4744;border-color:#aed4bf}
 .tour-objects button[aria-pressed="true"]{background:var(--tour-mint);color:#182d2a;border-color:var(--tour-mint)}
-.tour-objects button[data-found="true"]::before{content:"✓";font-weight:700;margin-inline-end:5px}
+.tour-objects button[data-found="true"]::before{content:"◇";font-weight:700;margin-inline-end:5px}
+.tour-objects button[data-learned="true"]::before{content:"✓";font-weight:700;margin-inline-end:5px}
 .bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-cross{display:none}
 .bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-check{display:inline!important;pointer-events:none}.bayit-apartment .bayit-hotspot[data-found="true"]:not([data-learned="true"]) .bayit-pin-check{d:path("M0 -6l6 6-6 6-6-6Z");opacity:.98}
 .bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-disc{fill:#325b4d}
@@ -2045,4 +2046,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-  </html>
+                                                </html>
