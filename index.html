@@ -205,6 +205,18 @@ footer .safety{color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion:reduce){
   .bayit-apartment .bayit-pin-ring,.bayit-apartment .bayit-pin-disc,.bayit-apartment .bayit-pin-cross{transition:none}
 }
+.cl-teaser-sub{margin:4px 0 10px;color:var(--muted);font-size:14.5px}
+.cl-open .dot{border-radius:4px}
+.checklist .cl-progress{font-weight:700;font-size:15px;color:var(--teal-dark);margin:12px 0 2px}
+.cl-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+.cl-item input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--teal-dark);cursor:pointer}
+.cl-item.is-checked .cl-what{opacity:.55;text-decoration:line-through}
+.cl-item .cl-what{cursor:pointer;display:block;font-weight:700;font-size:16px;line-height:1.5}
+.cl-item .cl-why{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;line-height:1.6;cursor:text}
+.cl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cl-tag{font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;background:#fdf3dc}
+.cl-tag.pro{background:#f7e0de}
+.cl-link{display:inline-block;margin-top:8px;font-weight:700;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -230,6 +242,14 @@ footer .safety{color:var(--ink);font-weight:500}
     <div class="search-results" id="searchResults" hidden></div>
     <p class="quick-label">או לוחצים על הבעיה:</p>
     <div class="roomchips" id="quickChips" role="group" aria-label="בעיות נפוצות"></div>
+  </section>
+
+  <section class="rooms" id="checklistTeaser" aria-label="צ'ק-ליסט לחורף">
+    <div class="roomcard">
+      <h3>מוכנים לחורף?<span class="count">צ'ק-ליסט עונתי חדש</span></h3>
+      <p class="cl-teaser-sub">עשר בדיקות פשוטות לדירה לפני הגשם ואחריו.</p>
+      <button type="button" class="spotbtn cl-open" id="checklistBtn"><span class="dot" style="background:var(--sun)"></span><span><span class="name">פותחים את הצ'ק-ליסט</span><span class="what">10 בדיקות · הסימונים נשמרים אצלכם במכשיר</span></span><span class="check"></span></button>
+    </div>
   </section>
 
   <section class="rooms" aria-label="כל הנושאים">
@@ -841,6 +861,84 @@ function selectLesson(id, scroll){
   }
 }
 
+
+/* --- seasonal winter checklist: preventive readiness (pattern: This Old House seasonal checklist, Family Handyman renter winterization) --- */
+const WINTER = [
+  {id:'seal', what:'חלונות אטומים לפני הגשם', why:'בודקים מבפנים אם מרגישים רוח ליד חלון סגור. אם יש רווח או סימני חדירת מים, מתעדים ובדירה שכורה מעדכנים את בעל הדירה.', tags:['לבעל הדירה'], link:{type:'system', id:'moisture-path', label:'כתם רטוב: מה מקור המים?'}},
+  {id:'drain', what:'ניקוז המרפסת פנוי', why:'אם הפתח נגיש מרצפת המרפסת, בודקים שאין עליו עלים או לכלוך. אם מים עומדים או שהפתח לא נגיש, פונים לבעל הדירה או לוועד לפי העניין.', tags:[], link:{type:'system', id:'water-loop', label:'מים בבית: מהמד עד לניקוז'}},
+  {id:'damp', what:'סיבוב רטיבות אחרי הגשם הראשון', why:'מסתכלים בתקרה, בפינות ומסביב לחלונות. כתם חדש? מצלמים, רושמים תאריך ומעדכנים את בעל הדירה מיד.', tags:['לבעל הדירה'], link:{type:'system', id:'moisture-path', label:'כתם רטוב: מה מקור המים?'}},
+  {id:'heater', what:'הדוד מוכן לעבודה', why:'שמים לב בשימוש רגיל אם יש מים חמים כצפוי. אם לא, מתעדים מתי זה קורה ופונים לבעל הדירה או לאיש מקצוע. לא פותחים את הדוד ולא עולים לגג.', tags:[], link:{type:'lesson', id:'water-heater', label:'השמש מחממת, הדוד שומר'}},
+  {id:'ac-heat', what:'המזגן עובר לחימום', why:'אם המזגן מיועד גם לחימום, מעבירים למצב חום לפי הוראות היצרן ובודקים אם יוצא אוויר חם. אם לא, לא פותחים את היחידה כדי לחפש תקלה.', tags:[], link:{type:'lesson', id:'ac', label:'המספר בשלט הוא יעד, לא מהירות'}},
+  {id:'air', what:'מאווררים אחרי המקלחת', why:'מאווררים במהלך המקלחת ואחריה. אם כתמי רטיבות נשארים או חוזרים, מתעדים ובודקים מה מקור הלחות.', tags:[], link:{type:'lesson', id:'window-mold', label:'הטיפות על החלון לא באו מבחוץ'}},
+  {id:'outlet', what:'שמים לב לסימני אזהרה ליד השקע', why:'אם יש סימני חריכה ישנים, לא משתמשים בשקע ופונים לחשמלאי מורשה. אם יש עכשיו ריח שרוף, עשן, פצפוץ או חום, מתרחקים ומזעיקים עזרה.', tags:['איש מקצוע'], link:{type:'lesson', id:'sofa-outlet', label:'ריח שרוף או סימן חריכה ליד שקע'}},
+  {id:'gas', what:'זוכרים מה עושים אם יש ריח גז', why:'אם יש חשד לריח גז, לא נוגעים במתגים או במכשירים ולא מחפשים את המקור. מתרחקים, וממקום בטוח מתקשרים ל-102 ולמוקד החירום של ספק הגז.', tags:['חירום: 102'], link:{type:'lesson', id:'gas-stove', label:'ריח גז? לא מחפשים את התקלה'}},
+  {id:'mainvalve', what:'יודעים איפה סוגרים מים', why:'מבררים איפה ברז המים הראשי של הדירה. אם לא יודעים איזה ברז שייך לדירה, שואלים את בעל הדירה או את ועד הבית.', tags:[], link:{type:'system', id:'first-apartment', label:'יום קבלת המפתח: ארבע בדיקות'}},
+  {id:'fridge', what:'המקרר מוכן להפסקת חשמל', why:'כשהחשמל נופל, משאירים את דלת המקרר סגורה ורושמים מתי התחילה ההפסקה.', tags:[], link:{type:'lesson', id:'fridge', label:'לאן נעלם החום מהמקרר?'}},
+];
+const WINTER_KEY = 'bayit-winter-v1';
+let winterDone = new Set();
+try { winterDone = new Set(JSON.parse(localStorage.getItem(WINTER_KEY) || '[]')); } catch (e) {}
+function saveWinter(){ try { localStorage.setItem(WINTER_KEY, JSON.stringify([...winterDone])); } catch (e) {} }
+
+let checklistReturnItem = null;
+function selectChecklist(scroll){
+  stopSim();
+  const gen = ++navGen;
+  lastRoute = {type: 'checklist', id: 'winter'};
+  current = null;
+  document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
+  document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', 'false'));
+  renderChecklist();
+  if (scroll) {
+    const returned = checklistReturnItem && lessonMount.querySelector('[data-item="' + checklistReturnItem + '"] .cl-link');
+    const heading = document.getElementById('lessonHeading');
+    (returned || lessonMount).scrollIntoView({behavior:'instant', block:returned ? 'center' : 'start'});
+    if (gen === navGen) (returned || heading).focus({preventScroll:true});
+  }
+  checklistReturnItem = null;
+  const targetHash = '#/checklist';
+  if (location.hash !== targetHash) {
+    try { history.pushState(null, '', targetHash); }
+    catch (e) { suppressHash = true; location.hash = targetHash; }
+  }
+}
+
+function renderChecklist(){
+  lessonMount.innerHTML =
+    '<article class="lesson checklist" id="lessonCard">' +
+      '<div class="crumb">צ\u05F3ק-ליסט עונתי</div>' +
+      '<h2 tabindex="-1" id="lessonHeading">מוכנים לחורף?</h2>' +
+      '<div class="answer-first"><b>בקצרה: </b>עשר בדיקות פשוטות לדירה לפני הגשם ואחריו. מסמנים מה שעשיתם, והסימון נשמר אצלכם במכשיר.</div>' +
+      '<p class="cl-progress" role="status" id="clProgress"></p>' +
+      WINTER.map(it =>
+        '<div class="cl-item' + (winterDone.has(it.id) ? ' is-checked' : '') + '" data-item="' + it.id + '">' +
+          '<input type="checkbox" id="cl-' + it.id + '"' + (winterDone.has(it.id) ? ' checked' : '') + '>' +
+          '<span><label class="cl-what" for="cl-' + it.id + '">' + esc(it.what) + '</label>' +
+          '<span class="cl-why">' + esc(it.why) + '</span>' +
+          (it.tags.length ? '<span class="cl-tags">' + it.tags.map(t => '<span class="cl-tag' + (t === 'איש מקצוע' ? ' pro' : '') + '">' + esc(t) + '</span>').join('') + '</span>' : '') +
+          '<a class="cl-link" href="#/' + it.link.type + '/' + it.link.id + '">להסבר: ' + esc(it.link.label) + '</a></span>' +
+        '</div>').join('') +
+      '<p class="lesson-src">בהשראת רשימות התחזוקה העונתיות של <a href="https://www.thisoldhouse.com/yards/fall-home-maintenance-checklist" target="_blank" rel="noopener">This Old House</a> ושל <a href="https://www.familyhandyman.com/article/how-to-winterize-apartment/" target="_blank" rel="noopener">Family Handyman</a> (באנגלית), מותאם לדירה בישראל.</p>' +
+      '<div class="lesson-nav"><button type="button" id="backBtn">חזרה לבית</button></div>' +
+    '</article>';
+  updateClProgress();
+  lessonMount.querySelectorAll('.cl-item').forEach(item => {
+    item.querySelector('.cl-link').addEventListener('click', () => { checklistReturnItem = item.dataset.item; });
+    const box = item.querySelector('input');
+    box.addEventListener('change', () => {
+      if (box.checked) winterDone.add(item.dataset.item); else winterDone.delete(item.dataset.item);
+      saveWinter();
+      item.classList.toggle('is-checked', box.checked);
+      updateClProgress();
+    });
+  });
+  document.getElementById('backBtn').addEventListener('click', () => backToHouse(true));
+}
+function updateClProgress(){
+  const el = document.getElementById('clProgress');
+  if (el) el.textContent = 'סימנתם ' + winterDone.size + ' מתוך ' + WINTER.length + (winterDone.size === WINTER.length ? '. סיימתם את הרשימה ✔' : '');
+}
+
 let suppressHash = false;
 function backToHouse(scroll){
   stopSim();
@@ -860,6 +958,7 @@ function backToHouse(scroll){
   }
   let origin = null;
   if (originEl && document.contains(originEl)) origin = originEl;
+  if (!origin && fromRoute?.type === 'checklist') origin = document.getElementById('checklistBtn');
   if (!origin && fromId) origin = document.querySelector('.spotbtn[data-id="' + fromId + '"]');
   if (!origin && fromRoute && fromRoute.type === 'system') origin = document.querySelector('#systemGrid .spotbtn[data-sys="' + fromRoute.id + '"]');
   if (scroll && origin) {
@@ -873,9 +972,11 @@ window.addEventListener('hashchange', () => {
   if (suppressHash) { suppressHash = false; return; }
   const mm = location.hash.match(/^#\/lesson\/([\w-]+)$/);
   const sm = location.hash.match(/^#\/system\/([\w-]+)$/);
+  const cm = location.hash.match(/^#\/checklist$/);
   if (mm && byId[mm[1]] && current !== mm[1]) selectLesson(mm[1], true);
   else if (sm && SYSTEMS_BY_ID[sm[1]]) selectSystem(sm[1], true);
-  else if (!mm && !sm && (current || lastRoute)) backToHouse(true);
+  else if (cm) selectChecklist(true);
+  else if (!mm && !sm && !cm && (current || lastRoute)) backToHouse(true);
 });
 
 function renderLesson(){
@@ -1090,6 +1191,11 @@ document.getElementById('resetBtn').addEventListener('click', (e) => {
 document.getElementById('brandHome').addEventListener('click', (e) => {
   e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});
 });
+document.getElementById('checklistBtn').addEventListener('click', (e) => {
+  lastOriginEl = e.currentTarget;
+  checklistReturnItem = null;
+  selectChecklist(true);
+});
 
 buildChips();
 buildQuick();
@@ -1105,9 +1211,11 @@ window.addEventListener('keydown', () => { userScrolled = true; }, {once: true})
 function bootRoute(){
   const m = location.hash.match(/^#\/lesson\/([\w-]+)$/);
   const ms = location.hash.match(/^#\/system\/([\w-]+)$/);
+  const mc = location.hash.match(/^#\/checklist$/);
   if (m && byId[m[1]] && current !== m[1]) selectLesson(m[1], false);
   else if (ms && SYSTEMS_BY_ID[ms[1]] && !document.getElementById('lessonHeading')) selectSystem(ms[1], false);
-  if (!userScrolled && (m || ms) && document.getElementById('lessonHeading')) {
+  else if (mc && !(lastRoute && lastRoute.type === 'checklist' && document.getElementById('lessonHeading'))) selectChecklist(false);
+  if (!userScrolled && (m || ms || mc) && document.getElementById('lessonHeading')) {
     bootLanded = true;
     lessonMount.scrollIntoView({behavior:'auto', block:'start'});
   }
@@ -1121,4 +1229,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-   </html>
+  </html>
