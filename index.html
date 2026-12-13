@@ -942,8 +942,11 @@ function bootRoute(){
 }
 bootRoute();
 window.addEventListener('load', bootRoute);
-setTimeout(bootRoute, 300);
-setTimeout(bootRoute, 1200);
+let bootTries = 0;
+const bootPoll = setInterval(() => {
+  bootRoute();
+  if (document.getElementById('lessonHeading') || ++bootTries > 20) clearInterval(bootPoll);
+}, 300);
 </script>
 </body>
     </html>
