@@ -68,8 +68,8 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
     for (let r = 0; r < 5; r++) for (let i = 0; i < 8 + r * 2; i++) {
       const a = i / (8 + r * 2) * Math.PI * 2 + r * .3, rad = 14 + r * 11;
       const x = s / 2 + Math.cos(a) * rad, y = s / 2 + Math.sin(a) * rad;
-      g.fillStyle = r % 2 ? '#131d1d' : '#1a2626'; g.beginPath(); g.arc(x, y, 3.4, 0, 7); g.fill();
-      g.fillStyle = 'rgba(255,224,160,.9)'; g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill();
+      g.fillStyle = r % 2 ? '#131d1d' : '#1a2626'; g.beginPath(); g.arc(x, y, 4.2, 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,224,160,1)'; g.beginPath(); g.arc(x, y, 2.1, 0, 7); g.fill();
     }
   });
 
@@ -268,7 +268,7 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
       wdoor.rotation.x = Math.PI / 2; wdoor.position.set(.27, 0, .02); wdoor.castShadow = true; washerDoorPivot.add(wdoor);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(.20, .028, 10, 28), mat('#cfd8d6', {metal: .55, rough: .3}));
       ring.position.set(.27, 0, .048); washerDoorPivot.add(ring);
-      const recess = new THREE.Mesh(new THREE.TorusGeometry(.205, .032, 10, 28), mat('#263332', {metal: .3, rough: .6}));
+      const recess = new THREE.Mesh(new THREE.TorusGeometry(.215, .026, 10, 28), mat('#263332', {metal: .3, rough: .6}));
       recess.position.set(-.75, .42, .46); washer.add(recess);
       drumGroup = new THREE.Group(); drumGroup.position.set(-.75, .42, .47); washer.add(drumGroup);
       drumFaceMat = new THREE.MeshStandardMaterial({color: 0xffffff, map: drumTex, roughness: .5, metalness: .3, emissive: 0xffd78b, emissiveIntensity: 0, emissiveMap: drumTex});
@@ -382,8 +382,16 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
     camera.position.set(focus.x + dist * cp * sa, focus.y + dist * sp, focus.z + dist * cp * ca);
     camera.lookAt(focus);
   }
+  function camTargetKey(crop, door, detail) {
+    if (detail === 'washing-machine') return {focus: V3(-.75, .52, .62), dist: 2.7, key: 'ex-wm'};
+    if (detail === 'light') return {focus: V3(1.0, 3.98, .18), dist: 3.1, key: 'ex-light'};
+    if (door && crop === 'kitchen') return {focus: V3(5.78, 4.02, .38), dist: 3.4, key: 'ex-fridge'};
+    return {...camTarget(crop), key: 'view-' + crop};
+  }
+  let camKey = 'view-all';
   function startTween() {
-    const tgt = camTarget(room);
+    const tgt = camTargetKey(room, fridgeT, exhibit);
+    camKey = tgt.key;
     if (reduced()) { focus.copy(tgt.focus); dist = tgt.dist; tween.t = 1; return; }
     tween.from = {focus: focus.clone(), dist}; tween.to = tgt; tween.t = 0;
   }
@@ -488,7 +496,7 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
     if (washerDoorPivot) {
       const wt = washOn ? -2.15 : 0;
       if (Math.abs(washerDoorPivot.rotation.y - wt) > .002) { washerDoorPivot.rotation.y += (wt - washerDoorPivot.rotation.y) * (reduced() ? 1 : Math.min(1, dt * 7)); more = true; settling = true; }
-      const eTarget = washOn ? 1.7 : 0;
+      const eTarget = washOn ? 2.3 : 0;
       if (Math.abs(drumFaceMat.emissiveIntensity - eTarget) > .01) { drumFaceMat.emissiveIntensity += (eTarget - drumFaceMat.emissiveIntensity) * (reduced() ? 1 : Math.min(1, dt * 6)); more = true; settling = true; }
       if (washOn && !reduced()) { drumGroup.rotation.z += dt * 1.1; more = true; }
     }
@@ -513,7 +521,7 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
     const dpr = Math.min(devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr); renderer.setSize(width, height, false);
     camera.aspect = width / height; camera.updateProjectionMatrix();
-    if (room !== 'all' && tween.t >= 1) dist = camTarget(room).dist;
+    if (room !== 'all' && tween.t >= 1) dist = camTargetKey(room, fridgeT, exhibit).dist;
     const w = Math.round(width * dpr), h = Math.round(height * dpr);
     if (overlay.width !== w) overlay.width = w;
     if (overlay.height !== h) overlay.height = h;
@@ -603,7 +611,6 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
     kind: 'webgl',
     setActive(v) { active = v; if (v) resize(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } },
     update(crop, id, door, detail, seen, finished) {
-      const roomChanged = crop !== room;
       room = crop; object = id; exhibit = detail; found = seen; learned = finished;
       fridgeT = door ? 1 : 0;
       for (const k of Object.keys(roomGroups)) {
@@ -612,7 +619,7 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
         const li = Object.keys(rooms).indexOf(k);
         if (roomLights[li]) roomLights[li].visible = on;
       }
-      if (roomChanged) startTween();
+      if (camTargetKey(room, fridgeT, exhibit).key !== camKey) startTween();
       // selection ring at the chosen object's base
       if (id && spots[id]?.group) {
         const bb = new THREE.Box3().setFromObject(spots[id].group);
@@ -633,4 +640,4 @@ export function createSpatial3DTour({THREE, canvas, shell, status, onRoom, onObj
         })};
     }
   };
-          }
+                                                          }
