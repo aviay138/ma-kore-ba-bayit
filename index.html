@@ -764,10 +764,10 @@ function searchSymptoms(q){
   const words = q.split(' ').filter(w => w.length > 1);
   if (!words.length) return [];
   const scored = [];
-  const consider = (kind, id, caseId, label, sub, room, hay) => {
+  const consider = (kind, id, caseId, label, sub, room, hay, systemId) => {
     const score = words.filter(w => hayMatch(hay, w)).length;
     const need = words.length <= 2 ? words.length : Math.ceil(words.length / 2);
-    if (score >= need) scored.push({kind, id, caseId, label, sub, room, score});
+    if (score >= need) scored.push({kind, id, caseId, label, sub, room, score, systemId});
   };
   for (const l of LESSONS) {
     const hay = norm([l.name, l.title, l.intro, l.question, LESSON_KEYWORDS[l.id] || '', ...l.steps, ...l.options].join(' '));
@@ -775,7 +775,7 @@ function searchSymptoms(q){
   }
   for (const s of SYSTEMS) for (const c of s.cases) {
     const hay = norm([c.title, s.title, c.question, ...c.symptoms, ...c.options.map(o => o.text)].join(' '));
-    consider('case', c.hotspot, c.id, c.title, 'תרחיש: ' + c.symptoms.join(' · '), s.title, hay);
+    consider('case', c.hotspot, c.id, c.title, 'תרחיש: ' + c.symptoms.join(' · '), s.title, hay, s.id);
   }
   scored.sort((a, b) => b.score - a.score);
   const best = scored.length ? scored[0].score : 0;
