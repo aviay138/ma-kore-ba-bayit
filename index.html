@@ -26,11 +26,19 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.75}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--teal-dark)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
 
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:10px 18px;background:var(--paper);border-bottom:2px solid var(--line)}
+@media (max-width:430px){
+  .top{padding:8px 10px;gap:4px}
+  .brand{font-size:17px}
+  .progress-pill{padding:4px 10px;font-size:13px}
+  .progress-pill .bar{display:none}
+  .reset{font-size:12px;padding:4px}
+  .hero h1{font-size:clamp(44px,13.5vw,96px)}
+}
 .brand{font-family:var(--display);font-size:clamp(19px,4.6vw,26px);text-decoration:none;color:var(--ink);white-space:nowrap}
 .brand b{color:var(--teal-dark);font-weight:400}
 .progress-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);
@@ -46,22 +54,23 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
 .hero h1 .q{color:var(--teal-dark)}
 .hero p{margin:14px auto 0;max-width:34ch;color:var(--muted);font-size:18px}
 .hero .hint{display:inline-block;margin-top:16px;background:var(--sun);border:2px solid var(--line);border-radius:99px;
-  padding:8px 20px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+  padding:8px 20px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9);color:var(--ink);text-decoration:none}
+.hint:hover{transform:translate(-1px,-1px)}
 
 .map-section{margin-top:26px}
-.map-scroll{overflow-x:auto;border:2px solid var(--line);border-radius:20px;background:var(--card);
-  box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-.map-scroll svg{display:block;width:100%;min-width:560px;height:auto}
-.map-hint{text-align:center;color:var(--muted);font-size:13.5px;margin:8px 0 0;display:none}
-@media (max-width:600px){.map-hint{display:block}}
+.map-scroll{border:2px solid var(--line);border-radius:20px;background:var(--card);
+  box-shadow:var(--shadow);scroll-margin-top:76px}
+.map-scroll svg{display:block;width:100%;height:auto}
+.map-hint{text-align:center;color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.map-label{font-weight:700;font-size:15px;margin:0 0 8px;text-align:center;color:var(--ink)}
 
-.roomchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
+.roomchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 14px;scroll-margin-top:76px}
 .roomchips button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;
   font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9);transition:transform .12s}
 .roomchips button:hover{transform:translate(-1px,-1px)}
 .roomchips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
-.rooms{margin-top:34px}
+.rooms{margin-top:34px;scroll-margin-top:76px}
 .rooms h2, .lesson-zone h2{font-size:30px;margin-bottom:4px}
 .rooms .sub{color:var(--muted);margin:0 0 16px}
 .roomgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -80,16 +89,35 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
 
 .lesson-zone{margin-top:40px}
 .lesson-empty{border:2px dashed var(--muted);border-radius:18px;padding:30px;text-align:center;color:var(--muted)}
-.lesson{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px;scroll-margin-top:76px}
+#lessonMount{scroll-margin-top:80px}
+.lesson{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px}
 @media (min-width:700px){.lesson{padding:30px 34px}}
 .lesson .crumb{font-size:13.5px;font-weight:700;color:var(--teal-dark);letter-spacing:.02em}
 .lesson h2{font-size:clamp(27px,6.5vw,38px);margin-top:4px}
 .lesson .objname{color:var(--muted);font-size:15px;margin:2px 0 0}
 .lesson .intro{font-size:18px;margin:16px 0 0}
+.sim-box{border:2px solid var(--line);border-radius:16px;background:#fff;padding:16px;margin-top:14px}
+.sim-title{font-weight:700;font-size:15px;color:var(--teal-dark)}
+.sim-stage{display:flex;align-items:center;gap:18px;margin-top:10px}
+.sim-fridge{position:relative;width:92px;height:132px;border:2.5px solid var(--line);border-radius:10px;transition:background .6s;background:#dcebf5}
+.sim-fridge .sim-door{position:absolute;inset:6px;border:2px solid var(--line);border-radius:6px;background:rgba(255,255,255,.55);transform-origin:right center;transition:transform .45s}
+.sim-fridge.open .sim-door{transform:rotateY(65deg)}
+.sim-temp{position:absolute;bottom:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;border-radius:8px;padding:2px 10px;direction:ltr}
+.sim-status{font-size:15.5px;font-weight:500;max-width:26ch}
+.sim-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sim-controls button{border:2px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:700;font-size:14.5px;background:var(--card)}
+.sim-controls button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.sim-fridge,.sim-fridge .sim-door{transition:none}}
 .lesson h3{font-size:22px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
 .lesson h3::before{content:"";width:14px;height:14px;background:var(--sun);border:2px solid var(--line);border-radius:4px;flex:none}
 .steps{margin:0;padding:0;list-style:none;counter-reset:step}
 .steps li{position:relative;padding:10px 52px 10px 14px;background:#fff;border:2px solid var(--line);border-radius:14px;margin-top:9px}
+.steps li{animation:bayit-step .45s ease both}
+.steps li:nth-child(2){animation-delay:.18s}
+.steps li:nth-child(3){animation-delay:.36s}
+.steps li:nth-child(4){animation-delay:.54s}
+@keyframes bayit-step{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.steps li{animation:none}}
 .steps li::before{counter-increment:step;content:counter(step);position:absolute;top:50%;inset-inline-start:13px;transform:translateY(-50%);
   width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--paper);border-radius:50%;
   font-weight:700;font-size:14px;font-family:var(--text)}
@@ -107,7 +135,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
 .opt.is-wrong{background:#f7e6e4;border-color:var(--red)}
 .opt.is-wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
 .opt.is-dim{opacity:.55}
-.feedback{display:none;margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.feedback{display:none;margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
+.safety-banner{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:16px;font-weight:500;font-size:15.5px;line-height:1.6}
+.safety-banner.danger{background:#f7e0de;border-color:#8f3232}
+.safety-banner.warn{background:#fdf3dc}
 .feedback.show{display:block}
 .feedback.good{background:#e4f0e9}
 .feedback.bad{background:#f9ece2}
@@ -149,7 +180,7 @@ footer .safety{color:var(--ink);font-weight:500}
 <header class="top">
   <a class="brand" href="#" id="brandHome">מה קורה <b>בבית?</b></a>
   <div style="display:flex;align-items:center;gap:4px">
-    <div class="progress-pill"><span id="progressText">0 מתוך 12</span><span class="bar"><i id="progressBar"></i></span></div>
+    <div class="progress-pill" role="status"><span id="progressText">0/12 פינות</span><span class="bar"><i id="progressBar"></i></span></div>
     <button class="reset" id="resetBtn" type="button">איפוס</button>
   </div>
 </header>
@@ -158,10 +189,12 @@ footer .safety{color:var(--ink);font-weight:500}
   <section class="hero">
     <h1>מה קורה <span class="q">בבית?</span></h1>
     <p>בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם, ובודקים את עצמכם בשאלה אחת.</p>
-    <span class="hint">לוחצים על הנקודות השחורות בבית ↓</span>
+    <a class="hint" href="#house">לוחצים על הנקודות השחורות בבית ↓</a>
   </section>
 
-  <section class="map-section" aria-label="מפת הבית">
+  <section class="map-section" aria-label="מפת הבית" id="house">
+    <p class="map-label">בוחרים חדר להתקרב אליו, או לוחצים על נקודה בבית:</p>
+    <div class="roomchips" id="roomChips" role="group" aria-label="מבט על חדר"></div>
     <div class="map-scroll" id="mapScroll">
 <svg xmlns="http://www.w3.org/2000/svg" class="bayit-apartment" id="apartmentSvg"
     viewBox="0 0 720 460" aria-hidden="true" focusable="false">
@@ -297,78 +330,77 @@ footer .safety{color:var(--ink);font-weight:500}
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="gas-stove" class="bayit-hotspot" transform="translate(546 160)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="ac" class="bayit-hotspot" transform="translate(160 108)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="wifi" class="bayit-hotspot" transform="translate(211 145)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="sofa-outlet" class="bayit-hotspot" transform="translate(70 191)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="bed" class="bayit-hotspot" transform="translate(324 174)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="light" class="bayit-hotspot" transform="translate(368 138)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="toilet" class="bayit-hotspot" transform="translate(543 355)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="sink" class="bayit-hotspot" transform="translate(644 341)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="window-mold" class="bayit-hotspot" transform="translate(537 307)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="washing-machine" class="bayit-hotspot" transform="translate(419 359)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g><g data-hotspot="water-heater" class="bayit-hotspot" transform="translate(145 300)">
       <circle r="29" class="bayit-pin-hit" fill="transparent"/>
       <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
       <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
       <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+      <path d="M-6 0l4 4 8-8" class="bayit-pin-check" fill="none" stroke="#FFF9EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
     </g>
   </svg>
     </div>
-    <p class="map-hint">אפשר לגלול את הבית הצידה, או לבחור חדר מהכפתורים</p>
-    <div class="roomchips" id="roomChips" role="group" aria-label="מבט על חדר"></div>
+    <p class="map-hint">כל נקודה בבית מופיעה גם ככפתור ברשימת הפינות שמתחת.</p>
   </section>
 
   <section class="rooms" aria-label="כל הפינות">
@@ -452,7 +484,8 @@ function buildRooms(){
     if (!items.length) continue;
     const card = document.createElement('div');
     card.className = 'roomcard';
-    card.innerHTML = '<h3>' + esc(room.name) + '<span class="count">' + items.length + ' פינות</span></h3>';
+    const countText = items.length === 1 ? 'פינה אחת' : items.length === 2 ? 'שתי פינות' : items.length + ' פינות';
+    card.innerHTML = '<h3>' + esc(room.name) + '<span class="count">' + countText + '</span></h3>';
     for (const l of items) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'spotbtn'; b.dataset.id = l.id;
@@ -467,6 +500,7 @@ function buildRooms(){
 }
 
 function selectLesson(id, scroll){
+  stopSim();
   current = id; answered = false;
   document.querySelectorAll('.bayit-hotspot').forEach(g => {
     if (g.dataset.hotspot === id) g.setAttribute('data-selected', 'true');
@@ -474,9 +508,44 @@ function selectLesson(id, scroll){
   });
   document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id)));
   renderLesson();
-  if (scroll) document.getElementById('lessonMount').scrollIntoView({behavior:'smooth', block:'start'});
-  try { history.replaceState(null, '', '#/lesson/' + id); } catch (e) {}
+  if (scroll) {
+    document.getElementById('lessonMount').scrollIntoView({behavior:'smooth', block:'start'});
+    const h = document.getElementById('lessonHeading');
+    if (h) setTimeout(() => h.focus({preventScroll: true}), 350);
+  }
+  const targetHash = '#/lesson/' + id;
+  if (location.hash !== targetHash) {
+    suppressHash = true;
+    try { history.pushState(null, '', targetHash); } catch (e) { location.hash = targetHash; }
+  }
 }
+
+let suppressHash = false;
+function backToHouse(scroll){
+  stopSim();
+  const fromId = current;
+  current = null;
+  lessonMount.innerHTML = '<div class="lesson-empty">עוד לא נבחרה פינה. לוחצים על נקודה בבית או על חפץ מהרשימה, וההסבר נפתח כאן.</div>';
+  document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
+  document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', 'false'));
+  if (location.hash !== '' && location.hash !== '#/') {
+    suppressHash = true;
+    try { history.pushState(null, '', '#/'); } catch (e) { location.hash = ''; }
+  }
+  if (scroll) {
+    mapScroll.scrollIntoView({behavior:'smooth', block:'start'});
+    if (fromId) {
+      const origin = document.querySelector('.spotbtn[data-id="' + fromId + '"]');
+      if (origin) setTimeout(() => origin.focus({preventScroll: true}), 350);
+    }
+  }
+}
+window.addEventListener('hashchange', () => {
+  if (suppressHash) { suppressHash = false; return; }
+  const mm = location.hash.match(/^#\/lesson\/([\w-]+)$/);
+  if (mm && byId[mm[1]] && current !== mm[1]) selectLesson(mm[1], true);
+  else if (!mm && current) backToHouse(true);
+});
 
 function renderLesson(){
   const l = byId[current];
@@ -487,11 +556,13 @@ function renderLesson(){
   lessonMount.innerHTML =
     '<article class="lesson" id="lessonCard">' +
       '<div class="crumb">' + esc(room.name) + ' · פינה ' + (idx + 1) + ' מתוך ' + LESSONS.length + '</div>' +
-      '<h2>' + esc(l.title) + '</h2>' +
+      '<h2 tabindex="-1" id="lessonHeading">' + esc(l.title) + '</h2>' +
       '<p class="objname">החפץ: ' + esc(l.name) + '</p>' +
+      (SAFETY[l.id] ? '<div class="safety-banner ' + SAFETY[l.id].tone + '">' + esc(SAFETY[l.id].text) + '</div>' : '') +
       '<p class="intro">' + esc(l.intro) + '</p>' +
       '<h3>מה קורה שם?</h3>' +
       '<ol class="steps">' + l.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+      (SIMS[l.id] ? '<div id="simMount"></div>' : '') +
       '<div class="quiz"><h3>בדקו את עצמכם</h3>' +
         '<p class="q">' + esc(l.question) + '</p>' +
         '<div class="opts" id="opts">' +
@@ -499,7 +570,7 @@ function renderLesson(){
             '<button type="button" class="opt" data-i="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>'
           ).join('') +
         '</div>' +
-        '<div class="feedback" id="feedback"></div>' +
+        '<div class="feedback" id="feedback" role="status" aria-live="polite"></div>' +
       '</div>' +
       (srcs ? '<p class="lesson-src">מקורות להעמקה: ' + srcs + '</p>' : '') +
       '<div class="lesson-nav">' +
@@ -509,16 +580,111 @@ function renderLesson(){
     '</article>';
   document.querySelectorAll('#opts .opt').forEach(btn =>
     btn.addEventListener('click', () => answer(parseInt(btn.dataset.i, 10))));
+  if (SIMS[l.id]) SIMS[l.id](document.getElementById('simMount'));
   document.getElementById('nextBtn').addEventListener('click', () => selectLesson(next.id, true));
-  document.getElementById('backBtn').addEventListener('click', () => {
-    current = null;
-    lessonMount.innerHTML = '<div class="lesson-empty">עוד לא נבחרה פינה. לוחצים על נקודה בבית או על חפץ מהרשימה, וההסבר נפתח כאן.</div>';
-    document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
-    document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', 'false'));
-    try { history.replaceState(null, '', '#/'); } catch (e) {}
-    mapScroll.scrollIntoView({behavior:'smooth', block:'start'});
-  });
+  document.getElementById('backBtn').addEventListener('click', () => backToHouse(true));
 }
+
+/* --- safety banners: verified safe first actions, before everything else --- */
+const SAFETY = {
+  'gas-stove': { tone: 'danger', text: 'חשד לריח גז הוא חירום עכשיו: לא נוגעים במתג או מכשיר, לא מחפשים את המקור. מתרחקים, וממקום בטוח מתקשרים ל-102 ולמוקד החירום של ספק הגז.' },
+  'sofa-outlet': { tone: 'warn', text: 'סימן חריכה ישן בלי ריח, עשן או חום מורגש: לא חירום, אבל מפסיקים להשתמש בשקע ומזמינים חשמלאי מורשה. ריח שרוף, עשן, פצפוץ או חום עכשיו: מתרחקים ומזעיקים עזרה.' },
+};
+
+/* --- simulations: visible causal action, one per lesson that has one --- */
+let simTimer = null;
+function stopSim(){ if (simTimer) { clearInterval(simTimer); simTimer = null; } }
+
+function simFridge(mount){
+  const ROOM = 25, COLD = 4;
+  let temp = COLD, power = true, door = false;
+  mount.innerHTML =
+    '<div class="sim-box">' +
+      '<div class="sim-title">מעבדה קטנה: משחקים עם המקרר</div>' +
+      '<div class="sim-stage">' +
+        '<div class="sim-fridge" id="simFridge"><div class="sim-door"></div><div class="sim-temp" id="simTemp"></div></div>' +
+        '<div class="sim-status" id="simStatus" aria-live="polite"></div>' +
+      '</div>' +
+      '<div class="sim-controls">' +
+        '<button type="button" id="simPower" aria-pressed="true">מנתקים את החשמל</button>' +
+        '<button type="button" id="simDoor" aria-pressed="false">פותחים את הדלת</button>' +
+        '<button type="button" id="simReset">מאפסים</button>' +
+      '</div>' +
+      '<p class="sim-status" style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">שימו לב איך הטמפרטורה מגיבה לכל פעולה. אחרי זה באה השאלה.</p>' +
+    '</div>';
+  const fridge = document.getElementById('simFridge');
+  const tempEl = document.getElementById('simTemp');
+  const statusEl = document.getElementById('simStatus');
+  const powerBtn = document.getElementById('simPower');
+  const doorBtn = document.getElementById('simDoor');
+  function draw(){
+    const ratio = (temp - COLD) / (ROOM - COLD);
+    fridge.style.background = 'hsl(' + (205 - 170 * ratio) + ' 45% ' + (88 - 12 * ratio) + '%)';
+    fridge.classList.toggle('open', door);
+    tempEl.textContent = Math.round(temp) + '°';
+    let s;
+    if (power && temp <= COLD + 0.5) s = 'קר ויציב. המדחס מפנה חום החוצה.';
+    else if (power && door) s = 'המדחס עובד, אבל חום נכנס מהדלת הפתוחה.';
+    else if (power) s = 'הטמפרטורה יורדת בחזרה.';
+    else if (door) s = 'מתחמם מהר! בלי חשמל ועם דלת פתוחה.';
+    else s = 'מתחמם לאט. הדלת הסגורה שומרת על הקור.';
+    statusEl.textContent = s;
+    powerBtn.textContent = power ? 'מנתקים את החשמל' : 'מחזירים חשמל';
+    powerBtn.setAttribute('aria-pressed', String(power));
+    doorBtn.textContent = door ? 'סוגרים את הדלת' : 'פותחים את הדלת';
+    doorBtn.setAttribute('aria-pressed', String(door));
+  }
+  function tick(){
+    if (power && door) temp = Math.max(COLD, temp - 0.15);
+    else if (power) temp = Math.max(COLD, temp - 1.1);
+    else if (door) temp = Math.min(ROOM, temp + 1.6);
+    else temp = Math.min(ROOM, temp + 0.4);
+    draw();
+  }
+  powerBtn.addEventListener('click', () => { power = !power; draw(); });
+  doorBtn.addEventListener('click', () => { door = !door; draw(); });
+  document.getElementById('simReset').addEventListener('click', () => { temp = COLD; power = true; door = false; draw(); });
+  draw();
+  simTimer = setInterval(tick, 700);
+}
+function simSink(mount){
+  let wet = true;
+  mount.innerHTML =
+    '<div class="sim-box">' +
+      '<div class="sim-title">מעבדה קטנה: הסיפון מתחת לכיור</div>' +
+      '<div class="sim-stage">' +
+        '<svg viewBox="0 0 200 120" width="130" height="78" aria-hidden="true" style="flex:none">' +
+          '<path d="M45 12 V62 Q45 92 75 92 H125 Q155 92 155 62 V12" fill="none" stroke="#d8d2c9" stroke-width="26" stroke-linecap="round"/>' +
+          '<path d="M45 12 V62 Q45 92 75 92 H125 Q155 92 155 62 V12" fill="none" stroke="#251f21" stroke-width="26" stroke-linecap="round" opacity=".12"/>' +
+          '<path id="simWater" d="M45 60 Q45 92 75 92 H125 Q155 92 155 60" fill="none" stroke="#7db8d8" stroke-width="14" stroke-linecap="round"/>' +
+          '<g id="simSmell" style="display:none" fill="#8a7f55">' +
+            '<circle cx="155" cy="42" r="4"/><circle cx="148" cy="24" r="3"/><circle cx="160" cy="10" r="2.4"/>' +
+          '</g>' +
+        '</svg>' +
+        '<div class="sim-status" id="simStatus" aria-live="polite"></div>' +
+      '</div>' +
+      '<div class="sim-controls">' +
+        '<button type="button" id="simRun">מזרימים מים</button>' +
+        '<button type="button" id="simWait">מדלגים חודש בלי שימוש</button>' +
+        '<button type="button" id="simReset">מאפסים</button>' +
+      '</div>' +
+    '</div>';
+  const water = mount.querySelector('#simWater');
+  const smell = mount.querySelector('#simSmell');
+  const statusEl = mount.querySelector('#simStatus');
+  function draw(){
+    water.style.display = wet ? 'inline' : 'none';
+    smell.style.display = wet ? 'none' : 'inline';
+    statusEl.textContent = wet
+      ? 'הסיפון מלא. מחסום המים במקום, וריחות לא עוברים.'
+      : 'הסיפון יבש. אין מחסום, וריחות מהביוב יכולים לעלות.';
+  }
+  mount.querySelector('#simRun').addEventListener('click', () => { wet = true; draw(); });
+  mount.querySelector('#simWait').addEventListener('click', () => { wet = false; draw(); });
+  mount.querySelector('#simReset').addEventListener('click', () => { wet = true; draw(); });
+  draw();
+}
+const SIMS = { 'fridge': simFridge, 'sink': simSink };
 
 function answer(i){
   if (answered) return;
@@ -535,17 +701,22 @@ function answer(i){
     fb.className = 'feedback show good';
     fb.innerHTML = '<div class="verdict">✓ נכון!</div><p>' + esc(l.right) + '</p>';
     done.add(l.id); saveDone(); updateProgress();
+    fb.setAttribute('tabindex', '-1'); fb.focus({preventScroll: true});
+    fb.scrollIntoView({behavior:'smooth', block:'nearest'});
   } else {
     opts.forEach(b => {
       const bi = parseInt(b.dataset.i, 10);
       if (bi === i) { b.classList.add('is-wrong'); b.disabled = true; }
     });
+    fb.scrollIntoView({behavior:'smooth', block:'nearest'});
     fb.className = 'feedback show bad';
     fb.innerHTML = '<div class="verdict">✗ לא הפעם</div><p>' + esc(l.wrong) + '</p>' +
       '<button type="button" class="retry" id="retryBtn">עוד ניסיון</button>';
     document.getElementById('retryBtn').addEventListener('click', () => {
       opts.forEach(b => { b.classList.remove('is-wrong'); b.disabled = false; });
       fb.className = 'feedback'; fb.innerHTML = '';
+      const first = document.querySelector('#opts .opt:not(:disabled)');
+      if (first) first.focus({preventScroll: true});
     });
   }
 }
@@ -553,8 +724,18 @@ function answer(i){
 document.querySelectorAll('.bayit-hotspot').forEach(g =>
   g.addEventListener('click', () => selectLesson(g.dataset.hotspot, true)));
 
-document.getElementById('resetBtn').addEventListener('click', () => {
-  done = new Set(); saveDone(); updateProgress();
+let resetArm = null;
+document.getElementById('resetBtn').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  if (!resetArm) {
+    btn.textContent = 'בטוח? עוד לחיצה מאפסת';
+    resetArm = setTimeout(() => { btn.textContent = 'איפוס'; resetArm = null; }, 4000);
+  } else {
+    clearTimeout(resetArm); resetArm = null;
+    done = new Set(); saveDone(); updateProgress();
+    btn.textContent = 'ההתקדמות אופסה';
+    setTimeout(() => { btn.textContent = 'איפוס'; }, 2500);
+  }
 });
 document.getElementById('brandHome').addEventListener('click', (e) => {
   e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});
