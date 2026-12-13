@@ -1037,12 +1037,16 @@ buildSystems();
 updateProgress();
 
 let bootLanded = false;
+let userScrolled = false;
+window.addEventListener('wheel', () => { userScrolled = true; }, {passive: true, once: true});
+window.addEventListener('touchmove', () => { userScrolled = true; }, {passive: true, once: true});
+window.addEventListener('keydown', () => { userScrolled = true; }, {once: true});
 function bootRoute(){
   const m = location.hash.match(/^#\/lesson\/([\w-]+)$/);
   const ms = location.hash.match(/^#\/system\/([\w-]+)$/);
   if (m && byId[m[1]] && current !== m[1]) selectLesson(m[1], false);
   else if (ms && SYSTEMS_BY_ID[ms[1]] && !document.getElementById('lessonHeading')) selectSystem(ms[1], false);
-  if (!bootLanded && document.getElementById('lessonHeading')) {
+  if (!userScrolled && (m || ms) && document.getElementById('lessonHeading')) {
     bootLanded = true;
     lessonMount.scrollIntoView({behavior:'auto', block:'start'});
   }
@@ -1056,4 +1060,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-             </html>
+                                                   </html>
