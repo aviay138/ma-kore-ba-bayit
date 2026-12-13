@@ -389,6 +389,92 @@ button:not(.reset),input[type=search]{min-height:44px}
 .tour-spatial-note{font-size:12px;color:var(--tour-cloud);margin:0 0 0 4px}
 .tour-spatial-note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:440px){.tour-spatial-tools button{font-size:12px}.tour-spatial canvas{aspect-ratio:1.28}}
+
+/* ===== v2: one cohesive game-UI skin across the whole site ===== */
+:root{
+  --paper:#f2eee8; --card:#fdfbf6; --ink:#2b2521; --muted:#71665b;
+  --line:#57493c; --edge:#ddd2c2;
+  --shadow:0 1px 2px rgba(43,37,33,.10),0 12px 28px -12px rgba(43,37,33,.26);
+  --elev:0 1px 2px rgba(43,37,33,.08),0 5px 16px -7px rgba(43,37,33,.20);
+  --press:inset 0 2px 7px rgba(43,37,33,.20);
+  --amber:#e8a33d; --amber-hi:#ffd168;
+}
+body{background:radial-gradient(1100px 520px at 50% -220px,#faf4e8,transparent 70%) fixed,var(--paper);-webkit-font-smoothing:antialiased}
+/* Header: floating glass bar with a HUD progress pill */
+.top{background:rgba(242,238,232,.82);background:color-mix(in srgb,var(--paper) 80%,transparent);
+  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+  border-bottom:1px solid var(--edge)}
+.progress-pill{background:#2b2521;color:#ffedc9;border:1.5px solid #2b2521;box-shadow:var(--elev)}
+.progress-pill .bar{background:#171310;border-color:#4a4038}
+.progress-pill .bar i{background:linear-gradient(90deg,var(--amber),var(--amber-hi));box-shadow:0 0 8px rgba(255,209,104,.5)}
+.reset{border-radius:99px;text-decoration:none;font-weight:700;padding-inline:12px}
+.reset:hover{background:var(--edge)}
+/* Section headers get an amber HUD tick */
+.rooms h2,.find-section h2{display:flex;align-items:center;gap:12px}
+.rooms h2::before,.find-section h2::before{content:"";flex:none;width:9px;height:26px;border-radius:4px;
+  background:linear-gradient(180deg,var(--amber-hi),var(--amber));box-shadow:0 2px 8px rgba(232,163,61,.45)}
+/* Cards and panels: soft elevation instead of comic shadows */
+.roomcard,.lesson,.map-scroll,.casecard,.lesson-empty{box-shadow:var(--shadow)}
+.cl-item,.roomchips button,.lesson-nav button,.answer-first{box-shadow:var(--elev),inset 0 1px 0 rgba(255,255,255,.55)}
+.cl-item{border-width:1.5px}
+.spotbtn,.opt,.sim-controls button{box-shadow:var(--elev),inset 0 1px 0 rgba(255,255,255,.65);border-width:1.5px}
+/* Tactile press states */
+.roomchips button:active,.lesson-nav button:active{box-shadow:var(--press)}
+.spotbtn:active,.opt:not(:disabled):active,.sim-controls button:active{transform:translateY(1px);box-shadow:var(--press)}
+.roomchips button[aria-pressed="true"]{box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+/* White fills track the theme card color */
+.spotbtn,.opt,.steps li,.sim-box,.casecard,.lesson-details section,.search-results .spotbtn{background:var(--card)}
+.spotbtn:hover{background:var(--card)}
+/* Search: soft inset field with an amber focus ring */
+.searchbox input{border-radius:16px;border:1.5px solid var(--line);background:var(--card);box-shadow:inset 0 2px 6px rgba(43,37,33,.07)}
+.searchbox input:focus-visible{outline:3px solid var(--amber-hi);outline-offset:1px;border-color:var(--amber)}
+/* Quick-answers entry stays loud inside the hero */
+.tour-fast{background:linear-gradient(180deg,var(--amber-hi),#f2b43e);color:#2b2521;border-color:#8a6420;box-shadow:var(--elev)}
+.tour-fast:hover{text-decoration:none;filter:brightness(1.05)}
+/* Tour shell: same soft elevation, both themes */
+.tour-shell{box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.22)}
+.tour-shell:not([data-night="true"]){box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.55)}
+.tour-spatial{border:none;box-shadow:0 10px 26px -10px rgba(43,37,33,.4)}
+.lesson-src{border-top-color:var(--edge)}
+footer{border-top:1px solid var(--edge)}
+/* ===== Site-wide night mode (same toggle as the tour) ===== */
+body[data-night="true"]{
+  --paper:#10161d; --card:#1b242e; --ink:#f0e8d9; --muted:#b0a693;
+  --line:#5d6d72; --edge:#2c3941;
+  --teal:#7fb69b; --teal-dark:#8fd0ba; --green:#7fb89a; --red:#e08a80;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 30px -12px rgba(0,0,0,.6);
+  --elev:0 1px 2px rgba(0,0,0,.4),0 5px 16px -7px rgba(0,0,0,.5);
+  --press:inset 0 2px 7px rgba(0,0,0,.5);
+  background:radial-gradient(1100px 520px at 50% -220px,#1a2733,transparent 72%) fixed,var(--paper);
+  color-scheme:dark;
+}
+body[data-night="true"] .top{background:rgba(16,22,29,.82)}
+body[data-night="true"] .progress-pill{background:#232f3a;border-color:#5d6d72}
+body[data-night="true"] .progress-pill .bar{background:#10161d;border-color:#5d6d72}
+body[data-night="true"] .reset:hover{background:#2c3941}
+body[data-night="true"] a{color:#8fd0ba}
+body[data-night="true"] :is(.spotbtn:not([aria-current="true"]):hover,.opt:not(:disabled):hover){background:#222e39}
+body[data-night="true"] :is(.opt.is-correct,.feedback.good){background:#1e352b}
+body[data-night="true"] :is(.opt.is-wrong,.feedback.bad){background:#3a2422}
+body[data-night="true"] .safety-banner.danger{background:#3a2422}
+body[data-night="true"] .safety-banner.warn{background:#36301e}
+body[data-night="true"] .contrast{background:#1c2b26}
+body[data-night="true"] .cl-tag{background:#36301e}
+body[data-night="true"] .cl-tag.pro{background:#3a2422}
+body[data-night="true"] .lesson-flow li{background:#22332b}
+body[data-night="true"] .lesson-details section:last-child{background:#33281c}
+body[data-night="true"] .cl-item input{accent-color:var(--amber)}
+body[data-night="true"] .roomchips button[aria-pressed="true"]{box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
+body[data-night="true"] .sim-fridge{background:#2c3d49}
+/* Night contrast repairs */
+body[data-night="true"] .sim-temp{background:#171310;color:#ffe9bd}
+body[data-night="true"] .tour-fast{color:#2b2521}
+body[data-night="true"] :is(.answer-first,.lesson-nav button.primary,.spotbtn[aria-current="true"]){color:#2b2521}
+body[data-night="true"] :is(.opt.is-correct .letter,.opt.is-wrong .letter,.sys-stage::before){color:#171310}
+body[data-night="true"] .safety-banner.danger{border-color:var(--red)}
+body[data-night="true"] .sysflow-pipe{stroke:#e8ddcb}
+body[data-night="true"] .sysflow-dash{stroke:#2b2521}
+body[data-night="true"] .sysflow-num{fill:#2b2521}
 </style>
 </head>
 <body>
@@ -1182,26 +1268,32 @@ function buildTour(){
   }
   let spatialLoading = false;
   const spatialArgs = () => ({canvas:document.getElementById('tourSpatialCanvas'),status:document.getElementById('tourSpatialStatus'),buttons:document.querySelectorAll('[data-spatial-move]'),onRoom: key => { setView(key); },onObject:id => { if (byId[id]) previewSpot(id); },onProbe: () => { fridgeOpen = !fridgeOpen; updateFridge(); }, onFailure:spatialFailure});
-  spatialToggle.addEventListener('click', async () => {
-    if (spatialLoading) return;
+  async function ensureSpatial(){
+    if (spatialTour || spatialLoading) return spatialTour;
+    spatialLoading = true;
+    const spatialStatus = document.getElementById('tourSpatialStatus');
+    spatialStatus.textContent = 'טוענים את הדגם…';
+    try {
+      const [THREE, spatial3d] = await Promise.all([import('./three.module.min.js'), import('./spatial3d.js')]);
+      spatialTour = spatial3d.createSpatial3DTour({THREE, shell:document.querySelector('.tour-shell'), ...spatialArgs()});
+    } catch (e) { spatialTour = null; }
     if (!spatialTour) {
-      spatialLoading = true;
-      const spatialStatus = document.getElementById('tourSpatialStatus');
-      spatialStatus.textContent = 'טוענים את הדגם…';
       try {
-        const [THREE, spatial3d] = await Promise.all([import('./three.module.min.js'), import('./spatial3d.js')]);
-        spatialTour = spatial3d.createSpatial3DTour({THREE, shell:document.querySelector('.tour-shell'), ...spatialArgs()});
-      } catch (e) { spatialTour = null; }
-      if (!spatialTour) {
-        try {
-          spatialTour = createSpatialTour(spatialArgs());
-        } catch (e) {}
-      }
-      spatialLoading = false;
-      spatialStatus.textContent = '';
-      if (!spatialTour) { spatialFailure(); roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true}); return; }
+        spatialTour = createSpatialTour(spatialArgs());
+      } catch (e) {}
     }
-    spatialActive = !spatialActive;
+    spatialLoading = false;
+    spatialStatus.textContent = '';
+    return spatialTour;
+  }
+  async function setSpatial(on, userInitiated){
+    if (spatialLoading) return;
+    if (!spatialTour && !(await ensureSpatial())) {
+      spatialFailure();
+      if (userInitiated) roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+      return;
+    }
+    spatialActive = on;
     spatialToggle.setAttribute('aria-pressed', String(spatialActive));
     spatialToggle.textContent = spatialActive ? '◈ חזרה לאיור' : '◈ דגם תלת־ממדי';
     document.getElementById('tourSpatial').hidden = !spatialActive;
@@ -1211,7 +1303,10 @@ function buildTour(){
     spatialTour.setActive(spatialActive);
     updateSpatialExhibit();
     spatialTour.update(tourCrop, tourSpot, fridgeOpen, spatialExhibit, tourVisited, done);
-  });
+  }
+  spatialToggle.addEventListener('click', () => { setSpatial(!spatialActive, true); });
+  /* The 3D apartment is the opening view: it loads by default and degrades WebGL -> flat canvas -> illustration. */
+  if (!matchMedia('(prefers-reduced-data: reduce)').matches) setSpatial(true, false);
   mapScroll.dataset.angle = 'middle';
   document.getElementById('tourCamera').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     mapScroll.dataset.angle = b.dataset.angle;
@@ -1229,6 +1324,7 @@ function buildTour(){
     const night = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', String(night));
     shell.dataset.night = String(night);
+    document.body.dataset.night = String(night);
   });
   const NS = 'http://www.w3.org/2000/svg';
   for (const [room, cropKey] of Object.entries(ROOM_TO_CROP)) {
@@ -2060,4 +2156,4 @@ const bootPoll = setInterval(() => {
 }, 300);
 </script>
 </body>
-    </html>
+  </html>
