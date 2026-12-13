@@ -285,7 +285,7 @@ footer .safety{color:var(--ink);font-weight:500}
 .tour-objects button[aria-pressed="true"]{background:var(--tour-mint);color:#182d2a;border-color:var(--tour-mint)}
 .tour-objects button[data-found="true"]::before{content:"✓";font-weight:700;margin-inline-end:5px}
 .bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-cross{display:none}
-.bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-check{display:inline!important;pointer-events:none}
+.bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-check{display:inline!important;pointer-events:none}.bayit-apartment .bayit-hotspot[data-found="true"]:not([data-learned="true"]) .bayit-pin-check{d:path("M0 -6l6 6-6 6-6-6Z");opacity:.98}
 .bayit-apartment .bayit-hotspot[data-found="true"] .bayit-pin-disc{fill:#325b4d}
 .bayit-apartment .bayit-hotspot.is-done:not([data-found="true"]) .bayit-pin-cross{display:inline}
 .bayit-apartment .bayit-hotspot.is-done:not([data-found="true"]) .bayit-pin-check{display:none!important}
@@ -376,6 +376,18 @@ button:not(.reset),input[type=search]{min-height:44px}
 .tour-perspective[data-depth="false"][data-fridge="open"] .bayit-fridge-door{transform:translate(-19px,0) scaleX(.34)}
 @media (prefers-reduced-motion:no-preference){.bayit-fridge-door{transition:transform .3s ease-in-out}}
 @media (max-width:440px){.tour-camera{gap:4px}.tour-camera button{padding-inline:5px;font-size:12px}.tour-camera-label{font-size:11px}}
+.tour-space-toggle{min-height:44px;min-width:44px;border:1.5px solid #93a2a7;color:inherit;background:var(--tour-panel);border-radius:999px;padding:4px 10px;font-weight:700}
+.tour-shell:not([data-night="true"]) .tour-space-toggle{border-color:#79654f}
+.tour-space-toggle[aria-pressed="true"]{background:#d0e8d9;color:#19352e;border-color:#537563}
+.tour-spatial[hidden]{display:none}
+.tour-spatial{margin:0;border-radius:16px;overflow:hidden;background:#a58e77;border:1px solid #795c4c}
+.tour-spatial canvas{display:block;aspect-ratio:1.42;width:100%;touch-action:pan-y;cursor:grab;outline-offset:-5px}
+.tour-spatial canvas:active{cursor:grabbing}
+.tour-spatial-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;background:var(--tour-panel)}
+.tour-spatial-tools button{min-width:44px;min-height:44px;padding:2px 8px;border:1px solid #8a7868;border-radius:9px;background:var(--tour-panel);color:inherit;font-size:13px;font-weight:700}
+.tour-spatial-note{font-size:12px;color:var(--tour-cloud);margin:0 0 0 4px}
+.tour-spatial-note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:440px){.tour-spatial-tools button{font-size:12px}.tour-spatial canvas{aspect-ratio:1.28}}
 </style>
 </head>
 <body>
@@ -410,12 +422,13 @@ button:not(.reset),input[type=search]{min-height:44px}
         <div class="tour-tools">
           <button class="tour-shuffle" id="tourShuffle" type="button"><span aria-hidden="true">✦</span> תפתיעו אותי</button>
           <button class="tour-angle" id="tourAngle" type="button" aria-pressed="true">מבט עם עומק</button>
+          <button id="tourSpatialToggle" class="tour-space-toggle" type="button" aria-pressed="false" aria-controls="tourSpatial">◈ דגם תלת־ממדי</button>
           <span class="tour-mode"><button id="tourNight" type="button" aria-pressed="false">☾ מצב לילה</button></span>
         </div>
       </div>
       <div class="tour-stage">
         <div class="tour-map-panel">
-          <p class="tour-map-meta"><b id="tourMapLabel">כל הבית</b><span><i>＋</i> חפץ חדש</span><span><i>✓</i> התגלה</span></p>
+          <p class="tour-map-meta"><b id="tourMapLabel">כל הבית</b><span><i>＋</i> חפץ חדש</span><span><i>◇</i> התגלה</span><span><i>✓</i> נלמד</span></p>
           <div class="map-scroll tour-perspective" id="mapScroll" data-depth="true">
           <div class="tour-art">
 <svg xmlns="http://www.w3.org/2000/svg" class="bayit-apartment" id="apartmentSvg"
@@ -675,6 +688,18 @@ button:not(.reset),input[type=search]{min-height:44px}
   </svg>
             </div>
           </div>
+          <figure class="tour-spatial" id="tourSpatial" hidden>
+            <canvas id="tourSpatialCanvas" tabindex="0" aria-label="הדגם התלת־ממדי של הדירה. מקשי החצים משנים זווית; החדרים והחפצים זמינים גם בכפתורים."></canvas>
+            <div class="tour-spatial-tools" role="group" aria-label="שליטה במצלמת הדגם">
+              <button type="button" data-spatial-move="right" aria-label="סיבוב ימינה">ימינה</button>
+              <button type="button" data-spatial-move="left" aria-label="סיבוב שמאלה">שמאלה</button>
+              <button type="button" data-spatial-move="up" aria-label="הגבהת זווית המבט">גבוה</button>
+              <button type="button" data-spatial-move="down" aria-label="הנמכת זווית המבט">נמוך</button>
+              <button type="button" data-spatial-move="reset">מרכז</button>
+              <p class="tour-spatial-note">גוררים כדי לסובב<span id="tourSpatialStatus" role="status"></span></p>
+            </div>
+          </figure>
+          <p class="tour-spatial-alert" id="tourSpatialAlert" role="status" hidden></p>
           <div class="tour-camera" id="tourCamera" role="group" aria-label="זווית המבט">
             <button type="button" data-angle="right" aria-label="זווית מצד ימין" aria-pressed="false">ימין</button>
             <button type="button" data-angle="middle" aria-label="זווית חזיתית" aria-pressed="true">חזית</button>
@@ -690,6 +715,10 @@ button:not(.reset),input[type=search]{min-height:44px}
           <div class="tour-probe" id="tourProbe" hidden>
             <button id="tourFridge" type="button" aria-pressed="false" aria-controls="tourProbeNote">פותחים את המקרר באיור</button>
             <p id="tourProbeNote" role="status">אפשר לפתוח את הדלת באיור ולראות את פנים המקרר.</p>
+          </div>
+          <div class="tour-probe" id="tourSpatialExhibit" hidden>
+            <button type="button" id="tourExhibitBtn" aria-pressed="false" aria-controls="tourExhibitNote"></button>
+            <p id="tourExhibitNote" role="status"></p>
           </div>
           <button class="tour-open" id="tourOpen" type="button" hidden>פותחים את ההסבר ←</button>
           <p class="tour-objects-label">חפצים בחלל הזה</p>
@@ -746,6 +775,211 @@ button:not(.reset),input[type=search]{min-height:44px}
 
 <script src="./lessons-data.js"></script>
 <script>
+/* חלל תלת־ממדי מקורי: גאומטריה, מצלמה והקרנת פרצופים, ללא מנוע חיצוני. */
+function createSpatialTour({canvas, status, onRoom, onObject, onProbe, onFailure, buttons}) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const rooms = {
+    kitchen:{label:'מטבח',x:4.4,y:3.05,z:0,wall:'#ffe2b8',floor:'#cfaf83'},
+    bedroom:{label:'חדר שינה',x:0,y:3.05,z:0,wall:'#ebdbeb',floor:'#baa6bd'},
+    living:{label:'סלון',x:-4.4,y:3.05,z:0,wall:'#eed6c9',floor:'#c99f87'},
+    bath:{label:'חדר רחצה',x:4.4,y:0,z:0,wall:'#d5eee8',floor:'#9abdb6'},
+    laundry:{label:'חדר כביסה',x:0,y:0,z:0,wall:'#e7ebd3',floor:'#bfcaac'},
+    balcony:{label:'מרפסת',x:-4.4,y:0,z:0,wall:'#f3e4cb',floor:'#c5b99e'},
+    entry:{label:'כניסה ומסדרון',x:-8.55,y:1.40,z:0,wall:'#efdbc6',floor:'#bba389'},
+  };
+  const spots = {}; let shape = [];
+  let yaw = -.42, pitch = .26, room = 'all', object = '', fridge = false, exhibit = '', active = false;
+  let failure=false, found=new Set(), learned=new Set();
+  let frame=0, targetHits=[], pointer=null, suppressPick=false, width=0, height=0, scale=1;
+  const palette = new Map();
+  const shade=(h,k)=>{
+    const label=h+':'+k;if(palette.has(label))return palette.get(label);
+    const a=h.slice(1).match(/../g).map(x=>Math.min(255,Math.round(parseInt(x,16)*k)));
+    const color='#'+a.map(q=>q.toString(16).padStart(2,'0')).join('');palette.set(label,color);return color;
+  };
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const box=(x,y,z,w,h,d,color,axis)=>{
+    const p=[[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z],[x,y,z+d],[x+w,y,z+d],[x+w,y+h,z+d],[x,y+h,z+d]];
+    if(axis)for(const t of p){const dx=t[0]-axis.x,dz=t[2]-axis.z; t[0]=axis.x+dx*Math.cos(axis.a)-dz*Math.sin(axis.a);t[2]=axis.z+dx*Math.sin(axis.a)+dz*Math.cos(axis.a);}
+    shape.push({p,color});
+  };
+  const paintRoom=(key)=>{
+    const R=rooms[key];const b=(x,y,z,w,h,d,c,a)=>box(R.x+x,R.y+y,R.z+z,w,h,d,c,a&&{...a,x:a.x+R.x,z:a.z+R.z});
+    const pin=(id,label,x,y,z)=>{spots[id]={label,key,p:[R.x+x,R.y+y,R.z+z]};};
+    b(-2.12,-.15,-1.30,4.24,.16,2.58,R.floor);
+    b(-2.12,0,-1.31,4.24,2.55,.13,R.wall);
+    b(-2.12,0,-1.17,.13,2.55,2.42,shade(R.wall,.88));
+    b(1.99,0,-1.17,.13,2.55,2.42,shade(R.wall,.83));
+    // Pen lines and a warmer front edge mark the floor without any flat textures.
+    b(-2.12,-.095,1.10,4.24,.1,.13,shade(R.floor,.77));
+    for(let z=-.92;z<1.02;z+=.34)b(-1.98,.015,z,3.98,.010,.016,shade(R.floor,.87));
+    const win=(x,y,w=.96,h=.69)=>{
+      b(x,y,-1.16,w,h,.04,'#fcf5e7'); b(x+.07,y+.06,-1.10,w-.14,h-.12,.018,'#93c4c4');
+      b(x+w/2-.025,y+.05,-1.07,.05,h-.10,.023,'#eee6d7'); b(x+.05,y+h/2,-1.07,w-.10,.05,.02,'#eee6d7');
+      b(x-.05,y-.04,-1.14,w+.10,.05,.17,'#f8e9d5');
+    };
+    const plant=(x,y,z)=>{
+      b(x,y,z,.30,.28,.28,'#cf866e');b(x+.09,y+.26,z+.11,.09,.43,.08,'#7d9e75');
+      b(x-.04,y+.48,z+.05,.21,.12,.17,'#88aa7d');b(x+.18,y+.58,z+.1,.19,.11,.17,'#73946a');
+    };
+    const appliance=(x,z,body,door)=>{
+      b(x,0,z,.82,.90,.77,body); b(x+.16,.19,z+.77,.50,.46,.029,door);b(x+.13,.76,z+.78,.55,.047,.025,'#5b716f');
+    };
+    if(key==='kitchen'){
+      win(-1.50,1.35,1.13,.77);
+      b(-1.68,0,-.45,2.37,.73,.75,'#88a38b');b(-1.76,.73,-.48,2.52,.12,.85,'#9d7867');
+      b(-1.59,.12,.32,.95,.60,.027,'#5e6d63');b(-1.46,.23,.35,.69,.36,.028,'#738480');
+      for(let i=0;i<3;i++)b(-1.5+i*.22,.86,-.18,.16,.027,.17,'#56605c');
+      b(-.08,.85,-.24,.52,.025,.45,'#a8c6c8');b(.10,.87,-.26,.07,.24,.07,'#6b9293');b(.15,1.04,-.14,.18,.06,.07,'#6b9293');
+      b(.88,0,-.58,1.0,1.84,.88,'#b9d6d4');
+      if(fridge){
+        b(.97,.12,.31,.82,1.58,.10,'#e3f4f2');
+        for(let y=.41;y<1.55;y+=.35)b(.98,y,.42,.74,.038,.25,'#77a8a7');
+        b(1.23,.48,.55,.18,.14,.13,'#f4b883');b(1.45,.84,.56,.15,.23,.13,'#96a77e');b(1.11,1.17,.56,.15,.20,.13,'#e3ab7b');
+        b(.86,.02,.43,.99,1.78,.095,'#d5dfd0',{x:.88,z:.43,a:2.30});
+        b(.95,1.62,.44,.73,.04,.02,'#fff1ba');
+      }else{
+        b(.88,.02,.31,1,1.78,.10,'#d5dfd0');b(.92,1.18,.42,.90,.042,.015,'#8ba5a0');b(1.60,.77,.43,.08,.29,.055,'#718981');
+      }
+      pin('fridge','מקרר',1.71,fridge?2.00:1.48,fridge?.61:1.00);pin('gas-stove','כיריים',-1.25,1.02,.55);pin('kitchen-tap','ברז מטבח',.12,1.17,.55);
+    }
+    if(key==='bedroom'){
+      win(-1.50,1.36);b(-1.40,0,-.34,1.75,.24,1.25,'#997365');b(-1.43,.13,-.44,1.84,.74,.18,'#a98879');
+      b(-1.36,.24,-.30,1.67,.27,1.14,'#fff2e3');b(-1.37,.51,.31,1.66,.052,.55,'#b49ac0');b(-1.26,.51,-.21,.58,.16,.25,'#fbf5e9');
+      b(.86,0,-.42,.69,.62,.70,'#a9896e');b(1.14,.63,-.18,.08,.37,.08,'#99846d');b(1.02,1.00,-.29,.33,.27,.33,exhibit==='light'?'#fff0b6':'#f2bb76');
+      if(exhibit==='light'){
+        b(.28,.54,.03,.70,.025,.38,'#ffe3a1');b(.39,.57,.10,.48,.026,.27,'#fff3c4');
+        b(.50,.60,.17,.20,.02,.13,'#ffe9ad');b(1.09,.94,-.31,.21,.044,.37,'#fff1af');
+      }
+      pin('bed','מזרן ומיטה',-.82,.77,.91);pin('light','מנורת קריאה',1.18,1.38,.37);
+    }
+    if(key==='living'){
+      win(-1.55,1.46);b(-1.60,0,-.38,2.13,.37,1.0,'#93a988');b(-1.56,.37,-.40,2.07,.60,.26,'#b2be9f');
+      b(-1.59,.37,-.11,1.98,.17,.63,'#a8b495');b(-1.59,.39,-.23,.27,.30,.75,'#9dac8c');b(.27,.39,-.23,.27,.30,.75,'#9dac8c');
+      b(.9,0,-.25,.65,.61,.70,'#ad8b77');b(.99,.63,-.10,.43,.13,.25,'#647b77');
+      b(.60,1.64,-1.15,1.25,.33,.26,'#e4eee8');b(.68,1.68,-.89,1.04,.05,.02,'#8ba5a3');
+      b(-1.79,.15,.44,.16,.15,.03,'#ebd9bb');pin('ac','מזגן',1.25,1.94,-.48);pin('wifi','נתב Wi-Fi',1.19,.91,.55);pin('sofa-outlet','שקע ליד הספה',-1.70,.38,.86);
+    }
+    if(key==='bath'){
+      win(-1.51,1.50,1.08,.66);b(-1.40,0,-.21,.66,.55,.71,'#f1f5ef');b(-1.50,.48,.14,.84,.16,.72,'#eef0e5');
+      b(-1.28,.64,.26,.47,.022,.42,'#a5c7bf');b(-1.43,0,-.51,.71,.74,.26,'#f8f4ed');
+      b(.68,0,-.40,.92,.69,.80,'#8aa5a1');b(.57,.69,-.50,1.14,.13,.94,'#ecf0e7');b(.87,.82,-.24,.48,.018,.36,'#b3ceca');
+      b(.66,1.09,-1.14,.92,.73,.04,'#6d9698');b(.76,1.16,-1.08,.70,.58,.02,'#c6e8e7');
+      pin('toilet','ניאגרה',-.98,.97,.67);pin('sink','כיור',1.17,1.01,.64);pin('window-mold','חלון עם אדים',-.98,1.79,-.62);
+    }
+    if(key==='laundry'){
+      win(-1.46,1.42); appliance(-1.16,-.32,'#e8eee2',exhibit==='washing-machine'?'#528883':'#7eaaa9');
+      if(exhibit==='washing-machine')for(let i=0;i<8;i++){const t=i*Math.PI/4;b(-.75+Math.cos(t)*.19,.44+Math.sin(t)*.175,.488,.045,.053,.021,i%2?'#d8eee0':'#ffd78b');}
+      appliance(.22,-.30,'#e7dac6','#91b9b2');
+      b(-.46,.0,.69,.65,.32,.39,'#bc9277');b(-.41,.27,.68,.55,.05,.35,'#d0ad88');
+      pin('washing-machine','מכונת כביסה',-.78,.97,.60);pin('clothes-dryer','מייבש כביסה',.62,.97,.61);
+    }
+    if(key==='balcony'){
+      win(-1.48,1.40,1.16,.75);plant(.97,0,.13);plant(1.38,0,.48);plant(-.40,0,.64);
+      b(-1.44,.97,-1.04,1.02,.40,.42,'#dde6df');b(-1.52,0,-.98,.091,.95,.07,'#a1a595');b(-.49,.04,-.98,.07,.94,.07,'#a1a595');
+      b(-1.96,.36,.98,3.91,.06,.10,'#b28a77');for(let x=-1.88;x<2;x+=.45)b(x,0,1.01,.05,.38,.06,'#ae8b78');
+      pin('water-heater','דוד שמש',-.90,1.22,-.29);
+    }
+    if(key==='entry'){
+      b(-.56,0,-1.10,1.14,2.08,.15,'#b99378');b(-.52,.05,-.94,1.06,1.98,.07,'#c6a88f');b(.32,.85,-.85,.12,.07,.10,'#efcc9a');
+      b(-1.66,1.39,-1.12,.68,.44,.16,'#adc2bd');b(1.04,1.41,-1.12,.66,.46,.17,'#e1e6d9');b(1.18,1.63,-.94,.37,.10,.026,'#668c89');
+      b(-1.50,.29,-1.12,.59,.46,.19,'#c6a978');b(1.18,.48,-1.12,.42,.43,.16,'#acc1b8');
+      pin('electrical-panel','לוח חשמל',-1.33,1.67,-.64);pin('electric-meter','מונה חשמל',1.38,1.70,-.64);pin('gas-entry','מבואת גז',-1.21,.56,-.61);pin('intercom','אינטרקום',1.40,.72,-.61);
+    }
+  };
+  function fail(){
+    if(failure) return;
+    failure=true;active=false;pointer=null;targetHits=[];
+    if(frame)cancelAnimationFrame(frame);frame=0;
+    onFailure();
+  }
+  canvas.addEventListener('contextlost',e=>{e.preventDefault();fail();});
+  function draw(){
+    frame=0;if(!active||!width||!height)return;
+    shape=[];const world=room==='all';const visible=world?Object.keys(rooms):[room];for(const r of visible)paintRoom(r);
+    const focus=world?{x:-1.85,y:2.70,z:-.05}:{x:rooms[room].x,y:rooms[room].y+1.16,z:0};
+    const distance=world?20.1:8.0;const f=world?Math.min(width*1.00,height*1.98):Math.min(width*1.17,height*1.70);
+    const ca=Math.cos(yaw), sa=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+    const project=([x,y,z])=>{x-=focus.x;y-=focus.y;z-=focus.z;const u=ca*x-sa*z,w=sa*x+ca*z;const v=cp*y-sp*w,dep=sp*y+cp*w;const k=f/(distance-dep);return [width/2+u*k,height/2-v*k,dep];};
+    ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,width,height);
+    const g=ctx.createLinearGradient(0,0,0,height);g.addColorStop(0,'#e6d5be');g.addColorStop(1,'#b5a091');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+    const shadow=ctx.createRadialGradient(width*.49,height*.71,1,width*.49,height*.71,width*.41);shadow.addColorStop(0,'#59443b55');shadow.addColorStop(1,'#59443b00');ctx.fillStyle=shadow;ctx.fillRect(0,0,width,height);
+    const indices=[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
+    const light=[.77,1.00,.91,.80,1.06,.70];const faces=[];
+    for(const o of shape){const pv=o.p.map(project);for(let i=0;i<6;i++){let v=indices[i].map(j=>pv[j]);const [x,y]=v[0],[u,w]=v[1],[j,k]=v[2];if((u-x)*(k-y)-(w-y)*(j-x)<=0)continue;faces.push({v,dep:v.reduce((a,q)=>a+q[2],0)/4,color:shade(o.color,light[i])});}}
+    faces.sort((a,b)=>a.dep-b.dep);ctx.lineJoin='round';ctx.strokeStyle='#4b3a325b';ctx.lineWidth=world?.55:.75;
+    for(const {v,color} of faces){ctx.beginPath();ctx.moveTo(v[0][0],v[0][1]);for(let i=1;i<4;i++)ctx.lineTo(v[i][0],v[i][1]);ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.stroke();}
+    targetHits=[];
+    const marker=(anchorX,anchorY,label,id,isRoom,dep)=>{
+      const chosen=object===id, complete=learned.has(id), seen=found.has(id);
+      const r=chosen?14:12;
+      ctx.font='700 10px Rubik, system-ui';
+      const w=isRoom?Math.max(44,ctx.measureText(label).width+14):44, h=44;
+      const legal=(x,y)=>x>=w/2+3&&x<=width-w/2-3&&y>=h/2+3&&y<=height-h/2-3&&targetHits.every(q=>Math.abs(q.x-x)>=(q.w+w)/2+3||Math.abs(q.y-y)>=(q.h+h)/2+3);
+      let x=clamp(anchorX,w/2+3,width-w/2-3),y=clamp(anchorY,h/2+3,height-h/2-3);
+      if(!legal(x,y)){
+        let best=null;
+        for(let yy=h/2+3;yy<height-h/2-2;yy+=5)for(let xx=w/2+3;xx<width-w/2-2;xx+=5){
+          const d=(xx-anchorX)**2+(yy-anchorY)**2;
+          if(legal(xx,yy)&&(!best||d<best.d))best={x:xx,y:yy,d};
+        }
+        if(best){x=best.x;y=best.y;}else return;
+      }
+      if(Math.hypot(x-anchorX,y-anchorY)>7){ctx.strokeStyle='#55473b'; ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(anchorX,anchorY);ctx.lineTo(x,y);ctx.stroke();}
+      if(isRoom){
+        ctx.fillStyle='#fff8e9';ctx.strokeStyle='#806a54';ctx.lineWidth=1;
+        ctx.beginPath();if(typeof ctx.roundRect==='function')ctx.roundRect(x-w/2,y-12,w,24,7);else ctx.rect(x-w/2,y-12,w,24);
+        ctx.fill();ctx.stroke();ctx.fillStyle='#2c271e';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,y);
+      } else {
+        ctx.fillStyle=complete?'#34546a':seen?'#285e4f':'#262626';ctx.strokeStyle=chosen?'#ffd16a':'#fdf5e4';ctx.lineWidth=chosen?3:2;
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#fffaef';ctx.font='700 16px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(complete?'✓':seen?'◇':'+',x,y+.2);
+      }
+      targetHits.push({id,isRoom,x,y,w,h,dep});
+    };
+    const markers=world?visible.map(k=>{const r=rooms[k];return {id:k,p:[r.x,r.y+2.33,1.14],label:k==='entry'?'כניסה':k==='bath'?'רחצה':r.label};}):Object.entries(spots).filter(([,P])=>P.key===room).map(([id,P])=>({id,p:P.p,label:P.label}));
+    markers.map(m=>({...m,screen:project(m.p)})).sort((a,b)=>b.screen[2]-a.screen[2]).forEach(m=>marker(m.screen[0],m.screen[1],m.label,m.id,world,m.screen[2]));
+  }
+  function queue(){if(active&&!failure&&!frame)frame=requestAnimationFrame(()=>{try{draw();}catch(e){fail();}});}
+  function resize(){const bounds=canvas.getBoundingClientRect();width=bounds.width;height=bounds.height;if(!width||!height)return;scale=Math.min(devicePixelRatio||1,2);const w=Math.round(width*scale),h=Math.round(height*scale);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;queue();}
+  function aim(dx=0,dy=0,reset=false){
+    const wasYaw=yaw,wasPitch=pitch;
+    if(reset){yaw=-.42;pitch=.26;}else{yaw=clamp(yaw+dx,-.69,.69);pitch=clamp(pitch+dy,.08,.65);}
+    if(wasYaw===yaw&&wasPitch===pitch){
+      const limit='הגעתם לקצה הטווח של המצלמה.';if(status.textContent!==limit)status.textContent=limit;return;
+    }
+    const direction=yaw<-.10?'משמאל':yaw>.10?'מימין':'מהחזית';
+    status.textContent=reset?'המבט חזר לנקודת ההתחלה.':`מבט ${direction}, גובה ${Math.round(pitch*180/Math.PI)} מעלות.`;queue();
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.spatialMove;if(d==='left')aim(-.19);if(d==='right')aim(.19);if(d==='up')aim(0,.14);if(d==='down')aim(0,-.14);if(d==='reset')aim(0,0,true);}));
+  canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,.11],ArrowDown:[0,-.11],Home:[0,0,true]}[e.key];if(d){e.preventDefault();aim(...d);}});
+  canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;suppressPick=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};});
+  canvas.addEventListener('pointermove',e=>{
+    if(!pointer||e.pointerId!==pointer.id)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+    if(!pointer.moved&&Math.abs(dx)<7&&Math.abs(dy)<7)return;
+    if(!pointer.moved&&e.pointerType==='touch'&&Math.abs(dx)<Math.abs(dy)){pointer.vertical=true;return;}
+    if(pointer.vertical)return;
+    if(!pointer.moved){pointer.moved=true;try{canvas.setPointerCapture(e.pointerId);}catch{}}
+    yaw=clamp(pointer.yaw+dx/220,-.69,.69);if(e.pointerType==='mouse')pitch=clamp(pointer.pitch+dy/230,.08,.65);queue();
+  });
+  canvas.addEventListener('pointercancel',()=>{pointer=null;suppressPick=true;});
+  canvas.addEventListener('pointerleave',()=>{if(pointer&&!pointer.moved)pointer=null});
+  canvas.addEventListener('pointerup',e=>{
+    if(!pointer||e.pointerId!==pointer.id)return;suppressPick=pointer.moved||pointer.vertical||Math.abs(e.clientX-pointer.x)>8||Math.abs(e.clientY-pointer.y)>8;pointer=null;
+  });
+  canvas.addEventListener('click',e=>{
+    if(suppressPick || !active)return;
+    const b=canvas.getBoundingClientRect(); const x=e.clientX-b.left,y=e.clientY-b.top;
+    const hits=targetHits.filter(h=>Math.abs(x-h.x)<=h.w/2&&Math.abs(y-h.y)<=Math.max(22,h.h/2));
+    hits.sort((i,j)=>{const a=Math.hypot(x-i.x,y-i.y),b=Math.hypot(x-j.x,y-j.y);return Math.abs(a-b)<4?j.dep-i.dep:a-b;});
+    const nearest=hits[0];if(nearest?.isRoom)onRoom(nearest.id);else if(nearest)onObject(nearest.id);
+  });
+  const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;if(ro)ro.observe(canvas);else window.addEventListener('resize',resize);
+  return { setActive(v){active=v;if(v)resize();else if(frame){cancelAnimationFrame(frame);frame=0;}}, update(crop,id,door,detail,seen,finished){room=crop;object=id;fridge=door;exhibit=detail;found=seen;learned=finished;queue();}, snapshot(){return {yaw,pitch,room,object,fridge,active,faces:shape.length,markers:targetHits.map(({id,x,y,w,h})=>({id,x,y,w,h}))};} };
+}
+
+
 const CROPS = {"kitchen": "478 53 224 180", "bedroom": "255 53 224 180", "living": "32 53 224 180", "bath": "478 240 224 180", "laundry": "255 240 224 180", "balcony": "32 240 224 180", "entry": "-174 106 212 240", "all": "-166 0 886 460"};
 const ROOM_TO_CROP = {"kitchen": "kitchen", "living": "living", "bedroom": "bedroom", "bathroom": "bath", "laundry": "laundry", "balcony": "balcony", "entry": "entry"};
 
@@ -787,6 +1021,9 @@ function updateProgress(){
 let tourCrop = 'all';
 let tourSpot = null;
 let fridgeOpen = false;
+let spatialTour = null;
+let spatialActive = false;
+let spatialExhibit = ''; 
 const tourPins = [...svg.querySelectorAll('.bayit-hotspot')];
 const tourTitle = document.getElementById('tourPreviewTitle');
 const tourOpen = document.getElementById('tourOpen');
@@ -896,14 +1133,70 @@ function resizeTourTargets(){
   if (!factor) return;
   for (const pin of tourPins) pin.querySelector('.bayit-pin-hit').setAttribute('r', Math.max(29, 24 / factor));
 }
+const SPATIAL_EXHIBITS = {
+  light:{label:'מאירים את אזור הקריאה בדגם',note:'האהיל מכוון את האור לאזור קטן. הלומן מתאר את כמות האור, לא את הכיוון שלו.'},
+  'washing-machine':{label:'מגלים את התוף בדגם',note:'רואים את החורים שבתוף. בזמן הסחיטה, מים עוברים דרכם אל מחוץ לתוף הפנימי.'}
+};
+function updateSpatialExhibit(){
+  const detail = spatialActive && SPATIAL_EXHIBITS[tourSpot];
+  const panel = document.getElementById('tourSpatialExhibit');
+  panel.hidden = !detail;
+  if (!detail || spatialExhibit !== tourSpot) spatialExhibit = '';
+  if (!detail) return;
+  const open = spatialExhibit === tourSpot;
+  const btn = document.getElementById('tourExhibitBtn');
+  btn.setAttribute('aria-pressed', String(open));
+  btn.textContent = open ? 'סוגרים את ההמחשה' : detail.label;
+  document.getElementById('tourExhibitNote').textContent = open ? detail.note : '';
+}
 function updateFridge(){
   const button = document.getElementById('tourFridge');
   mapScroll.dataset.fridge = fridgeOpen ? 'open' : 'closed';
   button.setAttribute('aria-pressed', String(fridgeOpen));
   button.textContent = fridgeOpen ? 'סוגרים את המקרר באיור' : 'פותחים את המקרר באיור';
+  updateSpatialExhibit();
+  spatialTour?.update(tourCrop, tourSpot, fridgeOpen, spatialExhibit, tourVisited, done);
   document.getElementById('tourProbeNote').textContent = fridgeOpen ? 'האור נדלק, ורואים את התא. כשהדלת פתוחה, אוויר חם מהמטבח נכנס פנימה.' : 'אפשר לפתוח את הדלת באיור ולראות את פנים המקרר.';
 }
 function buildTour(){
+  const spatialToggle = document.getElementById('tourSpatialToggle');
+  document.getElementById('tourExhibitBtn').addEventListener('click', () => {
+    spatialExhibit = spatialExhibit ? '' : tourSpot;
+    updateSpatialExhibit();
+    spatialTour?.update(tourCrop, tourSpot, fridgeOpen, spatialExhibit, tourVisited, done);
+  });
+  function spatialFailure(){
+    const restoreFocus = document.getElementById('tourSpatial').contains(document.activeElement);
+    spatialActive = false;
+    spatialToggle.setAttribute('aria-pressed','false');
+    mapScroll.hidden = false;
+    document.getElementById('tourSpatial').hidden = true;
+    document.getElementById('tourAngle').hidden = false;
+    document.getElementById('tourCamera').hidden = mapScroll.dataset.depth !== 'true';
+    document.getElementById('tourSpatialAlert').hidden = false;
+    document.getElementById('tourSpatialAlert').textContent = 'לא הצלחנו להציג את הדגם. האיור הרגיל עדיין זמין.';
+    spatialToggle.hidden = true;
+    updateSpatialExhibit();
+    if (restoreFocus) roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  }
+  spatialToggle.addEventListener('click', () => {
+    if (!spatialTour) {
+      try {
+        spatialTour = createSpatialTour({canvas:document.getElementById('tourSpatialCanvas'),status:document.getElementById('tourSpatialStatus'),buttons:document.querySelectorAll('[data-spatial-move]'),onRoom: key => { setView(key); },onObject:id => { if (byId[id]) previewSpot(id); },onProbe: () => { fridgeOpen = !fridgeOpen; updateFridge(); }, onFailure:spatialFailure});
+      } catch (e) {}
+      if (!spatialTour) { spatialFailure(); roomChips.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true}); return; }
+    }
+    spatialActive = !spatialActive;
+    spatialToggle.setAttribute('aria-pressed', String(spatialActive));
+    spatialToggle.textContent = spatialActive ? '◈ חזרה לאיור' : '◈ דגם תלת־ממדי';
+    document.getElementById('tourSpatial').hidden = !spatialActive;
+    document.getElementById('tourAngle').hidden = spatialActive;
+    document.getElementById('tourCamera').hidden = spatialActive || mapScroll.dataset.depth !== 'true';
+    mapScroll.hidden = spatialActive;
+    spatialTour.setActive(spatialActive);
+    updateSpatialExhibit();
+    spatialTour.update(tourCrop, tourSpot, fridgeOpen, spatialExhibit, tourVisited, done);
+  });
   mapScroll.dataset.angle = 'middle';
   document.getElementById('tourCamera').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     mapScroll.dataset.angle = b.dataset.angle;
