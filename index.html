@@ -869,7 +869,7 @@ window.addEventListener('hashchange', () => {
   const sm = location.hash.match(/^#\/system\/([\w-]+)$/);
   if (mm && byId[mm[1]] && current !== mm[1]) selectLesson(mm[1], true);
   else if (sm && SYSTEMS_BY_ID[sm[1]]) selectSystem(sm[1], true);
-  else if (!mm && !sm && current) backToHouse(true);
+  else if (!mm && !sm && (current || lastRoute)) backToHouse(true);
 });
 
 function renderLesson(){
