@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה קורה בבית?</title>
+<meta name="description" content="בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מה קורה בבית?">
+<meta property="og:description" content="בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם ובודקים את עצמכם.">
+<meta name="theme-color" content="#f4efec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efec; --card:#fdfbf7; --ink:#251f21; --muted:#6b6259;
+  --teal:#73a89a; --teal-dark:#477a6d; --sun:#ffc62b; --red:#c94f4f; --green:#5b8f6f;
+  --line:#251f21; --shadow:5px 5px 0 rgba(37,31,33,.9);
+  --display:'Secular One', 'Rubik', sans-serif; --text:'Rubik', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--teal-dark)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;margin:0}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 18px;background:var(--paper);border-bottom:2px solid var(--line)}
+.brand{font-family:var(--display);font-size:clamp(19px,4.6vw,26px);text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand b{color:var(--teal-dark);font-weight:400}
+.progress-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);
+  border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.progress-pill .bar{width:64px;height:8px;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.progress-pill .bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.reset{background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:6px}
+
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+
+.hero{text-align:center;padding:34px 0 8px}
+.hero h1{font-size:clamp(52px,13vw,96px);line-height:.95;letter-spacing:-.01em}
+.hero h1 .q{color:var(--teal-dark)}
+.hero p{margin:14px auto 0;max-width:34ch;color:var(--muted);font-size:18px}
+.hero .hint{display:inline-block;margin-top:16px;background:var(--sun);border:2px solid var(--line);border-radius:99px;
+  padding:8px 20px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+
+.map-section{margin-top:26px}
+.map-scroll{overflow-x:auto;border:2px solid var(--line);border-radius:20px;background:var(--card);
+  box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+.map-scroll svg{display:block;width:100%;min-width:560px;height:auto}
+.map-hint{text-align:center;color:var(--muted);font-size:13.5px;margin:8px 0 0;display:none}
+@media (max-width:600px){.map-hint{display:block}}
+
+.roomchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
+.roomchips button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;
+  font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(37,31,33,.9);transition:transform .12s}
+.roomchips button:hover{transform:translate(-1px,-1px)}
+.roomchips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.rooms{margin-top:34px}
+.rooms h2, .lesson-zone h2{font-size:30px;margin-bottom:4px}
+.rooms .sub{color:var(--muted);margin:0 0 16px}
+.roomgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.roomcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.roomcard h3{font-size:21px;display:flex;justify-content:space-between;align-items:baseline}
+.roomcard h3 .count{font-family:var(--text);font-size:12.5px;color:var(--muted);font-weight:500}
+.spotbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:11px 14px;margin-top:9px;font-size:15.5px;line-height:1.35;transition:transform .12s}
+.spotbtn:hover{transform:translate(-1px,-1px);background:#fffef9}
+.spotbtn .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ink);border:1.5px solid var(--line)}
+.spotbtn[aria-current="true"]{background:var(--sun)}
+.spotbtn.is-done .dot{background:var(--teal)}
+.spotbtn .name{font-weight:700}
+.spotbtn .what{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.spotbtn .check{margin-inline-start:auto;flex:none;font-weight:700;color:var(--teal-dark);font-size:13px}
+
+.lesson-zone{margin-top:40px}
+.lesson-empty{border:2px dashed var(--muted);border-radius:18px;padding:30px;text-align:center;color:var(--muted)}
+.lesson{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px;scroll-margin-top:76px}
+@media (min-width:700px){.lesson{padding:30px 34px}}
+.lesson .crumb{font-size:13.5px;font-weight:700;color:var(--teal-dark);letter-spacing:.02em}
+.lesson h2{font-size:clamp(27px,6.5vw,38px);margin-top:4px}
+.lesson .objname{color:var(--muted);font-size:15px;margin:2px 0 0}
+.lesson .intro{font-size:18px;margin:16px 0 0}
+.lesson h3{font-size:22px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.lesson h3::before{content:"";width:14px;height:14px;background:var(--sun);border:2px solid var(--line);border-radius:4px;flex:none}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;padding:10px 52px 10px 14px;background:#fff;border:2px solid var(--line);border-radius:14px;margin-top:9px}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;top:50%;inset-inline-start:13px;transform:translateY(-50%);
+  width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--paper);border-radius:50%;
+  font-weight:700;font-size:14px;font-family:var(--text)}
+
+.quiz .q{font-weight:700;font-size:18px;margin:0 0 12px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.4;transition:transform .12s}
+.opt:not(:disabled):hover{transform:translate(-1px,-1px);background:#fffef9}
+.opt .letter{flex:none;width:28px;height:28px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;
+  font-weight:700;font-size:14px;background:var(--card)}
+.opt:disabled{cursor:default}
+.opt.is-correct{background:#e4f0e9;border-color:var(--green)}
+.opt.is-correct .letter{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.is-wrong{background:#f7e6e4;border-color:var(--red)}
+.opt.is-wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.is-dim{opacity:.55}
+.feedback{display:none;margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.feedback.show{display:block}
+.feedback.good{background:#e4f0e9}
+.feedback.bad{background:#f9ece2}
+.feedback .verdict{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.feedback p{margin:6px 0 0}
+.retry{margin-top:12px;background:var(--ink);color:var(--paper);border:2px solid var(--line);border-radius:99px;
+  padding:8px 22px;font-weight:700}
+
+.lesson-src{margin-top:22px;border-top:1.5px solid #d8d2c9;padding-top:12px;font-size:13.5px;color:var(--muted)}
+.lesson-src a{color:var(--teal-dark)}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.lesson-nav button{border:2px solid var(--line);border-radius:99px;padding:9px 20px;font-weight:700;background:var(--card);
+  box-shadow:3px 3px 0 rgba(37,31,33,.9)}
+.lesson-nav button.primary{background:var(--sun)}
+
+footer{margin:56px 0 0;border-top:2px solid var(--line);padding:22px 18px 40px;font-size:14px;color:var(--muted)}
+footer .wrap{padding:0}
+footer p{margin:6px 0;max-width:70ch}
+footer .safety{color:var(--ink);font-weight:500}
+
+@media (hover:hover){
+  .bayit-apartment .bayit-hotspot:hover .bayit-pin-disc{fill:var(--teal)}
+  .bayit-apartment .bayit-hotspot:hover .bayit-pin-cross{stroke:var(--ink)}
+}
+.bayit-apartment .bayit-hotspot{cursor:pointer}
+.bayit-apartment .bayit-pin-ring,.bayit-apartment .bayit-pin-disc,.bayit-apartment .bayit-pin-cross{pointer-events:none;transition:fill .14s,stroke .14s}
+.bayit-apartment .bayit-hotspot[data-selected="true"] .bayit-pin-ring{fill:var(--sun);stroke-width:2.5}
+.bayit-apartment .bayit-hotspot[data-selected="true"] .bayit-pin-disc{fill:var(--teal)}
+.bayit-apartment .bayit-hotspot.is-done .bayit-pin-cross{display:none}
+.bayit-apartment .bayit-hotspot.is-done .bayit-pin-check{display:inline!important}
+.bayit-apartment .bayit-hotspot.is-done .bayit-pin-disc{fill:var(--teal)}
+.bayit-apartment .bayit-room-label{font-family:var(--text);font-size:12px;font-weight:700;direction:rtl;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){
+  .bayit-apartment .bayit-pin-ring,.bayit-apartment .bayit-pin-disc,.bayit-apartment .bayit-pin-cross{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="brandHome">מה קורה <b>בבית?</b></a>
+  <div style="display:flex;align-items:center;gap:4px">
+    <div class="progress-pill"><span id="progressText">0 מתוך 12</span><span class="bar"><i id="progressBar"></i></span></div>
+    <button class="reset" id="resetBtn" type="button">איפוס</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>מה קורה <span class="q">בבית?</span></h1>
+    <p>בית אחד, שתים עשרה פינות, ובכל אחת משהו שקורה ממש עכשיו. לוחצים על חפץ, מבינים מה קורה שם, ובודקים את עצמכם בשאלה אחת.</p>
+    <span class="hint">לוחצים על הנקודות השחורות בבית ↓</span>
+  </section>
+
+  <section class="map-section" aria-label="מפת הבית">
+    <div class="map-scroll" id="mapScroll">
+<svg xmlns="http://www.w3.org/2000/svg" class="bayit-apartment" id="apartmentSvg"
+    viewBox="0 0 720 460" aria-hidden="true" focusable="false">
+    <defs><pattern id="bayit-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9D807A" opacity=".3"/></pattern></defs>
+    <rect width="720" height="460" rx="17" fill="#F4EFEC"/>
+    <rect width="720" height="460" rx="17" fill="url(#bayit-dots)"/>
+    <g class="bayit-illustration" stroke="#40362F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 42 39 32h641l13 10-10 8H37Z" fill="#D4BAA9"/>
+      <path d="M35 43h648v15H35Z" fill="#A17C71"/>
+      <path d="M33 58h652v357H33Z" fill="#876B60"/>
+      <path d="M23 415h674l-12 12H35Z" fill="#BA9A87"/>
+      <path d="M67 439h135m327 0h125" stroke="#987F78" stroke-width="1.2" stroke-dasharray="2 6"/>
+      <g transform="translate(481 58)">
+        <rect width="204" height="167" fill="#F1DDC4"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#C8A47F"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">מטבח</text>
+        <g transform="translate(31 48)">
+    <rect width="61" height="51" rx="2" fill="#BBD5D0"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <path d="M22 105h109v8H22Z" fill="#947064"/><path d="M27 113h97v47H27Z" fill="#8FA38C"/>
+      <path d="M52 114h56v37H52Z" fill="#5A5951"/><path d="M60 121h40v21H60Z" fill="#ACA399"/>
+      <path d="M54 101h16m11 0h16m8 0h12" stroke-width="3.3"/>
+      <path d="M135 59q0-6 6-6h45q6 0 6 6v100h-57Z" fill="#D4DCD3"/>
+      <path d="M136 85h55m-47-10v6m0 12v13"/><rect x="173" y="96" width="9" height="10" rx="1" fill="#EEBF80" stroke-width=".8"/>
+      </g><g transform="translate(258 58)">
+        <rect width="204" height="167" fill="#E7DFE9"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#B9A4B4"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">חדר שינה</text>
+        <g transform="translate(28 45)">
+    <rect width="61" height="51" rx="2" fill="#C8D7E3"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <rect x="136" y="43" width="59" height="22" rx="5" fill="#FFF9EB"/><path d="M143 59h43m-9-10h9"/>
+      <path d="M27 101q0-5 5-5h17q5 0 5 5v56H27Z" fill="#9E7F6B"/>
+      <rect x="42" y="107" width="89" height="44" rx="7" fill="#F8E9DE"/><path d="M83 109h44q7 0 7 7v36H78v-39q0-4 5-4Z" fill="#A18AA9"/>
+      <path d="M47 118q0-4 4-4h17q5 0 5 5v13q0 4-4 4H51q-4 0-4-4Z" fill="#FFFAEB"/>
+      <path d="M44 151h90v8H44Z" fill="#9E7F6B"/><path d="M45 160v5m85-5v5"/>
+      <path d="M146 132h42v28h-42Z" fill="#BBA08B"/><path d="M145 132h44m-34 12h20"/><g transform="translate(159 95)">
+    <path d="M13 22c-3-14-12-19-12-19S1 18 13 22c1-14 8-20 12-21 2 10-3 16-11 22" fill="#8CA17F"/>
+    <path d="M2 22h23l-3 15H5Z" fill="#C7886D"/>
+  </g>
+      <path d="M110 96v52m-12 0h24" stroke-width="2.5"/><path d="M97 76h26l7 20H90Z" fill="#F2C383"/>
+      </g><g transform="translate(35 58)">
+        <rect width="204" height="167" fill="#EAD6C9"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#C8A390"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">סלון</text>
+        
+      <path d="M38 46h43v36H38Z" fill="#C79A7D"/><path d="M42 50h35v28H42Z" fill="#FAE8CF"/><path d="m44 75 12-12 7 7 7-9 4 14" fill="#9CA98E" stroke="none"/>
+      <rect x="96" y="40" width="58" height="20" rx="4" fill="#F4F1E4"/><path d="M100 55h50m-50-8h50" stroke-width="1.2"/>
+      <ellipse cx="90" cy="160" rx="65" ry="10" fill="#DDD4B5" stroke="none"/>
+      <rect x="22" y="132" width="21" height="15" rx="3" fill="#F6EBDC"/><path d="M28 138v4m7-4v4"/>
+      <rect x="53" y="104" width="85" height="45" rx="11" fill="#A7AA87"/>
+      <path d="M48 123q-5-9 2-13 7-4 12 4l5 11h59l6-11q4-7 10-4 7 3 3 12l-4 23q-1 6-6 6H57q-6 0-7-6Z" fill="#B7B58D"/>
+      <path d="M58 151v6m77-6v6m-41-32v13"/>
+      <path d="M152 108h50v5h-50Zm4 5v42m42-42v42m-42-12h42" fill="#BA8B69"/>
+      <rect x="161" y="95" width="32" height="10" rx="3" fill="#66645D"/><path d="M166 95V79m22 16V79"/><circle cx="178" cy="100" r="1.8" fill="#D5DBA3" stroke="none"/>
+      </g><g transform="translate(481 245)">
+        <rect width="204" height="167" fill="#D7E8E5"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#A2BCC0"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">חדר רחצה</text>
+        <g transform="translate(26 34)">
+    <rect width="61" height="51" rx="2" fill="#C8D7E3"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <path d="M96 63h53m-53 15h53m-53 15h53m-53 15h53m-37-45v61m18-61v61" stroke="#ABC9C6" stroke-width="1"/>
+      <rect x="141" y="47" width="43" height="48" rx="16" fill="#C6DBE1"/><path d="m147 70 19-16m-17 24 17-15" stroke="#EEFAFA"/>
+      <path d="M140 111h44l-7 13h-30Zm14 13h15v36h-15Z" fill="#FBF9ED"/><path d="M161 110v-10q0-6 7-6h2v4" stroke-width="3"/>
+      <path d="M33 100h26v32H33Z" fill="#F8F3E6"/><path d="M57 121h42l-4 13q-4 11-18 11h-7l-4 14H53l2-17q-7-4-10-13l-2-6Z" fill="#F8F3E6"/>
+      <path d="M51 123h47m-58-18h8"/><path d="M118 66h19v38h-19Z" fill="#9FB9B3"/>
+      </g><g transform="translate(258 245)">
+        <rect width="204" height="167" fill="#E6E8D5"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#AAB397"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">חדר כביסה</text>
+        
+      <path d="M29 59h62m-58-11v86m53-86v86" stroke="#AEB69D" stroke-width="1"/>
+      <rect x="40" y="46" width="42" height="55" rx="11" fill="#F7F2E1"/><path d="M50 100v16h54m-32-16v9h19" fill="none" stroke="#A47B60"/>
+      <path d="M36 135h58l-5 22H41Z" fill="#C2A982"/><path d="M44 140h41m-39 6h36m-32 5h29" stroke-width="1"/>
+      <rect x="124" y="90" width="62" height="69" rx="4" fill="#F4EDDF"/><path d="M125 103h60m-53-7h14m24 0h6"/>
+      <circle cx="155" cy="130" r="19" fill="#B9CBC9"/><circle cx="155" cy="130" r="13" fill="#7D9A9D"/><path d="M143 131q13-10 24 2" stroke="#DBE6DE" stroke-width="1.3"/>
+      <path d="M123 83h65v7h-65Z" fill="#AF9B75"/><path d="M133 70h12l3 13h-18Z" fill="#BE8F7C"/>
+      </g><g transform="translate(35 245)">
+        <rect width="204" height="167" fill="#EEDFC4"/>
+        <path d="M0 0h204l13 10v157h-13V11H0Z" fill="#B59585"/>
+        <path d="M0 153h204l13 14H0Z" fill="#C3AE8C"/>
+        <path d="M0 167h217v7H0Z" fill="#9C7F70"/>
+        <path d="M7 158h197m-160-4-7 12m55-12-7 12m59-12-7 12m56-12-7 12" stroke-width=".65" opacity=".45"/>
+        <rect x="54" y="13" width="96" height="22" rx="11" fill="#FFF9EE" stroke-width=".8"/>
+        <text x="102" y="28" text-anchor="middle" stroke="none" fill="#251F21" class="bayit-room-label" direction="rtl">מרפסת</text>
+        <g transform="translate(30 51)">
+    <rect width="61" height="51" rx="2" fill="#BBD5D0"/><path d="M2 36l15-12 12 10 13-8 17 12v11H2Z" fill="#8CA691" stroke="none"/>
+    <circle cx="47" cy="13" r="5" fill="#F2C383" stroke="none"/><path d="M30.5 1v48M1 25.5h59"/>
+    <path d="M-3 49h67v6H-3Z" fill="#FFF7E6"/>
+  </g>
+      <path d="M34 96q8-6 13-1 3-5 11 1 6-4 13 3H34Z" fill="#7D8B74" stroke="none"/>
+      <rect x="98" y="26" width="24" height="58" rx="11" fill="#DCE4DF"/><path d="M110 84v14m0-72v-8" stroke-width="2.5"/>
+      <path d="M163 22v29m-10 0h20l11 19h-42Z" fill="#D3A067"/>
+      <path d="M147 70h32l15 49h-62Z" fill="#F6D690" opacity=".35" stroke="none"/><g transform="translate(115 112)">
+    <path d="M13 22c-3-14-12-19-12-19S1 18 13 22c1-14 8-20 12-21 2 10-3 16-11 22" fill="#8CA17F"/>
+    <path d="M2 22h23l-3 15H5Z" fill="#C7886D"/>
+  </g><g transform="translate(151 122)">
+    <path d="M13 22c-3-14-12-19-12-19S1 18 13 22c1-14 8-20 12-21 2 10-3 16-11 22" fill="#8CA17F"/>
+    <path d="M2 22h23l-3 15H5Z" fill="#C7886D"/>
+  </g>
+      <path d="M21 134h174m-170 17h166m-157-16v27m29-27v27m29-27v27m29-27v27m29-27v27m29-27v27" stroke="#795F51" stroke-width="1.8"/>
+      </g>
+    </g>
+    <g data-hotspot="fridge" class="bayit-hotspot" transform="translate(645 136)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="gas-stove" class="bayit-hotspot" transform="translate(546 160)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="ac" class="bayit-hotspot" transform="translate(160 108)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="wifi" class="bayit-hotspot" transform="translate(211 145)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="sofa-outlet" class="bayit-hotspot" transform="translate(70 191)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="bed" class="bayit-hotspot" transform="translate(324 174)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="light" class="bayit-hotspot" transform="translate(368 138)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="toilet" class="bayit-hotspot" transform="translate(543 355)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="sink" class="bayit-hotspot" transform="translate(644 341)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="window-mold" class="bayit-hotspot" transform="translate(537 307)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="washing-machine" class="bayit-hotspot" transform="translate(419 359)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g><g data-hotspot="water-heater" class="bayit-hotspot" transform="translate(145 300)">
+      <circle r="29" class="bayit-pin-hit" fill="transparent"/>
+      <circle r="18" class="bayit-pin-ring" fill="#FFF9EE" stroke="#251F21" stroke-width="1.5"/>
+      <circle r="14" class="bayit-pin-disc" fill="#251F21"/>
+      <path d="M-5 0H5M0-5V5" class="bayit-pin-cross" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5 5 0-6 5 5Z" class="bayit-pin-check" fill="#FFF9EE" stroke="none" style="display:none"/>
+    </g>
+  </svg>
+    </div>
+    <p class="map-hint">אפשר לגלול את הבית הצידה, או לבחור חדר מהכפתורים</p>
+    <div class="roomchips" id="roomChips" role="group" aria-label="מבט על חדר"></div>
+  </section>
+
+  <section class="rooms" aria-label="כל הפינות">
+    <h2>כל הפינות בבית</h2>
+    <p class="sub">אותן הנקודות, גם כרשימה. מסומן ✓ אחרי שעניתם נכון על השאלה.</p>
+    <div class="roomgrid" id="roomGrid"></div>
+  </section>
+
+  <section class="lesson-zone" aria-live="polite">
+    <div id="lessonMount">
+      <div class="lesson-empty">עוד לא נבחרה פינה. לוחצים על נקודה בבית או על חפץ מהרשימה, וההסבר נפתח כאן.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="safety">תרגילי הגז והחשמל באתר מלמדים זיהוי ותגובה בטוחה בלבד. הם לא הוראות תיקון, ובמקרה אמת פונים למוקד 102 של כבאות והצלה ולאיש מקצוע מורשה.</p>
+    <p>ההסברים נכתבו במקור ומבוססים על מקורות פתוחים; קישור למקור מופיע בתחתית כל שיעור. נבנה בדצמבר 2026.</p>
+  </div>
+</footer>
+
+<script>
+const DATA = {"lessons": [{"id": "fridge", "room": "kitchen", "name": "מקרר", "title": "לאן נעלם החום מהמקרר?", "intro": "המקרר לא מייצר קור. הוא משתמש בחשמל כדי להעביר חום מתוך התא אל המטבח. כשהחשמל נפסק, הבידוד והדלת הסגורה מאטים את כניסת החום בחזרה.", "steps": ["נוזל הקירור סופג חום בתוך המקרר.", "המדחס מניע את מחזור הקירור.", "החום עובר מהמקרר לאוויר במטבח.", "הדלת הסגורה מאטה את כניסת החום."], "question": "החשמל נפל לפני רבע שעה. אף אחד לא צריך אוכל כרגע. מה הכי יעזור לשמור על האוכל קר?", "options": ["לפתוח מדי פעם ולבדוק ביד", "לכוון את המקרר לדרגה הכי קרה", "להשאיר את הדלת סגורה ולרשום מתי החשמל נפל", "להעביר את האוכל למדף העליון"], "correct": 2, "right": "כל פתיחה מכניסה אוויר חם. דלת סגורה קונה זמן, ורישום שעת ההפסקה יעזור להעריך בהמשך אם האוכל נשמר בטמפרטורה בטוחה.", "wrong": "בלי חשמל המקרר לא מפנה חום. פתיחה לבדיקה או לסידור האוכל מכניסה חום, והמגע ביד לא קובע אם מזון בטוח. עדיף להשאיר סגור ולעקוב אחרי הזמן."}, {"id": "sink", "room": "bathroom", "name": "כיור", "title": "למה הצינור מתחת לכיור מתעקל?", "intro": "בסיפון שמתחת לכיור נשארת כמות קטנה של מים גם אחרי שהכיור התרוקן. המים יוצרים מחסום בין האוויר בחדר לבין צנרת הביוב. בכיור שלא השתמשו בו הרבה זמן, המים עלולים להתאדות.", "steps": ["המים יורדים מפתח הכיור.", "חלק מהם נשארים בעיקול הסיפון.", "שכבת המים חוסמת מעבר של ריחות מהביוב.", "כשאין שימוש לאורך זמן, השכבה יכולה להתאדות."], "question": "חזרתם אחרי חודש ומפתח הניקוז של כיור שלא היה בשימוש עולה ריח ביוב. המים מתנקזים כרגיל. מה כדאי לנסות קודם?", "options": ["להזרים מעט מים ולבדוק אם הריח נחלש", "לכסות את פתח הניקוז בפקק", "להשתמש בפומפה כדי לפתוח סתימה", "להפעיל מאוורר ולהמתין בלי להשתמש בכיור"], "correct": 0, "right": "מים טריים יכולים למלא את הסיפון ולהחזיר את המחסום. אם הריח חוזר או לא נעלם, כדאי לפנות לאיש מקצוע במקום להניח שזו התאדות בלבד.", "wrong": "אין כאן סימן לסתימה. לפני שמטפלים בריח או בניקוז, נסו להשיב את מחסום המים בסיפון. התרגיל מתייחס לריח ביוב שמקורו בפתח הניקוז, לא לחשד לדליפת גז."}, {"id": "toilet", "room": "bathroom", "name": "ניאגרה", "title": "אפשר שהאסלה תדלוף בלי שלולית?", "intro": "הניאגרה אוגרת מים בין הדחות. בזמן ההדחה נפתח מעבר לקערה, ואז הוא אמור להיסגר. אם האטימה לא מחזיקה, מים יכולים לעבור לקערה בלי להשאיר טיפה על הרצפה.", "steps": ["הניאגרה מתמלאת במים.", "לחיצה פותחת מעבר לקערה.", "אחרי ההדחה המעבר אמור להיסגר.", "אם מים ממשיכים לעבור לקערה, יש נזילה פנימית."], "question": "בניאגרה נגישה שמתם כמה טיפות צבע מאכל במיכל, בלי להדיח. אחרי עשר דקות הופיע צבע בקערה. מה המסקנה?", "options": ["הבדיקה לא תקפה בלי להדיח", "צריך לחפש שלולית כדי לאשר שיש נזילה", "הצבע נובע ממילוי רגיל של המיכל", "מים עוברים מהמיכל לקערה בלי הדחה"], "correct": 3, "right": "הצבע חשף מעבר מים שלא אמור לקרות בין הדחות. עכשיו כדאי להדיח כדי שהצבע לא יכתים, ולדווח על הנזילה לבעל הדירה או לאינסטלטור.", "wrong": "בלי הדחה הקערה לא אמורה לקבל מים צבועים מהמיכל. השלולית לא רלוונטית: המים נשארים במסלול הפנימי של האסלה."}, {"id": "window-mold", "room": "bathroom", "name": "חלון עם אדים", "title": "הטיפות על החלון לא באו מבחוץ", "intro": "אחרי מקלחת חמה, האוויר בחדר מכיל יותר אדי מים. ליד זכוכית קרה האוויר מתקרר, וחלק מהאדים נעשים לטיפות. אם לחות נשארת לאורך זמן, היא מעודדת עובש.", "steps": ["המקלחת מוסיפה אדי מים לאוויר.", "האוויר הלח מגיע לזכוכית קרה.", "חלק מהאדים מתעבים והופכים לטיפות.", "אוורור מוציא חלק מהלחות מהחדר."], "question": "כל פעם אחרי מקלחת הטיפות חוזרות בצד הפנימי של החלון. בין המקלחות אין סימני רטיבות. מה הכי כדאי לנסות?", "options": ["לנגב את הזכוכית בלבד ולסגור את החלון", "להפעיל ונטה שמוציאה אוויר החוצה או לפתוח חלון", "לחפש קודם סדק באיטום החיצוני של החלון", "לסגור גם את החלון וגם את הדלת כדי לשמור על החום"], "correct": 1, "right": "אוורור מפחית את הלחות באוויר, לא רק את הטיפות שכבר נוצרו. רטיבות שנשארת גם בלי מקלחת, או כתם שחוזר בקיר, מצדיקים בירור של מקור הרטיבות.", "wrong": "ניגוב מסיר את הטיפות, אבל לא את עודפי הלחות. התזמון אחרי מקלחת מכוון קודם לעיבוי, ולכן מתחילים באוורור."}, {"id": "ac", "room": "living", "name": "מזגן", "title": "המספר בשלט הוא יעד, לא מהירות", "intro": "כשמזגן מקרר, הוא מעביר חום מהחדר החוצה. המספר בשלט הוא הטמפרטורה שמבקשים להגיע אליה, לא הבטחה שהאוויר שיוצא מהמזגן יהיה בטמפרטורה הזאת או שהחדר יתקרר מהר יותר.", "steps": ["אוויר החדר עובר דרך היחידה הפנימית.", "מערכת הקירור קולטת ממנו חום.", "היחידה החיצונית פולטת את החום החוצה.", "הבקרה מתאימה את הפעולה ליעד שהוגדר."], "question": "נכנסתם לסלון חם ואתם רוצים להגיע ל-24 מעלות. מישהו מציע לכוון ל-16 ואז להחזיר ל-24. באיזו דרך עדיף להתחיל?", "options": ["לכוון ל-16 ואז לבדוק כל כמה דקות", "להפעיל מצב אוורור בלבד במקום קירור", "לכוון ל-24 במצב קירור ולתת למזגן לעבוד", "לפתוח חלון כדי להאיץ את הקירור"], "correct": 2, "right": "24 הוא היעד בפועל. כיוון ל-16 לא מבטיח הגעה מהירה יותר ל-24, ועלול לקרר מעבר למה שהתכוונתם אם תשכחו להחזיר את ההגדרה.", "wrong": "אין צורך להגדיר יעד נמוך יותר רק כדי להגיע ל-24. מצב אוורור מזיז אוויר אבל אינו מפעיל את הקירור."}, {"id": "gas-stove", "room": "kitchen", "name": "כיריים בגז", "title": "ריח גז? לא מחפשים את התקלה", "intro": "חשד לריח גז הוא מצב חירום, גם אם הכיריים כבויות. ניצוץ קטן ממכשיר או ממתג חשמלי עלול להצית גז שדלף. הפעולה החשובה היא להתרחק ולהזעיק עזרה ממקום בטוח.", "steps": ["מזהים ריח חשוד ועוצרים.", "לא נוגעים במתגים או במכשירי חשמל, ולא מדליקים אש.", "מתרחקים מאזור הריח בלי להתעכב כדי לחפש מקור.", "ממקום בטוח מתקשרים ל-102 ולמוקד החירום של ספק הגז."], "question": "נכנסתם למטבח ויש ריח חזק שמעלה חשד לדליפת גז. מה עושים עכשיו?", "options": ["מדליקים אור כדי לראות אם הכיריים פתוחות", "יוצאים למקום בטוח ומשם מזעיקים עזרה", "מפעילים קולט אדים כדי לפנות את הריח", "נשארים ליד הכיריים ומתקשרים לספק"], "correct": 1, "right": "יציאה בלי לגעת במתגים מפחיתה את הסיכון. בישראל מתקשרים ממקום בטוח ל-102 ולמוקד החירום של ספק הגז, ופועלים לפי ההנחיות.", "wrong": "לא מחכים במטבח ולא מפעילים מתג או מכשיר חשמלי. קודם מתרחקים, ומשם מזעיקים עזרה."}, {"id": "washing-machine", "room": "laundry", "name": "מכונת כביסה", "title": "למה מכונה נקייה מריחה כמו כביסה רטובה?", "intro": "במכונה עם פתח קדמי, קפלי הגומי סביב הדלת יכולים להישאר לחים גם אחרי הסחיטה. כביסה רטובה שנשארת בתוף ושאריות חומר כביסה הן עוד מקורות אפשריים לריח.", "steps": ["הסחיטה מוציאה חלק גדול מהמים מהבגדים.", "מים יכולים להישאר בקפל הגומי של הדלת.", "כביסה שנשארת בתוף מאריכה את זמן הלחות.", "הוצאה, ניגוב ואוורור עוזרים למכונה להתייבש."], "question": "הכביסה יצאה בזמן, אבל ליד דלת המכונה יש ריח טחוב וקפל הגומי עדיין לח. מה כדאי לבדוק ולעשות קודם?", "options": ["להוסיף יותר מרכך לכביסה הבאה", "לבחור סחיטה מהירה יותר בכל כביסה", "להקטין את הכמות בכל מחזור", "לנגב את קפל הגומי ולתת למכונה להתאוורר"], "correct": 3, "right": "הקפל הלח הוא הרמז. ניגוב ואוורור לפי הוראות היצרן מטפלים בלחות במקום להסתיר את הריח. אווררו רק אם ילדים וחיות לא יכולים להיכנס למכונה.", "wrong": "כמות הכביסה והסחיטה עשויות להשפיע על הלחות בבגדים, אבל הרמז כאן הוא מים שנשארו בקפל הגומי. אפשר לנגב לפי הוראות היצרן; מרכך לא יפתור את מקור הריח."}, {"id": "wifi", "room": "living", "name": "נתב Wi-Fi", "title": "למה האינטרנט נעלם רק בחדר אחד?", "intro": "הנתב משדר אות אלחוטי. כשהאות עובר דרך קירות או מגיע לחדר מרוחק, החיבור יכול להיחלש גם אם קו האינטרנט תקין. בדיקה באותו מכשיר בשני מקומות עוזרת להבדיל בין בעיית כיסוי לבעיית חיבור כללית.", "steps": ["הנתב שולח אות אלחוטי למכשירים.", "מרחק ומכשולים יכולים להחליש את האות.", "משווים את אותו מכשיר ליד הנתב ובחדר הרחוק.", "מיקום פתוח ומרכזי יכול לשפר את הכיסוי."], "question": "אותו סרטון עובד חלק בטלפון ליד הנתב, אבל נתקע שוב ושוב בחדר מעבר לשני קירות. מה כדאי לבדוק קודם?", "options": ["אם מיקום פתוח ומרכזי יותר משפר את הקליטה בחדר", "אם חבילת אינטרנט מהירה יותר תפתור את הבעיה", "אם רק אפליקציית הווידאו צריכה עדכון", "אם איכות וידאו נמוכה מסתירה את התקיעות"], "correct": 0, "right": "כשהתקיעות תלויות במקום באותו מכשיר, הכיסוי האלחוטי הוא חשוד טוב. נסו מיקום פתוח יותר, או השוו קליטה כשהדלת לחדר פתוחה אם אי אפשר להזיז את הנתב.", "wrong": "חבילה אחרת או איכות נמוכה יותר לא בודקות למה התקיעות מופיעות דווקא בחדר הזה. כדאי לבדוק קודם את מסלול האות בין הנתב לחדר."}, {"id": "light", "room": "bedroom", "name": "מנורת קריאה", "title": "ואט ולומן מספרים שני סיפורים שונים", "intro": "ואט (W) מתאר את ההספק החשמלי של הנורה. לומן (lm) מתאר כמה אור נראה הנורה מפיקה. נורות שונות יכולות להפיק כמות דומה של אור גם כשהן צורכות הספק שונה.", "steps": ["על האריזה מחפשים את נתון הלומן.", "ואט מודד הספק חשמלי, לא את כמות האור.", "לומן מודד את כמות האור שהנורה מפיקה.", "מיקום המנורה והאהיל משפיעים על האור שמגיע לדף."], "question": "משווים שתי נורות שמתאימות למנורת הקריאה: 6W ו-800 lm, או 9W ו-800 lm. מה אפשר להסיק מהאריזות?", "options": ["נורת 9W מפיקה יותר אור כי היא צורכת יותר", "שתיהן מפיקות כמות אור דומה, ונורת 6W צורכת פחות הספק", "נורת 6W מפיקה יותר אור כי היא יעילה יותר", "שתיהן בהכרח יאירו באותו גוון כי הלומן זהה"], "correct": 1, "right": "נתון הלומן זהה, אז כמות האור הכוללת דומה. נורת 6W צריכה פחות הספק כדי להפיק אותה כמות אור. גוון וכיוון האור הם נתונים אחרים.", "wrong": "משווים לומן כדי לדעת כמה אור הנורה מפיקה, ו-ואט כדי להשוות את ההספק. נתון הלומן לא מציין את גוון האור."}, {"id": "water-heater", "room": "balcony", "name": "דוד שמש", "title": "השמש מחממת, הדוד שומר", "intro": "בדוד שמש טיפוסי, הקולט מנצל את קרינת השמש כדי לחמם מים. המיכל המבודד מאחסן אותם לשימוש מאוחר יותר. כשחימום השמש לא מספיק, בחלק מהמערכות יש גוף חימום חשמלי לגיבוי.", "steps": ["קרינת השמש פוגעת במשטח שבקולט.", "חום מהקולט עובר למים.", "המים החמים נאספים במיכל המבודד.", "כשפותחים ברז חם, משתמשים במים שנאגרו."], "question": "ביום בהיר היו מים חמים בערב. ביום מעונן, בלי חימום חשמלי, המים היו פחות חמים. מה ההסבר הסביר הראשון?", "options": ["עננים מפחיתים את יכולת המיכל לשמור על חום", "מים חמים נוצרים רק ברגע שפותחים את הברז", "הקולט קיבל פחות קרינת שמש, ולכן עבר פחות חום למים", "בערב המיכל מתרוקן גם אם לא השתמשו במים"], "correct": 2, "right": "המיכל שומר על חלק מהחום שכבר הגיע למים. ביום מעונן הקולט עשוי לקבל פחות קרינה, ולכן המים יכולים להתחיל את הערב בטמפרטורה נמוכה יותר.", "wrong": "הקולט הוא החלק שמכניס חום למים, והמיכל מאט את איבוד החום. השינוי בכמות השמש הוא ההסבר הראשון, לא הוכחה לתקלה."}, {"id": "sofa-outlet", "room": "living", "name": "שקע ליד הספה", "title": "ריח שרוף או סימן חריכה ליד שקע", "intro": "מפצל מוסיף מקומות לחיבור, לא עוד יכולת נשיאה לשקע. ריח שרוף, סימני חריכה או קולות פצפוץ ליד שקע הם סימני אזהרה גם אם מכשיר מחובר עדיין עובד.", "steps": ["מפצל מאפשר לחבר כמה מכשירים לנקודה אחת.", "ריבוי חיבורים לא מגדיל את העומס שמותר להפעיל.", "סימן חריכה או פצפוץ הם סיבה להפסיק שימוש.", "לא נוגעים בשקע חשוד ופונים לחשמלאי מורשה."], "question": "ליד השקע התגלה סימן חריכה ישן. כרגע אין ריח שרוף, עשן או חום מורגש בסביבה. מה עושים לפני שמשתמשים בו שוב?", "options": ["נמנעים משימוש וממגע ופונים מיד לחשמלאי מורשה", "מחכים לראות אם יופיע גם ריח שרוף", "מחליפים את המפצל וממשיכים להשתמש בשקע", "בודקים אם התקלה חוזרת עם מכשיר אחר"], "correct": 0, "right": "גם אם מכשיר עדיין עובד, חריכה היא סימן אזהרה. לא מנסים לבדוק את השקע בעצמכם. אם יש עשן, אש או סכנה מיידית, מתרחקים ומתקשרים ל-102 ממקום בטוח.", "wrong": "חריכה מספיקה כדי להפסיק שימוש. לא מחכים לסימן נוסף ולא מנסים מכשיר אחר. לא נוגעים בשקע ופונים לחשמלאי מורשה."}, {"id": "bed", "room": "bedroom", "name": "מיטה", "title": "איך נותנים לשינה סיכוי טוב יותר?", "intro": "כשקשה להירדם, שווה לבדוק את התנאים שאפשר לשנות: טמפרטורה, רעש והרגלי מסך לפני השינה. שינוי אחד בכל פעם מאפשר לראות מה באמת עוזר.", "steps": ["מכוונים לשעת שינה ולקימה עקביות.", "שומרים על חדר שקט וקריר בנוחות.", "מכבים מסכים לפחות חצי שעה לפני השינה.", "בודקים אחרי כמה לילות אם מרגישים שינוי."], "question": "החדר שקט ונעים, אבל כבר כמה לילות הגלילה בטלפון ממשיכה עד שהעיניים נעצמות. מהו ניסוי ראשון פשוט ששומר על שאר התנאים?", "options": ["לשנות את זווית הכרית ולהמשיך בגלילה", "לקרר את החדר יותר ולהמשיך עם הטלפון", "להזיז את שעת השינה לשעה מאוחרת יותר", "לשים את הטלפון בצד חצי שעה לפני שעת השינה הרגילה"], "correct": 3, "right": "זה שינוי אחד שאפשר לבדוק בלי לשנות את כל שגרת הערב. אם הקושי נמשך באופן קבוע או פוגע בתפקוד ביום, אפשר להתייעץ עם איש מקצוע רפואי.", "wrong": "אין כאן רמז שהחדר חם או שהכרית לא מתאימה. מתחילים בהרגל שבולט בתרחיש: שמים את הטלפון בצד לפני השינה ומשאירים את שאר התנאים דומים."}], "rooms": {"kitchen": {"name": "מטבח"}, "living": {"name": "סלון"}, "bedroom": {"name": "חדר שינה"}, "bathroom": {"name": "חדר רחצה"}, "laundry": {"name": "חדר כביסה"}, "balcony": {"name": "מרפסת"}}, "sources": {"fridge": [{"label": "OpenStax, College Physics", "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators"}, {"label": "FDA, בטיחות מזון בהפסקת חשמל", "url": "https://www.fda.gov/food/food-safety-during-emergencies/power-outages-key-tips-consumers-about-food-safety"}], "sink": [{"label": "Michigan State University, סיפון יבש", "url": "https://ehs.msu.edu/news/2020-02-13-dry-drain.html"}], "toilet": [{"label": "EPA WaterSense, זיהוי נזילות", "url": "https://www.epa.gov/watersense/fix-leak-week"}], "window-mold": [{"label": "EPA, לחות ועובש בבית", "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"}], "ac": [{"label": "OpenStax, תרמודינמיקה", "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators"}, {"label": "Goodman, מיתוסים על מזגנים", "url": "https://www.goodmanmfg.com/resources/hvac-learning-center/operation/10-common-air-conditioner-myths-busted"}], "gas-stove": [{"label": "כבאות והצלה, מוקד 102", "url": "http://www.gov.il/he/pages/contact_us"}, {"label": "המוסד לבטיחות ולגיהות, דליפות גז", "url": "https://www.osh.org.il/site/news/news062011.html"}], "washing-machine": [{"label": "Samsung, ריח במכונת כביסה", "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007246/"}], "wifi": [{"label": "Google Nest, רשת אלחוטית איטית", "url": "https://support.google.com/googlehome/answer/6246489?hl=en"}], "light": [{"label": "ENERGY STAR, לומן ובהירות", "url": "https://www.energystar.gov/products/learn-about-brightness"}, {"label": "FTC, מדריך לקריאת תווית נורות", "url": "https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-gpo25713/pdf/GOVPUB-FT-PURL-gpo25713.pdf"}], "water-heater": [{"label": "מכון ויצמן, מבנה דוד השמש", "url": "https://stwww1.weizmann.ac.il/energy/%d7%9e%d7%94%d7%95-%d7%9e%d7%91%d7%a0%d7%94-%d7%93%d7%95%d7%93-%d7%94%d7%a9%d7%9e%d7%a9/"}], "sofa-outlet": [{"label": "Electrical Safety First, עומס על שקעים", "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/overloading-sockets/"}, {"label": "משרד העבודה, רישיון חשמלאי", "url": "https://www.gov.il/he/service/applying-for-an-electricians-license"}], "bed": [{"label": "CDC, הרגלי שינה", "url": "https://www.cdc.gov/sleep/about/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fsleep%2Fabout_sleep%2Fsleep_hygiene.html"}]}};
+const CROPS = {"kitchen": "478 53 224 180", "bedroom": "255 53 224 180", "living": "32 53 224 180", "bath": "478 240 224 180", "laundry": "255 240 224 180", "balcony": "32 240 224 180", "all": "0 0 720 460"};
+const ROOM_TO_CROP = {"kitchen": "kitchen", "living": "living", "bedroom": "bedroom", "bathroom": "bath", "laundry": "laundry", "balcony": "balcony"};
+
+const LESSONS = DATA.lessons;
+const byId = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+const LETTERS = ['א','ב','ג','ד'];
+const STORE_KEY = 'bayit-progress-v1';
+
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]')); } catch (e) {}
+let current = null;
+let answered = false;
+
+const svg = document.getElementById('apartmentSvg');
+const mapScroll = document.getElementById('mapScroll');
+const roomGrid = document.getElementById('roomGrid');
+const roomChips = document.getElementById('roomChips');
+const lessonMount = document.getElementById('lessonMount');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+function saveDone(){ try { localStorage.setItem(STORE_KEY, JSON.stringify([...done])); } catch (e) {} }
+
+function updateProgress(){
+  document.getElementById('progressText').textContent = done.size + '/' + LESSONS.length + ' פינות';
+  document.getElementById('progressBar').style.width = (done.size / LESSONS.length * 100) + '%';
+  document.querySelectorAll('.bayit-hotspot').forEach(g => {
+    g.classList.toggle('is-done', done.has(g.dataset.hotspot));
+  });
+  document.querySelectorAll('.spotbtn').forEach(b => {
+    const d = done.has(b.dataset.id);
+    b.classList.toggle('is-done', d);
+    b.querySelector('.check').textContent = d ? '✓ נלמד' : '';
+  });
+}
+
+function setView(cropKey){
+  svg.setAttribute('viewBox', CROPS[cropKey] || CROPS.all);
+  roomChips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.crop === cropKey)));
+}
+
+function buildChips(){
+  const mk = (key, label) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.dataset.crop = key;
+    b.setAttribute('aria-pressed', String(key === 'all'));
+    b.addEventListener('click', () => { setView(key); mapScroll.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+    return b;
+  };
+  roomChips.appendChild(mk('all', 'כל הבית'));
+  for (const [key, room] of Object.entries(DATA.rooms)) roomChips.appendChild(mk(ROOM_TO_CROP[key], room.name));
+}
+
+function buildRooms(){
+  for (const [key, room] of Object.entries(DATA.rooms)) {
+    const items = LESSONS.filter(l => l.room === key);
+    if (!items.length) continue;
+    const card = document.createElement('div');
+    card.className = 'roomcard';
+    card.innerHTML = '<h3>' + esc(room.name) + '<span class="count">' + items.length + ' פינות</span></h3>';
+    for (const l of items) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'spotbtn'; b.dataset.id = l.id;
+      b.setAttribute('aria-current', 'false');
+      b.innerHTML = '<span class="dot"></span><span><span class="name">' + esc(l.name) + '</span>' +
+        '<span class="what">' + esc(l.title) + '</span></span><span class="check"></span>';
+      b.addEventListener('click', () => selectLesson(l.id, true));
+      card.appendChild(b);
+    }
+    roomGrid.appendChild(card);
+  }
+}
+
+function selectLesson(id, scroll){
+  current = id; answered = false;
+  document.querySelectorAll('.bayit-hotspot').forEach(g => {
+    if (g.dataset.hotspot === id) g.setAttribute('data-selected', 'true');
+    else g.removeAttribute('data-selected');
+  });
+  document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id)));
+  renderLesson();
+  if (scroll) document.getElementById('lessonMount').scrollIntoView({behavior:'smooth', block:'start'});
+  try { history.replaceState(null, '', '#/lesson/' + id); } catch (e) {}
+}
+
+function renderLesson(){
+  const l = byId[current];
+  const room = DATA.rooms[l.room];
+  const srcs = (DATA.sources[l.id] || []).map(s => '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>').join(' · ');
+  const idx = LESSONS.findIndex(x => x.id === l.id);
+  const next = LESSONS[(idx + 1) % LESSONS.length];
+  lessonMount.innerHTML =
+    '<article class="lesson" id="lessonCard">' +
+      '<div class="crumb">' + esc(room.name) + ' · פינה ' + (idx + 1) + ' מתוך ' + LESSONS.length + '</div>' +
+      '<h2>' + esc(l.title) + '</h2>' +
+      '<p class="objname">החפץ: ' + esc(l.name) + '</p>' +
+      '<p class="intro">' + esc(l.intro) + '</p>' +
+      '<h3>מה קורה שם?</h3>' +
+      '<ol class="steps">' + l.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+      '<div class="quiz"><h3>בדקו את עצמכם</h3>' +
+        '<p class="q">' + esc(l.question) + '</p>' +
+        '<div class="opts" id="opts">' +
+          l.options.map((o, i) =>
+            '<button type="button" class="opt" data-i="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>'
+          ).join('') +
+        '</div>' +
+        '<div class="feedback" id="feedback"></div>' +
+      '</div>' +
+      (srcs ? '<p class="lesson-src">מקורות להעמקה: ' + srcs + '</p>' : '') +
+      '<div class="lesson-nav">' +
+        '<button type="button" class="primary" id="nextBtn">לפינה הבאה: ' + esc(next.name) + '</button>' +
+        '<button type="button" id="backBtn">חזרה לבית</button>' +
+      '</div>' +
+    '</article>';
+  document.querySelectorAll('#opts .opt').forEach(btn =>
+    btn.addEventListener('click', () => answer(parseInt(btn.dataset.i, 10))));
+  document.getElementById('nextBtn').addEventListener('click', () => selectLesson(next.id, true));
+  document.getElementById('backBtn').addEventListener('click', () => {
+    current = null;
+    lessonMount.innerHTML = '<div class="lesson-empty">עוד לא נבחרה פינה. לוחצים על נקודה בבית או על חפץ מהרשימה, וההסבר נפתח כאן.</div>';
+    document.querySelectorAll('.bayit-hotspot').forEach(g => g.removeAttribute('data-selected'));
+    document.querySelectorAll('.spotbtn').forEach(b => b.setAttribute('aria-current', 'false'));
+    try { history.replaceState(null, '', '#/'); } catch (e) {}
+    mapScroll.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+}
+
+function answer(i){
+  if (answered) return;
+  const l = byId[current];
+  const opts = document.querySelectorAll('#opts .opt');
+  const fb = document.getElementById('feedback');
+  if (i === l.correct) {
+    answered = true;
+    opts.forEach(b => {
+      b.disabled = true;
+      const bi = parseInt(b.dataset.i, 10);
+      if (bi === l.correct) b.classList.add('is-correct'); else b.classList.add('is-dim');
+    });
+    fb.className = 'feedback show good';
+    fb.innerHTML = '<div class="verdict">✓ נכון!</div><p>' + esc(l.right) + '</p>';
+    done.add(l.id); saveDone(); updateProgress();
+  } else {
+    opts.forEach(b => {
+      const bi = parseInt(b.dataset.i, 10);
+      if (bi === i) { b.classList.add('is-wrong'); b.disabled = true; }
+    });
+    fb.className = 'feedback show bad';
+    fb.innerHTML = '<div class="verdict">✗ לא הפעם</div><p>' + esc(l.wrong) + '</p>' +
+      '<button type="button" class="retry" id="retryBtn">עוד ניסיון</button>';
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      opts.forEach(b => { b.classList.remove('is-wrong'); b.disabled = false; });
+      fb.className = 'feedback'; fb.innerHTML = '';
+    });
+  }
+}
+
+document.querySelectorAll('.bayit-hotspot').forEach(g =>
+  g.addEventListener('click', () => selectLesson(g.dataset.hotspot, true)));
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  done = new Set(); saveDone(); updateProgress();
+});
+document.getElementById('brandHome').addEventListener('click', (e) => {
+  e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+buildChips();
+buildRooms();
+updateProgress();
+
+const m = location.hash.match(/^#\/lesson\/([\w-]+)$/);
+if (m && byId[m[1]]) selectLesson(m[1], false);
+</script>
+</body>
+</html>
