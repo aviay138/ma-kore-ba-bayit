@@ -796,10 +796,6 @@ const DATA = {
     ],
     "gas-stove": [
       {
-        "label": "כבאות והצלה, מוקד 102",
-        "url": "http://www.gov.il/he/pages/contact_us"
-      },
-      {
         "label": "המוסד לבטיחות ולגיהות, דליפות גז",
         "url": "https://www.osh.org.il/site/news/news062011.html"
       },
